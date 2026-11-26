@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Numbers Lesson 12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>/* Layout: one phone-width column; story first, questions, then Living It Out and a save panel */
+:root{
+  --paper:#F7F3EA; --ink:#1E2329; --muted:#5A6266; --gold:#F2B84B; --on-accent:#FFFFFF;
+  --line:#C9D3D4; --field:#FFFFFF; --ok:#2E7D4F;
+  --accent:#1F5F6B; --accent-soft:#E3F0F1; --accent-text:#1F5F6B; --pale:#CFEDEF;
+  --display:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#12181A;--ink:#ECEFEF;--muted:#A6B0B2;--line:#33464A;--field:#1A2224;--ok:#6FCF97;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#12181A;--ink:#ECEFEF;--muted:#A6B0B2;--line:#33464A;--field:#1A2224;--ok:#6FCF97;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px;display:flex;flex-direction:column;gap:28px}
+.hero{position:relative;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));overflow:hidden;background:#0E1213;min-height:300px}
+.heroimg{display:block;width:100%;height:300px;object-fit:cover}
+img.heroimg{opacity:.9}
+.hero .t{position:absolute;inset:auto 0 0 0;padding:90px max(16px,env(safe-area-inset-left,0px)) 18px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.home-link{position:absolute;top:12px;left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.hero:has(img[style*="contain"]) .home-link{top:12px}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1.02;color:#fff;text-wrap:balance}
+h1 small{display:block;font-size:22px;font-weight:600;color:var(--gold);margin-top:4px}
+.tag{margin:0;font-size:15px;font-style:italic;color:#E8ECEC}
+h2{margin:0;font-family:var(--display);font-weight:800;font-size:26px;color:var(--accent-text);text-wrap:balance}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sechead{display:flex;align-items:center;gap:12px}
+.sechead::after{content:"";flex:1;border-top:2px solid var(--gold)}
+.plain{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);font:600 16px var(--body);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent-text);border-color:var(--accent-text)}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pager{justify-content:space-between}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card p{margin:0}
+.card.verse{background:var(--accent-soft)}
+.card.idea{background:var(--accent);color:var(--on-accent)}
+.vtext{font-style:italic}.itext{font-weight:600}
+.lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text)}
+.card.idea .lab{color:var(--pale)}
+.q{display:flex;flex-direction:column;gap:8px}
+.q label{display:flex;gap:10px;align-items:flex-start;font-weight:600;line-height:1.4}
+.num{flex-shrink:0;width:26px;height:26px;border-radius:13px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.dot{flex-shrink:0;width:10px;height:10px;border-radius:5px;background:var(--gold);margin-top:8px}
+textarea,input[type=text]{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:16px/1.45 var(--body);resize:none;overflow:hidden}
+.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+.saved{color:var(--ok);font-size:13px;min-width:56px;text-align:right}
+.living{gap:12px}
+.living p{margin:0;max-width:65ch}
+.living figure{margin:4px 0 0;display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:stretch}
+.living figure img{width:130px;height:160px;object-fit:cover;border-radius:12px}
+.callout{background:var(--gold);color:#1E2329;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.callout b{font-family:var(--display);font-size:22px;line-height:1.1}
+.callout span{font-weight:600}
+.callout.wide{margin-top:4px}
+.homebox{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.homebox .lab{color:var(--gold)}
+.homebox p{margin:0}
+.check{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}
+.check input{width:24px;height:24px;accent-color:var(--gold)}
+.save{border:2px dashed var(--accent-text);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.note{margin:0;font-size:14px;color:var(--muted)}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.printonly{display:none}
+@media print{
+  :root{--paper:#fff;--ink:#000}
+  body{padding:0}
+  .progress,.read,.save,.check,.pager,.home-link,body::before{display:none!important}
+  .row:has(a[href*="bible"]){display:none}
+  .hero,.heroimg{min-height:0;height:170px}
+  textarea,input[type=text]{border:none;border-bottom:1px solid #999;border-radius:0;padding:4px 0;min-height:0;background:#fff;color:#000}
+  .printonly{display:block;margin:0}
+  .q,.card,.callout{break-inside:avoid}
+}
+
+:root{--accent:#7A4F0E;--accent-soft:#F3E8D6;--accent-text:#7A4F0E;--pale:#F3DDB4}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#9A6A1F;--accent-soft:#2B2316;--accent-text:#E5C07B}}:root[data-theme="dark"]{--accent:#9A6A1F;--accent-soft:#2B2316;--accent-text:#E5C07B}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img class="heroimg" src="l12-hero.jpg" alt="Picture for The Six Cities">
+    <a class="home-link" href="index.html">Numbers · All lessons</a>
+    <div class="t">
+      <span class="pill">Lesson 12 · Getting Ready for the Land</span>
+      <h1>The Six Cities of Refuge</h1>
+      <p class="tag">Innocent until proven guilty is a biblical principle</p>
+    </div>
+  </header>
+  <div class="progress" aria-live="polite"><span id="count"></span><div class="bar" aria-hidden="true"><i id="fill"></i></div><span class="saved" id="saved"></span></div>
+  <section class="sec"><div class="q"><label for="name"><span class="qt">Your name</span></label><input type="text" id="name" autocomplete="name" placeholder="So your saved copy has your name on it"></div><p class="printonly" id="printdate"></p></section>
+  <section class="sec" aria-labelledby="h-read"><div class="sechead"><h2 id="h-read">Read It</h2></div>
+    <p class="plain">Read <b>Numbers 35:9–34</b> before you answer.</p>
+    <div class="row"><a class="btn" href="https://www.bible.com/bible/116/NUM.35.NLT" target="_blank" rel="noopener">Open in the Bible app</a><a class="btn ghost" href="https://www.biblegateway.com/passage/?search=Numbers+35%3A9-34&amp;version=NLT" target="_blank" rel="noopener">Read on Bible Gateway</a></div></section>
+  <div class="cards">
+    <div class="card verse"><p class="lab">Key verse</p><p class="vtext">"Designate six cities of refuge for yourselves."</p><p class="lab">Numbers 35:13a</p></div>
+    <div class="card idea"><p class="lab">Big idea</p><p class="itext">God knows the difference between a mistake and rebellion, and He gives us a place of refuge.</p></div>
+  </div>
+  <section class="sec" aria-labelledby="h-what"><div class="sechead"><h2 id="h-what">What Happened</h2></div><div class="q"><label for="q1"><span class="num">1</span><span class="qt">How many cities of refuge are there?</span></label><textarea id="q1" rows="1"></textarea></div><div class="q"><label for="q2"><span class="num">2</span><span class="qt">What was the purpose of these cities?</span></label><textarea id="q2" rows="1"></textarea></div><div class="q"><label for="q3"><span class="num">3</span><span class="qt">What isn&#x27;t covered?</span></label><textarea id="q3" rows="1"></textarea></div><div class="q"><label for="q4"><span class="num">4</span><span class="qt">Who is responsible for carrying out the execution?</span></label><textarea id="q4" rows="1"></textarea></div><div class="q"><label for="q5"><span class="num">5</span><span class="qt">What are the other ways that can make a person become guilty?</span></label><textarea id="q5" rows="1"></textarea></div><div class="q"><label for="q6"><span class="num">6</span><span class="qt">What must happen in order for a person to be able to flee to a city of refuge?</span></label><textarea id="q6" rows="1"></textarea></div><div class="q"><label for="q7"><span class="num">7</span><span class="qt">What is the people of the towns responsibility?</span></label><textarea id="q7" rows="1"></textarea></div><div class="q"><label for="q8"><span class="num">8</span><span class="qt">How long must the person stay there? What if he leaves early?</span></label><textarea id="q8" rows="1"></textarea></div><div class="q"><label for="q9"><span class="num">9</span><span class="qt">How many witnesses are needed?</span></label><textarea id="q9" rows="1"></textarea></div><div class="q"><label for="q10"><span class="num">10</span><span class="qt">Why can&#x27;t a ransom be collected for a murderer or a slayer?</span></label><textarea id="q10" rows="1"></textarea></div></section>
+  <section class="sec" aria-labelledby="h-think"><div class="sechead"><h2 id="h-think">Think About It</h2></div><div class="q"><label for="t1"><span class="dot"></span><span class="qt">Why do you think God made a difference between an accident and doing wrong on purpose?</span></label><textarea id="t1" rows="2"></textarea></div><div class="q"><label for="t2"><span class="dot"></span><span class="qt">Where do you go when you need a safe place?</span></label><textarea id="t2" rows="2"></textarea></div><div class="q"><label for="t3"><span class="dot"></span><span class="qt">How can you be a &quot;city of refuge&quot; for a friend who has messed up?</span></label><textarea id="t3" rows="2"></textarea></div></section>
+  <section class="sec living" aria-labelledby="h-live"><div class="sechead"><h2 id="h-live">Living It Out</h2></div><p>God allows for mistakes! I could end there and be happy… but just for kicks, let&#x27;s go on. God wants us constantly striving to be more like Him, and He wants us to be the best we can. But as we have said in the past, our flesh limits us from perfection. There is, though, a big difference between mistakes or accidents and purposeful disobedience.</p><p>When we are disciplining our son, we choose one type of punishment when Judah slips up and does something wrong, but we are much more firm with him when he directly disobeys us (like looking straight at us when he pulls his sissy&#x27;s hair!) But look at God&#x27;s grace for these people - Not only does He not automatically kill someone for accidentally doing the same to someone else… He goes above and beyond and provides a place of refuge for them.</p><p>What do you consider your place of refuge? Is it amongst your family, friends, church? Do you have a place, like your room, where you can find shelter from life&#x27;s storm? I encourage you to find a safe place where you can recollect yourself after slipping up and experience God&#x27;s grace.</p><figure><img src="l12-side.jpg" alt="Picture for The Six Cities"><div class="callout"><b>God allows for mistakes!</b><span>Find your place of refuge and experience His grace.</span></div></figure></section>
+  <section class="homebox" aria-labelledby="h-home"><p class="lab" id="h-home">Take it home</p><p>Find your &quot;city of refuge&quot; this week: a place and a person where you can go after you slip up and talk to God.</p><label class="check" for="done"><input type="checkbox" id="done"> I did it this week</label></section>
+  <section class="save" aria-labelledby="h-save"><div class="sechead"><h2 id="h-save">Save Your Answers</h2></div>
+    <p class="note">Your answers are saved on this phone as you type. To keep a copy, save it as a PDF or copy the text into your notes.</p>
+    <div class="row"><button class="btn" id="pdf" type="button">Save as PDF</button><button class="btn ghost" id="copy" type="button">Copy my answers</button><button class="btn ghost" id="share" type="button" hidden>Share</button></div>
+    <p class="note" id="msg" role="status"></p><textarea id="fallback" rows="6" hidden aria-label="Your answers as text"></textarea></section>
+  <nav class="row pager" aria-label="Other lessons"><a class="btn ghost" href="lesson-11.html">← Lesson 11</a><a class="btn ghost" href="index.html">All lessons</a></nav>
+  <p class="foot">Numbers: Trust the Journey · Lesson 12</p>
+</div>
+<script>window.LESSON = {"key": "numbers-lesson-12", "title": "Numbers Lesson 12: The Six Cities of Refuge", "ids": ["name", "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "t1", "t2", "t3"]};
+(function(){
+  var C = window.LESSON, KEY = C.key, ids = C.ids, answerIds = ids.slice(1);
+  function el(id){ return document.getElementById(id); }
+  function grow(t){ if (!t || t.tagName !== 'TEXTAREA') return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  function load(){
+    var data = {};
+    try { data = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { data = {}; }
+    ids.forEach(function(id){ if (data[id]) el(id).value = data[id]; grow(el(id)); });
+    el('done').checked = !!data.done;
+  }
+  var timer;
+  function save(){
+    var data = { done: el('done').checked, at: Date.now() };
+    ids.forEach(function(id){ data[id] = el(id).value; });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); el('saved').textContent = 'Saved'; }
+    catch (e) { el('saved').textContent = ''; }
+    clearTimeout(timer); timer = setTimeout(function(){ el('saved').textContent = ''; }, 1500);
+  }
+  function progress(){
+    var n = answerIds.filter(function(id){ return el(id).value.trim() !== ''; }).length;
+    el('count').textContent = n + ' of ' + answerIds.length + ' answered';
+    el('fill').style.width = (n / answerIds.length * 100) + '%';
+  }
+  function asText(){
+    var out = [C.title];
+    if (el('name').value.trim()) out.push('Name: ' + el('name').value.trim());
+    out.push('Date: ' + new Date().toLocaleDateString(), '', 'WHAT HAPPENED');
+    document.querySelectorAll('.q').forEach(function(q){
+      var t = q.querySelector('textarea'); if (!t) return;
+      if (t.id === 't1') out.push('', 'THINK ABOUT IT');
+      out.push('Q: ' + q.querySelector('.qt').textContent, 'A: ' + (t.value.trim() || '(no answer)'), '');
+    });
+    out.push('TAKE IT HOME: ' + (el('done').checked ? 'Done' : 'Not yet'));
+    return out.join('\n');
+  }
+  ids.forEach(function(id){ el(id).addEventListener('input', function(){ grow(el(id)); save(); progress(); }); });
+  el('done').addEventListener('change', save);
+  el('pdf').addEventListener('click', function(){
+    el('printdate').textContent = (el('name').value.trim() ? el('name').value.trim() + ' · ' : '') + new Date().toLocaleDateString();
+    ids.forEach(function(id){ grow(el(id)); });
+    try { window.print(); } catch (e) {}
+    el('msg').textContent = 'In the print screen, choose Save as PDF. On iPhone, tap Share, then Print, then share or save the PDF.';
+  });
+  el('copy').addEventListener('click', function(){
+    var text = asText();
+    function fallback(){ var f = el('fallback'); f.hidden = false; f.value = text; grow(f); f.focus(); f.select(); el('msg').textContent = 'Select all of this text and copy it.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ el('msg').textContent = 'Copied. Paste it into your Notes app.'; }, fallback);
+    } else { fallback(); }
+  });
+  if (navigator.share) {
+    el('share').hidden = false;
+    el('share').addEventListener('click', function(){ navigator.share({ title: C.title + ' answers', text: asText() }).catch(function(){}); });
+  }
+  window.addEventListener('beforeprint', function(){ ids.forEach(function(id){ grow(el(id)); }); });
+  load(); progress();
+})();
+</script>
+</body>
+</html>
