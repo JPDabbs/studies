@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 :root{--paper:#F7F3EA;--ink:#1E2329;--muted:#5A6266;--card:#FFFFFF;--line:#DDD6C8;--gold:#F2B84B;--ok:#2E7D4F;
-  --p1:#1F5F6B;--p2:#9C4321;--p3:#2D3A73;--p4:#7A4F0E;
+  --p1:#1F5F6B;--p2:#9C4321;--p3:#2D3A73;--p4:#7A4F0E;--p5:#5A2848;
   --display:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#12181A;--ink:#ECEFEF;--muted:#A6B0B2;--card:#1A2224;--line:#2E3B3E;--ok:#6FCF97;--p1:#9ED3D8;--p2:#F0A889;--p3:#AEB8F0;--p4:#E5C07B;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#12181A;--ink:#ECEFEF;--muted:#A6B0B2;--card:#1A2224;--line:#2E3B3E;--ok:#6FCF97;--p1:#9ED3D8;--p2:#F0A889;--p3:#AEB8F0;--p4:#E5C07B;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#12181A;--ink:#ECEFEF;--muted:#A6B0B2;--card:#1A2224;--line:#2E3B3E;--ok:#6FCF97;--p1:#9ED3D8;--p2:#F0A889;--p3:#AEB8F0;--p4:#E5C07B;--p5:#D7A9C4;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#12181A;--ink:#ECEFEF;--muted:#A6B0B2;--card:#1A2224;--line:#2E3B3E;--ok:#6FCF97;--p1:#9ED3D8;--p2:#F0A889;--p3:#AEB8F0;--p4:#E5C07B;--p5:#D7A9C4;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .top{background:#1E2A44;color:#fff}
@@ -22,7 +22,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:64px;line-heigh
 .lead{margin:6px 0 0;color:#DCE2FF;max-width:44ch}
 .wrap{padding-block:28px 48px;display:flex;flex-direction:column;gap:28px}
 .grp{display:flex;flex-direction:column;gap:10px}
-h2{margin:0;font-family:var(--display);font-weight:800;font-size:22px}
+h2{margin:0 0 -16px;font-family:var(--display);font-weight:800;font-size:22px}
 ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 li a{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
 li a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -31,6 +31,7 @@ li a > span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
 li b{font-weight:600;line-height:1.3}
 li small{color:var(--muted);font-size:14px}
 .st{font-style:normal;font-size:13px;font-weight:600;color:var(--ok);white-space:nowrap}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 9px}
 .foot{margin:0;font-size:13px;color:var(--muted);text-align:center}
 .card{display:flex;flex-direction:column;gap:4px;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);color:var(--ink);text-decoration:none}
 .card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -42,17 +43,20 @@ li small{color:var(--muted);font-size:14px}
 </head>
 <body>
 <header class="top"><div class="in">
-  <p class="eyebrow">Bible studies for teens</p>
+  <p class="eyebrow">Bible studies</p>
   <h1>Studies</h1>
   <p class="lead">Pick your study, then pick this week's lesson.</p>
 </div></header>
 <main class="wrap">
-<a class="card" href="genesis/" style="--c:var(--p1)"><span class="k">20 weeks</span><b>Genesis</b><i>Where It All Begins</i><p>From Creation to Joseph: God keeps His promises, even when people mess up.</p></a>
-<a class="card" href="exodus/" style="--c:var(--p2)"><span class="k">13 weeks</span><b>Exodus</b><i>Set Free</i><p>From a baby in a basket to God's glory on the mountain: God hears His people and sets them free.</p></a>
-<a class="card" href="numbers/" style="--c:var(--p3)"><span class="k">12 weeks</span><b>Numbers</b><i>Trust the Journey</i><p>From the camp in the wilderness to the edge of the Promised Land: God leads His people one step at a time.</p></a>
-<a class="card" href="deuteronomy/" style="--c:var(--p4)"><span class="k">8 weeks</span><b>Deuteronomy</b><i>Choose Life</i><p>Moses' last words before the Promised Land: love God, remember Him, and choose life.</p></a>
-<a class="card" href="joshua/" style="--c:var(--p1)"><span class="k">9 weeks</span><b>Joshua</b><i>Into the Promised Land</i><p>From Rahab's scarlet rope to "as for me and my family": God keeps His promise and brings His people home.</p></a>
-<a class="card" href="judges/" style="--c:var(--p2)"><span class="k">16 weeks</span><b>Judges</b><i>Raised Up by God</i><p>Israel falls away again and again, and God raises up judges to rescue them, from Deborah and Gideon to Samson.</p></a>
+<h2>Adult studies</h2>
+<a class="card" href="philippians/" style="--c:var(--p5)"><span class="tag">Adult</span><span class="k">2 lessons</span><b>Philippians</b><i>Student study</i><p>Philippians 1:9–30. Questions to work through, with space for your own notes.</p></a>
+<h2>Teen studies</h2>
+<a class="card" href="genesis/" style="--c:var(--p1)"><span class="tag">Teen</span><span class="k">20 weeks</span><b>Genesis</b><i>Where It All Begins</i><p>From Creation to Joseph: God keeps His promises, even when people mess up.</p></a>
+<a class="card" href="exodus/" style="--c:var(--p2)"><span class="tag">Teen</span><span class="k">13 weeks</span><b>Exodus</b><i>Set Free</i><p>From a baby in a basket to God's glory on the mountain: God hears His people and sets them free.</p></a>
+<a class="card" href="numbers/" style="--c:var(--p3)"><span class="tag">Teen</span><span class="k">12 weeks</span><b>Numbers</b><i>Trust the Journey</i><p>From the camp in the wilderness to the edge of the Promised Land: God leads His people one step at a time.</p></a>
+<a class="card" href="deuteronomy/" style="--c:var(--p4)"><span class="tag">Teen</span><span class="k">8 weeks</span><b>Deuteronomy</b><i>Choose Life</i><p>Moses' last words before the Promised Land: love God, remember Him, and choose life.</p></a>
+<a class="card" href="joshua/" style="--c:var(--p1)"><span class="tag">Teen</span><span class="k">9 weeks</span><b>Joshua</b><i>Into the Promised Land</i><p>From Rahab's scarlet rope to "as for me and my family": God keeps His promise and brings His people home.</p></a>
+<a class="card" href="judges/" style="--c:var(--p2)"><span class="tag">Teen</span><span class="k">16 weeks</span><b>Judges</b><i>Raised Up by God</i><p>Israel falls away again and again, and God raises up judges to rescue them, from Deborah and Gideon to Samson.</p></a>
 <p class="foot">Your answers are saved on this phone.</p>
 </main>
 </body>
