@@ -25,6 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 img.heroimg{opacity:.9}
 .hero .t{position:absolute;inset:auto 0 0 0;padding:90px max(16px,env(safe-area-inset-left,0px)) 18px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .home-link{position:absolute;top:12px;left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.home-link.home-top{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 .hero:has(img[style*="contain"]) .home-link{top:12px}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1.02;color:#fff;text-wrap:balance}
@@ -94,6 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <header class="hero">
     <svg class="heroimg" viewBox="0 0 386 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="386" height="330" fill="#243049"/><g fill="#F6E7A8"><circle cx="40" cy="40" r="2"/><circle cx="120" cy="70" r="2"/><circle cx="340" cy="50" r="2.5"/><circle cx="300" cy="120" r="1.8"/></g><circle cx="70" cy="90" r="22" fill="#F6E7A8"/><rect x="150" y="30" width="236" height="300" fill="#C8A57A"/><g stroke="#A98454" stroke-width="3"><path d="M150 80 H386 M150 130 H386 M150 180 H386 M150 230 H386 M150 280 H386"/><path d="M210 30 V80 M290 30 V80 M250 80 V130 M330 80 V130 M210 130 V180 M290 130 V180 M250 180 V230 M330 180 V230 M210 230 V280 M290 230 V280"/></g><rect x="214" y="96" width="78" height="68" fill="#3A2A1E"/><rect x="214" y="96" width="78" height="68" fill="#F2B84B" opacity=".35"/><path d="M226 164 C230 200 214 236 226 276 C232 300 222 320 228 330" stroke="#C0272D" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M226 164 C230 200 214 236 226 276" stroke="#E8684A" stroke-width="2" fill="none"/><path d="M0 300 C60 290 110 296 150 290 L150 330 L0 330 Z" fill="#1F5F6B"/></svg>
     <a class="home-link" href="index.html">Joshua · All lessons</a>
+    <a class="home-link home-top" href="../#teen">Home</a>
     <div class="t">
       <span class="pill">Lesson 1 · Into the Land</span>
       <h1>The Prostitute Rahab</h1>

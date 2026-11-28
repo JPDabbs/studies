@@ -25,6 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 img.heroimg{opacity:.9}
 .hero .t{position:absolute;inset:auto 0 0 0;padding:90px max(16px,env(safe-area-inset-left,0px)) 18px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .home-link{position:absolute;top:12px;left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.home-link.home-top{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 .hero:has(img[style*="contain"]) .home-link{top:12px}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1.02;color:#fff;text-wrap:balance}
@@ -94,6 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <header class="hero">
     <svg class="heroimg" viewBox="0 0 386 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="386" height="330" fill="#2C7A87"/><circle cx="320" cy="60" r="30" fill="#F2B84B"/><path d="M0 250 C90 236 170 240 250 228 C310 220 350 226 386 232 L386 330 L0 330 Z" fill="#3E95A2"/><rect x="178" y="140" width="26" height="110" rx="7" fill="#154650"/><path d="M191 196 L158 164 M191 176 L232 148" stroke="#154650" stroke-width="10" stroke-linecap="round"/><circle cx="190" cy="112" r="70" fill="#1F6E7A"/><circle cx="128" cy="138" r="48" fill="#4FA7B3"/><circle cx="252" cy="136" r="50" fill="#4FA7B3"/><circle cx="190" cy="80" r="48" fill="#5DB5C0"/><g fill="#E8684A"><circle cx="142" cy="128" r="8"/><circle cx="234" cy="108" r="8"/><circle cx="178" cy="72" r="8"/><circle cx="260" cy="154" r="8"/><circle cx="156" cy="166" r="7"/><circle cx="212" cy="140" r="8"/><circle cx="114" cy="148" r="7"/></g><path d="M150 300 C210 286 160 268 210 254 C252 242 202 226 240 210" stroke="#F2B84B" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="243" cy="207" r="9" fill="#F2B84B"/><path d="M0 300 C120 292 250 296 386 286 L386 330 L0 330 Z" fill="#1F5F6B"/></svg>
     <a class="home-link" href="index.html">Genesis · All lessons</a>
+    <a class="home-link home-top" href="../#teen">Home</a>
     <div class="t">
       <span class="pill">Lesson 2 · In the Beginning</span>
       <h1>Adam and Eve <small>and the First Sin</small></h1>

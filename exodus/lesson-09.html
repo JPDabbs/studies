@@ -25,6 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 img.heroimg{opacity:.9}
 .hero .t{position:absolute;inset:auto 0 0 0;padding:90px max(16px,env(safe-area-inset-left,0px)) 18px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .home-link{position:absolute;top:12px;left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.home-link.home-top{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 .hero:has(img[style*="contain"]) .home-link{top:12px}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1.02;color:#fff;text-wrap:balance}
@@ -94,6 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <header class="hero">
     <svg class="heroimg" viewBox="0 0 386 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="386" height="330" fill="#E6B56A"/><circle cx="72" cy="70" r="30" fill="#FFE9B0"/><path d="M0 330 L0 236 C60 214 120 150 196 140 C270 132 330 210 386 226 L386 330 Z" fill="#2D3A73"/><path d="M0 330 L0 286 C90 270 200 284 386 266 L386 330 Z" fill="#1E2750"/><g stroke="#11173A" stroke-width="7" stroke-linecap="round"><path d="M196 140 V86"/><path d="M196 104 L170 70 M196 104 L222 70"/><path d="M160 150 V116 M160 128 L172 92"/><path d="M232 150 V116 M232 128 L220 92"/></g><g fill="#11173A"><circle cx="196" cy="76" r="10"/><circle cx="160" cy="106" r="9"/><circle cx="232" cy="106" r="9"/></g><path d="M222 70 V18" stroke="#5A3A22" stroke-width="5" stroke-linecap="round"/><path d="M224 20 C252 14 270 30 298 22 L298 50 C270 58 252 42 224 48 Z" fill="#E8684A"/></svg>
     <a class="home-link" href="index.html">Exodus · All lessons</a>
+    <a class="home-link home-top" href="../#teen">Home</a>
     <div class="t">
       <span class="pill">Lesson 9 · In the Wilderness</span>
       <h1>Jehovah-Nissi <small>The Lord Is My Banner</small></h1>

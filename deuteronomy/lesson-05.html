@@ -25,6 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 img.heroimg{opacity:.9}
 .hero .t{position:absolute;inset:auto 0 0 0;padding:90px max(16px,env(safe-area-inset-left,0px)) 18px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .home-link{position:absolute;top:12px;left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.home-link.home-top{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 .hero:has(img[style*="contain"]) .home-link{top:12px}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1.02;color:#fff;text-wrap:balance}
@@ -94,6 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <header class="hero">
     <svg class="heroimg" viewBox="0 0 386 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="386" height="330" fill="#DCE3F2"/><circle cx="300" cy="80" r="40" fill="#FFF6D8"/><path d="M0 250 C120 236 260 246 386 232 L386 330 L0 330 Z" fill="#2D3A73"/><g fill="none" stroke="#5A6480" stroke-width="12" stroke-linecap="round"><ellipse cx="70" cy="190" rx="30" ry="18"/><ellipse cx="128" cy="176" rx="30" ry="18"/><ellipse cx="258" cy="176" rx="30" ry="18"/><ellipse cx="316" cy="190" rx="30" ry="18"/></g><g fill="none" stroke="#5A6480" stroke-width="12" stroke-linecap="round"><path d="M158 168 C170 160 178 160 184 166"/><path d="M228 166 C216 160 208 160 202 166"/></g><g fill="#F2B84B"><circle cx="193" cy="120" r="6"/><circle cx="176" cy="130" r="4"/><circle cx="212" cy="128" r="4"/></g><g fill="#F2B84B" stroke="#B9852A" stroke-width="3"><ellipse cx="150" cy="262" rx="26" ry="9"/><ellipse cx="150" cy="252" rx="26" ry="9"/><ellipse cx="236" cy="266" rx="26" ry="9"/><ellipse cx="236" cy="256" rx="26" ry="9"/><ellipse cx="236" cy="246" rx="26" ry="9"/></g></svg>
     <a class="home-link" href="index.html">Deuteronomy · All lessons</a>
+    <a class="home-link home-top" href="../#teen">Home</a>
     <div class="t">
       <span class="pill">Lesson 5 · Living God&#x27;s Way</span>
       <h1>Forgive Our Debtors</h1>

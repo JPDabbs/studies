@@ -25,6 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 img.heroimg{opacity:.9}
 .hero .t{position:absolute;inset:auto 0 0 0;padding:90px max(16px,env(safe-area-inset-left,0px)) 18px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .home-link{position:absolute;top:12px;left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.home-link.home-top{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 .hero:has(img[style*="contain"]) .home-link{top:12px}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1.02;color:#fff;text-wrap:balance}
@@ -94,6 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <header class="hero">
     <svg class="heroimg" viewBox="0 0 386 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="386" height="330" fill="#E8B86A"/><circle cx="310" cy="64" r="34" fill="#FFF3D1"/><path d="M0 220 C90 200 180 206 260 196 C320 188 360 194 386 200 L386 330 L0 330 Z" fill="#C98B3C"/><ellipse cx="130" cy="262" rx="78" ry="24" fill="#3B2410"/><ellipse cx="130" cy="256" rx="64" ry="16" fill="#1E1208"/><g transform="translate(220 170) rotate(-8)"><path d="M0 0 L40 -10 L80 0 L96 40 L78 46 L74 30 L74 120 L6 120 L6 30 L2 46 L-16 40 Z" fill="#9C4321"/><rect x="6" y="38" width="68" height="14" fill="#2D3A73"/><rect x="6" y="64" width="68" height="14" fill="#F2B84B"/><rect x="6" y="90" width="68" height="14" fill="#1F5F6B"/></g><path d="M0 304 C120 292 250 298 386 288 L386 330 L0 330 Z" fill="#A9712D"/></svg>
     <a class="home-link" href="index.html">Genesis · All lessons</a>
+    <a class="home-link home-top" href="../#teen">Home</a>
     <div class="t">
       <span class="pill">Lesson 15 · Jacob&#x27;s Family</span>
       <h1>Joseph Is Sold <small>into Slavery</small></h1>

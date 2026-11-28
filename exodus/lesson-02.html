@@ -25,6 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 img.heroimg{opacity:.9}
 .hero .t{position:absolute;inset:auto 0 0 0;padding:90px max(16px,env(safe-area-inset-left,0px)) 18px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .home-link{position:absolute;top:12px;left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.home-link.home-top{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 .hero:has(img[style*="contain"]) .home-link{top:12px}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1.02;color:#fff;text-wrap:balance}
@@ -94,6 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <header class="hero">
     <svg class="heroimg" viewBox="0 0 386 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="386" height="330" fill="#E9A857"/><circle cx="300" cy="78" r="34" fill="#FFF1C9"/><path d="M0 220 C80 200 160 214 240 200 C300 190 350 196 386 204 L386 330 L0 330 Z" fill="#D48A3C"/><path d="M0 262 C110 248 230 258 386 244 L386 330 L0 330 Z" fill="#B86E2A"/><ellipse cx="190" cy="248" rx="58" ry="14" fill="#6B4220"/><rect x="132" y="214" width="116" height="34" fill="#8C5A2E"/><path d="M132 222 H248 M132 236 H248" stroke="#6B4220" stroke-width="3"/><path d="M142 214 V160 M238 214 V160 M136 160 H244" stroke="#4A2E16" stroke-width="7" stroke-linecap="round"/><path d="M190 160 V196" stroke="#4A2E16" stroke-width="3"/><rect x="182" y="196" width="16" height="14" rx="3" fill="#4A2E16"/><g fill="#1F5F6B"><circle cx="88" cy="196" r="11"/><path d="M76 210 h24 l6 44 h-36 z"/></g><g fill="#1F5F6B" opacity=".75"><circle cx="300" cy="206" r="9"/><path d="M290 218 h20 l5 36 h-30 z"/><circle cx="328" cy="212" r="8"/><path d="M319 223 h18 l4 31 h-26 z"/></g></svg>
     <a class="home-link" href="index.html">Exodus · All lessons</a>
+    <a class="home-link home-top" href="../#teen">Home</a>
     <div class="t">
       <span class="pill">Lesson 2 · Moses Is Called</span>
       <h1>Moses Kills a Man</h1>

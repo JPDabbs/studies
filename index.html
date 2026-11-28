@@ -53,10 +53,15 @@ li small{color:var(--muted);font-size:14px}
 .card b{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.05}
 .card i{font-style:normal;font-family:var(--display);font-weight:600;font-size:20px;color:var(--c)}
 .card p{margin:6px 0 0;color:var(--muted)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.toprow .homelink{margin:0}
+.guides-link{margin-left:auto;color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.guides-link:focus-visible{outline:3px solid #F6D58A;outline-offset:2px}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
+  <div class="toprow"><a class="guides-link" href="guides/">Teacher &amp; Student guides</a></div>
   <p class="eyebrow">Bible studies</p>
   <h1>Studies</h1>
   <p class="lead">Pick your study, then pick this week's lesson.</p>

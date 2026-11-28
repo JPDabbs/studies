@@ -25,6 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 img.heroimg{opacity:.9}
 .hero .t{position:absolute;inset:auto 0 0 0;padding:90px max(16px,env(safe-area-inset-left,0px)) 18px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .home-link{position:absolute;top:12px;left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.home-link.home-top{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 .hero:has(img[style*="contain"]) .home-link{top:12px}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1.02;color:#fff;text-wrap:balance}
@@ -94,6 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <header class="hero">
     <svg class="heroimg" viewBox="0 0 386 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="386" height="330" fill="#F3E1B8"/><circle cx="310" cy="70" r="32" fill="#FFF6D8"/><path d="M0 170 C80 160 150 176 230 164 C300 154 350 160 386 156 L386 330 L0 330 Z" fill="#B8955A"/><path d="M0 190 C40 186 70 200 110 196 L110 330 L0 330 Z" fill="#1F5F6B"/><path d="M276 196 C310 190 350 200 386 192 L386 330 L276 330 Z" fill="#1F5F6B"/><path d="M0 190 C40 186 70 200 110 196 L110 210 C70 214 40 202 0 206 Z" fill="#9ED3D8"/><path d="M276 196 C310 190 350 200 386 192 L386 206 C350 214 310 204 276 210 Z" fill="#9ED3D8"/><path d="M110 196 L276 196 L276 330 L110 330 Z" fill="#C8A57A"/><g fill="#8C6A3E"><ellipse cx="150" cy="300" rx="18" ry="10"/><ellipse cx="186" cy="296" rx="20" ry="11"/><ellipse cx="222" cy="300" rx="17" ry="10"/><ellipse cx="168" cy="284" rx="16" ry="9"/><ellipse cx="204" cy="282" rx="17" ry="10"/><ellipse cx="186" cy="268" rx="15" ry="9"/></g><g><rect x="160" y="214" width="66" height="26" fill="#F2B84B"/><path d="M152 222 H234 M152 236 H234" stroke="#7A4F0E" stroke-width="4" stroke-linecap="round"/><g fill="#3A2A1E"><circle cx="150" cy="210" r="7"/><circle cx="236" cy="210" r="7"/><rect x="144" y="218" width="12" height="26" rx="4"/><rect x="230" y="218" width="12" height="26" rx="4"/></g></g></svg>
     <a class="home-link" href="index.html">Joshua · All lessons</a>
+    <a class="home-link home-top" href="../#teen">Home</a>
     <div class="t">
       <span class="pill">Lesson 2 · Into the Land</span>
       <h1>Crossing the Jordan</h1>

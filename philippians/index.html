@@ -148,6 +148,8 @@ textarea[hidden]{display:none}
   .view{animation:in .35s ease both}
   @keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
+.head-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.guides-link{font-family:var(--ui);font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -342,7 +344,7 @@ function renderHome(){
       <span class="chev" aria-hidden="true">›</span></a></li>`;
   }).join("");
   app.innerHTML = `<div class="view">
-    <header class="lib-head"><a class="back" href="../">‹ All studies</a><span class="eyebrow">Adult Bible Study</span><h1>Study Library</h1></header>
+    <header class="lib-head"><div class="head-row"><a class="back" href="../#adult">‹ All studies</a><a class="guides-link" href="../guides/#philippians">Teacher &amp; Student guides</a></div><span class="eyebrow">Adult Bible Study</span><h1>Study Library</h1></header>
     <article class="book">
       <div class="book-cover"><span class="tag">${book.audience}</span><h2>${book.book}</h2><span class="meta">${book.lessons.length} lessons</span></div>
       <ol class="lessons">${rows}</ol>
@@ -365,7 +367,7 @@ function renderLesson(lesson, idx){
     </section>`).join("");
   const prev = book.lessons[idx-1], next = book.lessons[idx+1];
   app.innerHTML = `<div class="view">
-    <div class="bar"><div class="bar-top"><a class="back" href="#">‹ Library</a><span class="bar-title">${esc(lesson.ref)}</span></div>
+    <div class="bar"><div class="bar-top"><a class="back" href="#">‹ Philippians</a><span class="bar-title">${esc(lesson.ref)}</span><a class="back" href="../#adult">Home</a></div>
       <nav class="rail" aria-label="Sections">${rail}</nav></div>
     <header class="lesson-head"><span class="eyebrow">${book.book} · Lesson ${idx+1}</span>
       <h1>${esc(lesson.titleA)} <em>${esc(lesson.titleB)}</em></h1>

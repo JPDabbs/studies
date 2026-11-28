@@ -25,6 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 img.heroimg{opacity:.9}
 .hero .t{position:absolute;inset:auto 0 0 0;padding:90px max(16px,env(safe-area-inset-left,0px)) 18px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .home-link{position:absolute;top:12px;left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.home-link.home-top{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 .hero:has(img[style*="contain"]) .home-link{top:12px}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1.02;color:#fff;text-wrap:balance}
@@ -94,6 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <header class="hero">
     <svg class="heroimg" viewBox="0 0 386 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="386" height="330" fill="#2B2034"/><path d="M0 270 H386 V330 H0 Z" fill="#3A2A1E"/><rect x="40" y="40" width="306" height="24" fill="#8C6A3E"/><g fill="#C8A57A"><rect x="110" y="64" width="34" height="206"/><rect x="242" y="64" width="34" height="206"/></g><g stroke="#3A2A1E" stroke-width="4" fill="none"><path d="M120 120 l14 18 l-10 16 M252 160 l14 -14 l-8 20"/></g><g fill="#7A4F0E"><circle cx="193" cy="150" r="14"/><path d="M180 164 h26 l10 70 h-46 z"/><path d="M180 172 L144 140 M206 172 L242 140" stroke="#7A4F0E" stroke-width="12" stroke-linecap="round"/></g><path d="M180 140 C176 170 172 200 176 236 M206 140 C210 170 214 200 210 236" stroke="#3A2A1E" stroke-width="5" fill="none"/><g fill="#8C6A3E"><path d="M60 70 l20 10 l-10 18 z"/><path d="M300 74 l22 6 l-6 20 z"/><path d="M200 66 l16 4 l-4 14 z"/></g></svg>
     <a class="home-link" href="index.html">Judges · All lessons</a>
+    <a class="home-link home-top" href="../#teen">Home</a>
     <div class="t">
       <span class="pill">Lesson 14 · Whatever Seemed Right</span>
       <h1>Samson and Delilah</h1>

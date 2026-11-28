@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teacher &amp; Student Guides</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--paper:#F7F3EA;--ink:#1E2329;--muted:#5A6266;--card:#FFFFFF;--line:#DDD6C8;--gold:#F2B84B;--ok:#2E7D4F;--err:#A3361B;
+  --p1:#1F5F6B;--p2:#9C4321;--p3:#2D3A73;--p4:#7A4F0E;--p5:#5A2848;--btn:#1E2A44;--on-btn:#FFFFFF;
+  --display:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#12181A;--ink:#ECEFEF;--muted:#A6B0B2;--card:#1A2224;--line:#2E3B3E;--ok:#6FCF97;--err:#F0A889;--p1:#9ED3D8;--p2:#F0A889;--p3:#AEB8F0;--p4:#E5C07B;--p5:#D7A9C4;--btn:#DCE2FF;--on-btn:#12181A;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#12181A;--ink:#ECEFEF;--muted:#A6B0B2;--card:#1A2224;--line:#2E3B3E;--ok:#6FCF97;--err:#F0A889;--p1:#9ED3D8;--p2:#F0A889;--p3:#AEB8F0;--p4:#E5C07B;--p5:#D7A9C4;--btn:#DCE2FF;--on-btn:#12181A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.top{background:#1E2A44;color:#fff}
+.top .in,.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top .in{padding-block:24px 32px;display:flex;flex-direction:column;gap:8px}
+.homelink{align-self:flex-start;color:#F6D58A;font-weight:700;font-size:15px;text-decoration:none;padding:4px 0;margin-bottom:10px}
+.homelink:focus-visible{outline:3px solid #F6D58A;outline-offset:2px}
+.eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F6D58A}
+h1{margin:0;font-family:var(--display);font-weight:800;font-size:44px;line-height:1;letter-spacing:-.02em}
+.lead{margin:6px 0 0;color:#DCE2FF;max-width:46ch}
+.wrap{padding-block:24px 48px;display:flex;flex-direction:column;gap:28px}
+h2{margin:0;font-family:var(--display);font-weight:800;font-size:26px}
+.grp{display:flex;flex-direction:column;gap:12px}
+.lock{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.lock p{margin:0}
+.lock .k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lock form{display:flex;gap:8px;flex-wrap:wrap}
+.lock input{flex:1 1 160px;min-height:46px;font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.lock input:focus-visible,.lock button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lock button{min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:var(--btn);color:var(--on-btn);font:inherit;font-weight:700;cursor:pointer}
+.msg{font-size:15px;font-weight:600}
+.msg.bad{color:var(--err)}
+.msg.good{color:var(--ok)}
+.study{display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);scroll-margin-top:16px}
+.study:target{box-shadow:0 0 0 3px var(--gold)}
+.study .name{display:flex;flex-direction:column}
+.study b{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05}
+.study i{font-style:normal;font-family:var(--display);font-weight:600;font-size:18px;color:var(--c)}
+.study small{color:var(--muted);font-size:14px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:380px){.btns{grid-template-columns:1fr}}
+.btn{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:8px 12px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.25;border:1px solid var(--line);color:var(--ink);background:var(--paper);cursor:pointer;font-family:inherit;text-align:left}
+.btn span{font-weight:500;font-size:13px;color:var(--muted)}
+.btn.student{background:var(--c);border-color:var(--c);color:#fff}
+.btn.student span{color:rgba(255,255,255,.85)}
+:root[data-theme="dark"] .btn.student,:root[data-theme="dark"] .btn.student span{color:#12181A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.student,:root:not([data-theme="light"]) .btn.student span{color:#12181A}}
+.btn.locked{border-style:dashed}
+.foot{margin:0;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="homelink" href="../">‹ All studies</a>
+  <p class="eyebrow">Print or share</p>
+  <h1>Teacher &amp; Student Guides</h1>
+  <p class="lead">Every published study as a printable PDF. Student booklets are open to everyone. Teacher guides include the answers and need the leader passcode.</p>
+</div></header>
+<main class="wrap">
+
+<section class="lock" id="lock" aria-labelledby="lock-h">
+  <p class="k" id="lock-h">For leaders</p>
+  <p id="lock-text">Enter the leader passcode to open the teacher guides.</p>
+  <form id="lock-form" autocomplete="off">
+    <label for="code" style="position:absolute;left:-9999px">Leader passcode</label>
+    <input id="code" type="password" placeholder="Leader passcode" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button type="submit">Unlock</button>
+  </form>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+</section>
+
+<section class="grp" aria-labelledby="teen-h">
+<h2 id="teen-h">Teen studies</h2>
+<article class="study" id="genesis" style="--c:var(--p1)"><div class="name"><b>Genesis</b><i>Where It All Begins</i><small>20 lessons</small></div><div class="btns"><a class="btn student" href="genesis-student.pdf">Student booklet<span>PDF · 23 pages</span></a><button class="btn teacher locked" data-book="genesis">Teacher guide<span>Passcode needed</span></button></div></article>
+<article class="study" id="exodus" style="--c:var(--p2)"><div class="name"><b>Exodus</b><i>Set Free</i><small>13 lessons</small></div><div class="btns"><a class="btn student" href="exodus-student.pdf">Student booklet<span>PDF · 18 pages</span></a><button class="btn teacher locked" data-book="exodus">Teacher guide<span>Passcode needed</span></button></div></article>
+<article class="study" id="numbers" style="--c:var(--p3)"><div class="name"><b>Numbers</b><i>Trust the Journey</i><small>12 lessons</small></div><div class="btns"><a class="btn student" href="numbers-student.pdf">Student booklet<span>PDF · 16 pages</span></a><button class="btn teacher locked" data-book="numbers">Teacher guide<span>Passcode needed</span></button></div></article>
+<article class="study" id="deuteronomy" style="--c:var(--p4)"><div class="name"><b>Deuteronomy</b><i>Choose Life</i><small>8 lessons</small></div><div class="btns"><a class="btn student" href="deuteronomy-student.pdf">Student booklet<span>PDF · 12 pages</span></a><button class="btn teacher locked" data-book="deuteronomy">Teacher guide<span>Passcode needed</span></button></div></article>
+<article class="study" id="joshua" style="--c:var(--p1)"><div class="name"><b>Joshua</b><i>Into the Promised Land</i><small>9 lessons</small></div><div class="btns"><a class="btn student" href="joshua-student.pdf">Student booklet<span>PDF · 13 pages</span></a><button class="btn teacher locked" data-book="joshua">Teacher guide<span>Passcode needed</span></button></div></article>
+<article class="study" id="judges" style="--c:var(--p2)"><div class="name"><b>Judges</b><i>Raised Up by God</i><small>16 lessons</small></div><div class="btns"><a class="btn student" href="judges-student.pdf">Student booklet<span>PDF · 20 pages</span></a><button class="btn teacher locked" data-book="judges">Teacher guide<span>Passcode needed</span></button></div></article>
+</section>
+
+<section class="grp" aria-labelledby="adult-h">
+<h2 id="adult-h">Adult studies</h2>
+<article class="study" id="philippians" style="--c:var(--p5)"><div class="name"><b>Philippians</b><i>Philippians 1:9–19</i><small>1 lesson so far</small></div><div class="btns"><a class="btn student" href="philippians-student.pdf">Student handout<span>PDF · 3 pages</span></a><button class="btn teacher locked" data-book="philippians">Teacher guide<span>Passcode needed</span></button></div></article>
+</section>
+
+<p class="foot">Tip: open a PDF, then use Share › Print to print it.</p>
+</main>
+<script>
+(function(){
+  var KEY='guides-unlock', folder=null;
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
+  function sha(s){
+    if(window.crypto&&crypto.subtle){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return hex(b).slice(0,16)})}
+    return Promise.resolve('');
+  }
+  function unlock(h){
+    folder='t-'+h;
+    document.querySelectorAll('.btn.teacher').forEach(function(b){
+      var a=document.createElement('a');
+      a.className='btn teacher';
+      a.href=folder+'/'+b.getAttribute('data-book')+'-teacher.pdf';
+      a.innerHTML='Teacher guide<span>PDF · with answers</span>';
+      b.replaceWith(a);
+    });
+    document.getElementById('lock-text').textContent='Teacher guides are unlocked on this device.';
+    document.getElementById('lock-form').hidden=true;
+  }
+  function tryCode(code,quiet){
+    return sha(code.trim().toLowerCase()).then(function(h){
+      return fetch('t-'+h+'/genesis-teacher.pdf',{method:'HEAD'}).then(function(r){
+        if(r.ok){unlock(h);try{sessionStorage.setItem(KEY,h)}catch(e){};if(!quiet)msg('Unlocked. Tap any teacher guide.','good');return true}
+        if(!quiet)msg('That passcode didn’t work. Try again.','bad');return false;
+      });
+    }).catch(function(){if(!quiet)msg('Couldn’t check the passcode. Check your connection and try again.','bad')});
+  }
+  function msg(t,c){var m=document.getElementById('msg');m.textContent=t;m.className='msg '+(c||'')}
+  document.getElementById('lock-form').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('code').value;if(v)tryCode(v)});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button.btn.teacher');if(!b)return;
+    var lock=document.getElementById('lock');lock.scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('code').focus({preventScroll:true});
+    msg('Enter the leader passcode first.','');
+  });
+  try{var saved=sessionStorage.getItem(KEY);if(saved)unlock(saved)}catch(e){}
+})();
+</script>
+</body>
+</html>

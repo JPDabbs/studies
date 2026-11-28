@@ -25,6 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 img.heroimg{opacity:.9}
 .hero .t{position:absolute;inset:auto 0 0 0;padding:90px max(16px,env(safe-area-inset-left,0px)) 18px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .home-link{position:absolute;top:12px;left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.home-link.home-top{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 .hero:has(img[style*="contain"]) .home-link{top:12px}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1.02;color:#fff;text-wrap:balance}
@@ -94,6 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <header class="hero">
     <svg class="heroimg" viewBox="0 0 386 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="386" height="330" fill="#3A2A1E"/><circle cx="193" cy="140" r="110" fill="#F2B84B" opacity=".1"/><path d="M0 270 H386 V330 H0 Z" fill="#2A1E14"/><rect x="120" y="230" width="146" height="40" fill="#7A4F0E"/><rect x="110" y="222" width="166" height="12" fill="#9C6B36"/><g fill="#C9CED6" stroke="#8C939E" stroke-width="3"><circle cx="193" cy="120" r="18"/><path d="M175 140 h36 l10 82 h-56 z"/><path d="M175 150 l-20 30 M211 150 l20 30" stroke-width="10" stroke-linecap="round"/></g><path d="M185 116 h4 M197 116 h4" stroke="#8C939E" stroke-width="3"/><g fill="#F2B84B"><path d="M70 230 C64 214 76 206 72 192 C86 204 86 220 78 230 Z"/><path d="M316 230 C310 214 322 206 318 192 C332 204 332 220 324 230 Z"/></g><rect x="66" y="230" width="16" height="12" fill="#9C6B36"/><rect x="312" y="230" width="16" height="12" fill="#9C6B36"/></svg>
     <a class="home-link" href="index.html">Judges · All lessons</a>
+    <a class="home-link home-top" href="../#teen">Home</a>
     <div class="t">
       <span class="pill">Lesson 15 · Whatever Seemed Right</span>
       <h1>Micah Makes His Own God</h1>

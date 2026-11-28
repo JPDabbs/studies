@@ -25,6 +25,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 img.heroimg{opacity:.9}
 .hero .t{position:absolute;inset:auto 0 0 0;padding:90px max(16px,env(safe-area-inset-left,0px)) 18px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.55) 55%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .home-link{position:absolute;top:12px;left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-size:13px;font-weight:600;text-decoration:none;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
+.home-link.home-top{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
 .hero:has(img[style*="contain"]) .home-link{top:12px}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1.02;color:#fff;text-wrap:balance}
@@ -94,6 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <header class="hero">
     <svg class="heroimg" viewBox="0 0 386 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="386" height="330" fill="#2D3A73"/><rect y="150" width="386" height="80" fill="#4453A0"/><circle cx="300" cy="196" r="54" fill="#F2B84B"/><rect y="196" width="386" height="134" fill="#2D3A73"/><path d="M0 214 C100 206 200 210 300 204 C340 202 370 204 386 206 L386 236 C300 242 200 240 100 246 C60 248 20 248 0 250 Z" fill="#6B7BC9" opacity=".7"/><path d="M0 270 C100 260 220 262 386 254 L386 330 L0 330 Z" fill="#1D2448"/><g fill="#0F1430"><circle cx="150" cy="186" r="11"/><path d="M140 198 L162 198 L168 262 L134 262 Z"/><path d="M162 210 L196 186" stroke="#0F1430" stroke-width="6" stroke-linecap="round"/><path d="M118 266 L132 214" stroke="#0F1430" stroke-width="5" stroke-linecap="round"/><path d="M150 262 L142 296 M158 262 L170 294" stroke="#0F1430" stroke-width="7" stroke-linecap="round"/></g><g fill="#F2B84B" opacity=".85"><circle cx="60" cy="50" r="2"/><circle cx="120" cy="30" r="2"/><circle cx="210" cy="60" r="1.8"/><circle cx="40" cy="110" r="1.6"/></g></svg>
     <a class="home-link" href="index.html">Genesis · All lessons</a>
+    <a class="home-link home-top" href="../#teen">Home</a>
     <div class="t">
       <span class="pill">Lesson 14 · Jacob&#x27;s Family</span>
       <h1>Jacob Wrestles <small>with God</small></h1>
