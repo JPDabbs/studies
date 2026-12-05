@@ -46,6 +46,9 @@ li small{color:var(--muted);font-size:14px}
 .panel h2{font-size:30px}
 .panel{display:flex;flex-direction:column;gap:14px}
 .panel[hidden]{display:none}
+.card.soon{opacity:.55;cursor:not-allowed;filter:grayscale(1)}
+.card.soon .soon-pill{align-self:flex-start;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.grp-btn .books li.soon{opacity:.6}
 .foot{margin:0;font-size:13px;color:var(--muted);text-align:center}
 .card{display:flex;flex-direction:column;gap:4px;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);color:var(--ink);text-decoration:none}
 .card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -69,7 +72,7 @@ li small{color:var(--muted);font-size:14px}
 <main class="wrap">
 <nav class="groups" id="choose" aria-label="Study groups">
 <a class="grp-btn" href="#teen" style="--g:#1E2A44"><span class="k">6 studies</span><b>Teen</b><span class="go" aria-hidden="true">Open ›</span><ul class="books"><li>Genesis</li><li>Exodus</li><li>Numbers</li><li>Deuteronomy</li><li>Joshua</li><li>Judges</li></ul></a>
-<a class="grp-btn" href="#adult" style="--g:#5A2848"><span class="k">1 study</span><b>Adult</b><span class="go" aria-hidden="true">Open ›</span><ul class="books"><li>Philippians</li></ul></a>
+<a class="grp-btn" href="#adult" style="--g:#5A2848"><span class="k">1 study · 1 coming soon</span><b>Adult</b><span class="go" aria-hidden="true">Open ›</span><ul class="books"><li>Philippians</li><li class="soon">Matthew (soon)</li></ul></a>
 </nav>
 <section class="panel" id="teen" hidden>
 <a class="back" href="#">‹ All studies</a>
@@ -85,6 +88,7 @@ li small{color:var(--muted);font-size:14px}
 <a class="back" href="#">‹ All studies</a>
 <h2>Adult studies</h2>
 <a class="card" href="philippians/" style="--c:var(--p5)"><span class="k">2 lessons</span><b>Philippians</b><i>Student study</i><p>Philippians 1:9–30. Questions to work through, with space for your own notes.</p></a>
+<div class="card soon" style="--c:var(--p5)" aria-disabled="true"><span class="k">1 lesson</span><b>Matthew</b><i>Sermon on the Mount</i><p>Matthew 7:13–23. Questions to work through, with space for your own notes.</p><span class="soon-pill">Coming soon</span></div>
 </section>
 <p class="foot">Your answers are saved on this phone.</p>
 </main>

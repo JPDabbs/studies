@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matthew Study</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Studies">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ECEDE8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Manrope:wght@500;600;700&display=swap">
+<style>
+/* Layout: a quiet reading app. Library shelf -> book -> lesson; one column, sticky lesson bar with a section rail. */
+:root{
+  --bg:#ECEDE8;        /* stone, faint sage */
+  --surface:#F7F7F3;
+  --ink:#1C211F;
+  --muted:#5E6661;
+  --line:#D5D8D0;
+  --accent:#5A2848;    /* Tyrian purple */
+  --accent-soft:#E7DCE2;
+  --on-accent:#F7F1F4;
+  --display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --body:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --ui:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131614;--surface:#1B1F1D;--ink:#E9EAE4;--muted:#9AA29C;--line:#2C322F;
+  --accent:#D7A9C4;--accent-soft:#33232D;--on-accent:#1E1219;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131614;--surface:#1B1F1D;--ink:#E9EAE4;--muted:#9AA29C;--line:#2C322F;
+  --accent:#D7A9C4;--accent-soft:#33232D;--on-accent:#1E1219;color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:560px;margin:0 auto;padding-block:8px 64px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.eyebrow{font-family:var(--ui);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
+
+/* ---------- Library ---------- */
+.lib-head{padding:28px 0 22px;display:grid;gap:6px}
+.lib-head h1{font-size:40px;line-height:1.05;letter-spacing:-.01em}
+.lib-head p{margin:0;color:var(--muted);font-size:17px}
+.book{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.book-cover{background:var(--accent);color:var(--on-accent);padding:26px 22px 22px;display:grid;gap:10px;position:relative}
+.book-cover .eyebrow{color:var(--on-accent);opacity:.75}
+.book-cover h2{font-size:44px;line-height:1;font-style:italic;letter-spacing:-.01em}
+.book-cover .meta{font-family:var(--ui);font-size:13px;font-weight:600;opacity:.85}
+.tag{display:inline-block;font-family:var(--ui);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid currentColor;border-radius:99px;padding:3px 9px;justify-self:start}
+.lessons{list-style:none;margin:0;padding:6px 0}
+.lessons a{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 20px;color:inherit;text-decoration:none}
+.lessons li+li a{border-top:1px solid var(--line)}
+.lessons .num{font-family:var(--display);font-size:30px;font-style:italic;color:var(--accent);width:28px;text-align:center;line-height:1}
+.lessons .t{min-width:0}
+.lessons .t strong{display:block;font-family:var(--display);font-weight:500;font-size:21px;line-height:1.2}
+.lessons .t span{font-family:var(--ui);font-size:13px;color:var(--muted);font-weight:600}
+.lessons .chev{color:var(--muted);font-family:var(--ui)}
+.lessons a:active{background:var(--accent-soft)}
+.prog{font-family:var(--ui);font-size:12px;font-weight:700;color:var(--accent)}
+.shelf-note{margin:22px 4px 0;font-family:var(--ui);font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ---------- Lesson ---------- */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
+  border-bottom:1px solid var(--line)}
+.bar-top{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui);font-weight:700;font-size:14px;color:var(--accent);text-decoration:none;padding:6px 0}
+.bar-title{margin-left:auto;font-family:var(--ui);font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rail{max-width:560px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0 12px;scroll-snap-type:x proximity}
+.rail::-webkit-scrollbar{display:none}
+.rail a{flex:none;scroll-snap-align:start;font-family:var(--ui);font-size:13px;font-weight:600;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:99px;padding:7px 13px;background:var(--surface)}
+.rail a.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+.lesson-head{padding:30px 0 8px;display:grid;gap:8px}
+.lesson-head h1{font-size:42px;line-height:1.02;letter-spacing:-.015em}
+.lesson-head h1 em{color:var(--accent)}
+.lesson-head .intro{margin:6px 0 0;font-style:italic;color:var(--muted);font-size:17px;max-width:34em}
+
+section{scroll-margin-top:110px;padding-top:34px}
+.sec-head{display:grid;gap:4px;margin-bottom:16px}
+.sec-head h2{font-size:28px;line-height:1.15}
+.sec-head .ref{font-family:var(--ui);font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+
+/* main ideas */
+.ideas{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.ideas li{padding:16px 0;border-top:1px solid var(--line);font-size:20px;line-height:1.4;display:grid;grid-template-columns:22px 1fr;gap:10px}
+.ideas li:last-child{border-bottom:1px solid var(--line)}
+.ideas li::before{content:"";width:7px;height:7px;background:var(--accent);transform:rotate(45deg);margin-top:.6em;margin-left:4px}
+
+/* questions */
+.qs{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:q}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 12px;display:grid;gap:8px}
+.q-row{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:baseline}
+.q-n{font-family:var(--ui);font-size:13px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.q-text{min-width:0;font-size:18.5px;line-height:1.45}
+.blank{display:inline-block;min-width:3.2em;border-bottom:1.5px solid var(--accent);transform:translateY(-.18em);margin:0 .1em}
+.subs{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.subs li{display:grid;grid-template-columns:20px 1fr;gap:6px}
+.subs .q-n{font-size:12px}
+.note-btn{justify-self:start;margin-left:34px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;cursor:pointer;
+  font-family:var(--ui);font-size:12.5px;font-weight:700;color:var(--muted)}
+.note-btn .dot{width:6px;height:6px;border-radius:50%;border:1.5px solid currentColor}
+.note-btn.has{color:var(--accent)}
+.note-btn.has .dot{background:currentColor}
+textarea{display:block;width:100%;min-height:92px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.5;padding:10px 12px}
+textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+textarea[hidden]{display:none}
+
+.think{margin-top:22px;border-radius:var(--r);background:var(--accent-soft);padding:18px 18px 8px}
+.think h3{font-family:var(--ui);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.think .qs{gap:0}
+.think .q{background:none;border:0;border-radius:0;padding:12px 0 10px;border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.think .q:first-child{border-top:0}
+.think .q-text{font-style:italic}
+.think .q-row{grid-template-columns:1fr}
+.think .note-btn{margin-left:0}
+
+.home-sec{margin-top:40px;background:var(--accent);color:var(--on-accent);border-radius:20px;padding:24px 20px 14px}
+.home-sec .sec-head h2{color:var(--on-accent)}
+.home-sec .eyebrow{color:var(--on-accent);opacity:.75}
+.home-sec .q{background:none;border:0;border-top:1px solid color-mix(in srgb,var(--on-accent) 25%,transparent);border-radius:0;padding:14px 0 10px}
+.home-sec .q:first-child{border-top:0}
+.home-sec .q-n,.home-sec .note-btn,.home-sec .note-btn.has{color:var(--on-accent)}
+.home-sec .note-btn{opacity:.8}
+.home-sec textarea{background:color-mix(in srgb,var(--on-accent) 12%,transparent);color:var(--on-accent);border-color:color-mix(in srgb,var(--on-accent) 30%,transparent)}
+.home-sec textarea:focus{outline-color:var(--on-accent)}
+
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:28px;font-family:var(--ui);font-size:14px;font-weight:700}
+.next a{color:var(--accent);text-decoration:none;padding:10px 0}
+.foot{margin-top:24px;font-family:var(--ui);font-size:12.5px;color:var(--muted);text-align:center}
+
+@media (prefers-reduced-motion:no-preference){
+  .view{animation:in .35s ease both}
+  @keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+.head-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.guides-link{font-family:var(--ui);font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.rv{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
+.rv h3{font-family:var(--ui);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.rv-list{margin:0;padding-left:20px;display:grid;gap:4px}
+.rv-match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rv-match ol,.rv-match ul{margin:0;padding-left:20px;display:grid;gap:6px;align-content:start}
+.rv-match ol{list-style:decimal}.rv-match ul{list-style:lower-alpha}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+
+<script>
+/* ---------- Content (Jason's Student Version text) ---------- */
+const B = "\u0001"; // blank marker
+const LIBRARY = [{
+  id:"matthew", book:"Matthew", audience:"Adult", subtitle:"The Sermon on the Mount",
+  lessons:[
+    {
+      id:"matt-7-13", ref:"Matthew 7:13–23", titleA:"Matthew", titleB:"7:13–23",
+      intro:"Read the passage, then work through the questions. Write your thoughts in the space below each one.",
+      ideas:[
+        "Two gates, two trees, two kinds of followers. Jesus calls us through the narrow gate, and the people who truly follow Him are known by their fruit, not by what they say."
+      ],
+      review:{ref:"Matthew 7:7–11", items:[
+        {label:"Put these phrases in order", list:["will find, knock and","ask and it will","it will be opened","seek and you","be given to you"]},
+        {label:"Match the following", pairs:[["If he asks for a fish","Will give what is good"],["If he asks for a loaf","Will he give him a snake?"],["The Father who is in heaven","Will he give him a stone?"]]}
+      ]},
+      parts:[
+        {title:"The Narrow Gate", ref:"vs. 13–14", qs:[
+          "Which gate does Jesus instruct us to enter? (vs. 13)",
+          "Where does the wide gate lead?",
+          "How many people enter the wide gate?",
+          "Where does the narrow gate lead? (vs. 14)",
+          "How many people find it?"
+        ], think:[]},
+        {title:"The Tree and Its Fruit", ref:"vs. 15–20", qs:[
+          "Who does Jesus caution us about? (vs. 15)",
+          "How do they appear?",
+          "Inwardly, what are they?",
+          "Who is “them” in vs. 16?",
+          "What cannot be gathered from thornbushes and thistles?",
+          "Every good tree bears ____ fruit, and every bad tree bears ____ fruit. (vs. 17)",
+          "Is it possible for a good tree to bear bad fruit, and vice versa? (vs. 18)",
+          "What happens to trees that do not bear good fruit? (vs. 19)",
+          "What does vs. 20 say? What does it mean?"
+        ], think:[]},
+        {title:"True Disciples", ref:"vs. 21–23", qs:[
+          "Will everyone who calls out the Lord's name enter the Kingdom of Heaven? (vs. 21)",
+          "Who does enter?",
+          "What three things did the people who are trying to enter heaven say they did? (vs. 22)",
+          "What is God's response to them? (vs. 23)",
+          "What does he direct them to do?",
+          "“Lawlessness” (vs. 23)"
+        ], think:[]}
+      ],
+      home:[
+        "What type of tree do we see ourselves as?",
+        "What about that the Lord sees us?",
+        "What is God calling us to do in response to this lesson?"
+      ]
+    }
+  ]
+}];
+
+/* ---------- Private notes (this device only) ---------- */
+const store = {
+  get(k){ try{ return localStorage.getItem("note:"+k) || ""; }catch(e){ return mem[k] || ""; } },
+  set(k,v){ mem[k]=v; try{ v ? localStorage.setItem("note:"+k,v) : localStorage.removeItem("note:"+k); }catch(e){} }
+};
+const mem = {};
+
+/* ---------- Rendering ---------- */
+const app = document.getElementById("app");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = s => esc(s).replace(/_{3,}/g, '<span class="blank" aria-label="blank"></span>');
+const romanNums = ["1","2","3","4","5","6","7","8","9"];
+
+function allKeys(lesson){
+  const keys = [];
+  lesson.parts.forEach((p,pi)=>{
+    p.qs.forEach((q,qi)=>keys.push(`${lesson.id}:p${pi}:q${qi}`));
+    p.think.forEach((q,qi)=>keys.push(`${lesson.id}:p${pi}:t${qi}`));
+  });
+  lesson.home.forEach((q,qi)=>keys.push(`${lesson.id}:h${qi}`));
+  return keys;
+}
+function countNotes(lesson){ return allKeys(lesson).filter(k=>store.get(k).trim()).length; }
+
+function noteBlock(key){
+  const has = !!store.get(key).trim();
+  return `<button class="note-btn${has?" has":""}" type="button" data-key="${key}" aria-expanded="false">
+      <span class="dot"></span><span class="lbl">${has?"Your note":"Add a note"}</span></button>
+    <textarea id="n-${key}" data-key="${key}" hidden placeholder="Your thoughts…" aria-label="Your note"></textarea>`;
+}
+function qItem(text, key, n){
+  if (typeof text === "object"){
+    const subs = text.subs.map((s,i)=>`<li><span class="q-n">${"ab"[i]}.</span><span>${fmt(s)}</span></li>`).join("");
+    return `<li class="q"><div class="q-row"><span class="q-n">${n}</span><div class="q-text">${fmt(text.text)}<ol class="subs">${subs}</ol></div></div>${noteBlock(key)}</li>`;
+  }
+  return `<li class="q"><div class="q-row">${n?`<span class="q-n">${n}</span>`:""}<div class="q-text">${fmt(text)}</div></div>${noteBlock(key)}</li>`;
+}
+
+function renderHome(){
+  document.title = "Matthew Study";
+  const book = LIBRARY[0];
+  const rows = book.lessons.map((l,i)=>{
+    const c = countNotes(l);
+    return `<li><a href="#${l.id}"><span class="num">${i+1}</span>
+      <span class="t"><strong>${esc(l.ref.replace(book.book+" ",""))}</strong><span>${l.parts.length} parts · ${c?`<span class="prog">${c} note${c>1?"s":""}</span>`:"Not started"}</span></span>
+      <span class="chev" aria-hidden="true">›</span></a></li>`;
+  }).join("");
+  app.innerHTML = `<div class="view">
+    <header class="lib-head"><div class="head-row"><a class="back" href="../#adult">‹ All studies</a><a class="guides-link" href="../guides/#matthew">Teacher &amp; Student guides</a></div><span class="eyebrow">Adult Bible Study</span><h1>Study Library</h1></header>
+    <article class="book">
+      <div class="book-cover"><span class="tag">${book.audience}</span><h2>${book.book}</h2><span class="meta">${book.lessons.length} lesson${book.lessons.length>1?"s":""}</span></div>
+      <ol class="lessons">${rows}</ol>
+    </article>
+    <p class="shelf-note">Notes you type are saved on this phone only. Tip: use Share › Add to Home Screen to keep this study one tap away.</p>
+  </div>`;
+}
+
+function renderReview(r){
+  const items = r.items.map(it=>it.list
+    ? `<div class="rv"><h3>${esc(it.label)}</h3><ul class="rv-list">${it.list.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`
+    : `<div class="rv"><h3>${esc(it.label)}</h3><div class="rv-match"><ol>${it.pairs.map(p=>`<li>${esc(p[0])}</li>`).join("")}</ol><ul>${it.pairs.map(p=>`<li>${esc(p[1])}</li>`).join("")}</ul></div></div>`).join("");
+  return `<section id="s-review"><div class="sec-head"><span class="eyebrow">Opening · <span class="ref">${esc(r.ref)}</span></span><h2>Review</h2></div>${items}</section>`;
+}
+function renderLesson(lesson, idx){
+  document.title = lesson.ref;
+  const book = LIBRARY[0];
+  const rail = [`<a href="#" data-sec="ideas">Main Ideas</a>`].concat(lesson.review?[`<a href="#" data-sec="review">Review</a>`]:[])
+    .concat(lesson.parts.map((p,i)=>`<a href="#" data-sec="p${i}">Part ${i+1}</a>`))
+    .concat([`<a href="#" data-sec="home">Take It Home</a>`]).join("");
+  const parts = lesson.parts.map((p,pi)=>`
+    <section id="s-p${pi}">
+      <div class="sec-head"><span class="eyebrow">Part ${pi+1} · <span class="ref">${esc(p.ref)}</span></span><h2>${esc(p.title)}</h2></div>
+      <ol class="qs">${p.qs.map((q,qi)=>qItem(q,`${lesson.id}:p${pi}:q${qi}`,qi+1)).join("")}</ol>
+      ${p.think.length?`<div class="think"><h3>Think about it</h3><ul class="qs">${p.think.map((q,qi)=>qItem(q,`${lesson.id}:p${pi}:t${qi}`,"")).join("")}</ul></div>`:""}
+    </section>`).join("");
+  const prev = book.lessons[idx-1], next = book.lessons[idx+1];
+  app.innerHTML = `<div class="view">
+    <div class="bar"><div class="bar-top"><a class="back" href="#">‹ ${esc(book.book)}</a><span class="bar-title">${esc(lesson.ref)}</span><a class="back" href="../#adult">Home</a></div>
+      <nav class="rail" aria-label="Sections">${rail}</nav></div>
+    <header class="lesson-head"><span class="eyebrow">${book.book} · Lesson ${idx+1}</span>
+      <h1>${esc(lesson.titleA)} <em>${esc(lesson.titleB)}</em></h1>
+      <p class="intro">${esc(lesson.intro)}</p></header>
+    <section id="s-ideas"><div class="sec-head"><span class="eyebrow">Overview</span><h2>Main Ideas</h2></div>
+      <ul class="ideas">${lesson.ideas.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ul></section>
+    ${lesson.review?renderReview(lesson.review):""}
+    ${parts}
+    <section id="s-home" class="home-sec"><div class="sec-head"><span class="eyebrow">This week</span><h2>Take It Home</h2></div>
+      <ol class="qs">${lesson.home.map((q,qi)=>qItem(q,`${lesson.id}:h${qi}`,qi+1)).join("")}</ol></section>
+    <nav class="next">${prev?`<a href="#${prev.id}">‹ ${esc(prev.ref.replace(book.book+" ",""))}</a>`:"<span></span>"}${next?`<a href="#${next.id}">${esc(next.ref.replace(book.book+" ",""))} ›</a>`:`<a href="#">Library ›</a>`}</nav>
+    <p class="foot">Notes are saved on this phone only.</p>
+  </div>`;
+  window.scrollTo(0,0);
+  wireLesson();
+}
+
+function wireLesson(){
+  app.querySelectorAll(".note-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const ta = btn.nextElementSibling;
+      const open = ta.hidden;
+      ta.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      if (open){ ta.value = store.get(btn.dataset.key); ta.focus(); }
+    });
+  });
+  app.querySelectorAll("textarea").forEach(ta=>{
+    ta.addEventListener("input",()=>{
+      store.set(ta.dataset.key, ta.value);
+      const btn = ta.previousElementSibling, has = !!ta.value.trim();
+      btn.classList.toggle("has", has);
+      btn.querySelector(".lbl").textContent = has ? "Your note" : "Add a note";
+    });
+  });
+  const links = [...app.querySelectorAll(".rail a")];
+  links.forEach(a=>a.addEventListener("click",e=>{
+    e.preventDefault();
+    document.getElementById("s-"+a.dataset.sec).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }));
+  const secs = links.map(a=>document.getElementById("s-"+a.dataset.sec));
+  const setOn = ()=>{
+    let cur = 0;
+    secs.forEach((s,i)=>{ if (s.getBoundingClientRect().top < 140) cur = i; });
+    if ((innerHeight + scrollY) >= document.body.scrollHeight - 4) cur = secs.length-1;
+    links.forEach((a,i)=>a.classList.toggle("on", i===cur));
+    const on = links[cur]; const rail = on.parentElement;
+    const l = on.offsetLeft - rail.offsetLeft, r = l + on.offsetWidth;
+    if (l < rail.scrollLeft || r > rail.scrollLeft + rail.clientWidth) rail.scrollLeft = l - 8;
+  };
+  window.onscroll = setOn; setOn();
+}
+
+function route(){
+  window.onscroll = null;
+  const id = location.hash.slice(1);
+  const book = LIBRARY[0];
+  const idx = book.lessons.findIndex(l=>l.id===id);
+  idx >= 0 ? renderLesson(book.lessons[idx], idx) : renderHome();
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
