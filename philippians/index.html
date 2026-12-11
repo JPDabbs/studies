@@ -362,7 +362,9 @@ const LIBRARY = [{
       id:"phil-2-12", ref:"Philippians 2:12–18", titleA:"Philippians", titleB:"2:12–18",
       intro:"Read the passage, then work through the questions. Write your thoughts in the space below each one.",
       ideas:[
-        "We work out our salvation because God is working in us, giving us the desire and the power to please Him.",
+        "We work out our salvation because God is working in us, giving us the desire and the power to please Him."
+      ],
+      final:[
         "We obey God with humble, serious respect. We aren't puppets: we have a response and obedience to give.",
         "Complaining and arguing break our unity. We are to shine like bright lights in contrast to the world around us.",
         "We hold on to the Gospel and hold out the Gospel.",
@@ -476,8 +478,10 @@ function renderHome(){
 function renderLesson(lesson, idx){
   document.title = lesson.ref;
   const book = LIBRARY[0];
-  const rail = [`<a href="#" data-sec="ideas">Main Ideas</a>`]
+  const ideasTitle = lesson.ideas.length===1 ? "Main Idea" : "Main Ideas";
+  const rail = [`<a href="#" data-sec="ideas">${ideasTitle}</a>`]
     .concat(lesson.parts.map((p,i)=>`<a href="#" data-sec="p${i}">Part ${i+1}</a>`))
+    .concat(lesson.final?[`<a href="#" data-sec="final">Final Thoughts</a>`]:[])
     .concat([`<a href="#" data-sec="home">Take It Home</a>`]).join("");
   const parts = lesson.parts.map((p,pi)=>`
     <section id="s-p${pi}">
@@ -492,9 +496,11 @@ function renderLesson(lesson, idx){
     <header class="lesson-head"><span class="eyebrow">${book.book} · Lesson ${idx+1}</span>
       <h1>${esc(lesson.titleA)} <em>${esc(lesson.titleB)}</em></h1>
       <p class="intro">${esc(lesson.intro)}</p></header>
-    <section id="s-ideas"><div class="sec-head"><span class="eyebrow">Overview</span><h2>Main Ideas</h2></div>
+    <section id="s-ideas"><div class="sec-head"><span class="eyebrow">Overview</span><h2>${ideasTitle}</h2></div>
       <ul class="ideas">${lesson.ideas.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ul></section>
     ${parts}
+    ${lesson.final?`<section id="s-final"><div class="sec-head"><span class="eyebrow">Wrap-up</span><h2>Final Thoughts</h2></div>
+      <ul class="ideas">${lesson.final.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ul></section>`:""}
     <section id="s-home" class="home-sec"><div class="sec-head"><span class="eyebrow">This week</span><h2>Take It Home</h2></div>
       <ol class="qs">${lesson.home.map((q,qi)=>qItem(q,`${lesson.id}:h${qi}`,qi+1)).join("")}</ol></section>
     <nav class="next">${prev?`<a href="#${prev.id}">‹ ${esc(prev.ref.replace("Philippians ",""))}</a>`:"<span></span>"}${next?`<a href="#${next.id}">${esc(next.ref.replace("Philippians ",""))} ›</a>`:`<a href="#">Library ›</a>`}</nav>
