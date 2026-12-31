@@ -21,8 +21,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 .top{background:#1E2A44;color:#fff}
 .top .in,.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top .in{padding-block:24px 32px;display:flex;flex-direction:column;gap:8px}
-.homelink{align-self:flex-start;color:#F6D58A;font-weight:700;font-size:15px;text-decoration:none;padding:4px 0;margin-bottom:10px}
-.homelink:focus-visible{outline:3px solid #F6D58A;outline-offset:2px}
+.homebtn{align-self:flex-start;margin-bottom:10px;display:inline-flex;align-items:center;gap:6px;min-height:36px;color:#fff;font-size:14px;font-weight:700;text-decoration:none;background:rgba(255,255,255,.14);padding:0 14px;border-radius:999px;white-space:nowrap}
+.homebtn svg{width:18px;height:18px;flex:none}
+.homebtn:focus-visible{outline:3px solid #F6D58A;outline-offset:2px}
 .eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F6D58A}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:44px;line-height:1;letter-spacing:-.02em}
 .lead{margin:6px 0 0;color:#DCE2FF;max-width:46ch}
@@ -62,7 +63,7 @@ h2{margin:0;font-family:var(--display);font-weight:800;font-size:26px}
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="homelink" href="../">‹ All studies</a>
+  <a class="homebtn" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 10v10h13V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</a>
   <p class="eyebrow">Print or share</p>
   <h1>Teacher &amp; Student Guides</h1>
   <p class="lead">Every published study as a printable PDF. Student booklets are open to everyone. Teacher guides include the answers and need the leader passcode.</p>
