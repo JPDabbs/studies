@@ -6,7 +6,7 @@
 <meta name="description" content="Build your own library of Bible verses and learn them by heart, step by step.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#5A2848">
-<script src="../backup/backup.js?v=1"></script>
+<script src="../backup/backup.js?v=2"></script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="app.webmanifest">
@@ -81,6 +81,28 @@ summary::after{content:"+";font:500 24px var(--ui);color:var(--acc)}[open]>summa
 @media(max-width:360px){.show button{font-size:13px}.dock .opts button{font-size:18px;padding-inline:4px}}
 .show [aria-pressed=true]{background:var(--acc);color:var(--onacc);box-shadow:none}
 .sort{display:flex;align-items:center;gap:12px;margin:12px 0 26px}.sort label{margin:0}.sort .fld{font-size:16px;min-height:46px;padding:8px 12px}
+
+/* arsenal */
+.ars{display:flex;align-items:center;gap:14px;background:var(--deep);color:var(--on);border-radius:16px;padding:12px 18px;margin:-14px 0 28px;text-decoration:none;font-weight:700}.ars .dag{float:none;width:22px;height:54px;margin:0;flex:none}.ars span:nth-of-type(1){flex:1}.ars b{display:block;font:500 21px/1.2 var(--serif)}.ars small{color:var(--on2);font-weight:500;font-size:14px}
+.rack{background:var(--deep);color:var(--on);padding:18px 0 34px}.rack h1{font-size:34px;line-height:1.1}
+.sum{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--on2);margin:8px 0 26px;font-size:15px}.sum b{color:var(--on);font:600 22px var(--serif)}
+.hang{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));row-gap:26px}
+.hang li{border-top:7px solid #A8782A;box-shadow:inset 0 2px 0 var(--gold);text-align:center}.hang a{display:block;padding:0 3px 4px;color:inherit;text-decoration:none}
+.hang .dag{float:none;display:block;margin:-2px auto 8px;width:42px;height:105px;transform:none;filter:drop-shadow(0 6px 5px rgb(0 0 0/.35))}
+.hang b{display:block;font:500 15px/1.2 var(--serif);overflow-wrap:break-word}.hang small{display:block;color:var(--gold);font-size:13px;line-height:1.25;margin-top:3px}.hang .dull .dag{filter:saturate(.25) brightness(.75)}
+.hang.none{grid-template-columns:repeat(4,1fr)}.hang.none .dag{opacity:.16;filter:grayscale(1)}.none1{color:var(--on2);margin-top:14px}
+.medals{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:24px 12px}.medals.two2{gap:26px 6px}
+.medal{text-align:center;display:flex;flex-direction:column;align-items:center}.medal>b{font:600 18px/1.2 var(--serif);margin-top:10px}.medal small{font-size:14px;line-height:1.3;color:var(--muted);margin-top:3px}.medal.won>small{color:var(--ok);font-weight:600}
+.coin{width:min(100%,132px);aspect-ratio:1;padding:0;border:0;background:none;color:inherit;border-radius:50%;perspective:700px;cursor:pointer}.super .coin{width:min(100%,166px)}
+.turn{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}.up .turn{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.side svg{display:block;width:100%;height:100%;overflow:visible}.medal.won .side svg{filter:drop-shadow(0 5px 6px rgb(40 20 32/.35))}
+.back{transform:rotateY(180deg);display:grid;place-items:center;padding:15%;border:5px double var(--c4);background:radial-gradient(circle at 35% 28%,var(--c1),var(--c2) 75%,var(--c3));color:var(--c4);box-shadow:0 5px 10px rgb(40 20 32/.3)}
+.back span{display:block}.back b{display:block;font:700 13px/1.25 var(--sans,Manrope,sans-serif)}.medal .back small{display:block;color:inherit;font-size:12px;font-weight:700;margin-top:5px}.super .back b{font-size:15px}.super .back small{font-size:13px}
+.coin.bronze{--c1:#F0BE94;--c2:#D08B58;--c3:#A9683A;--c4:#33180A}.coin.silver{--c1:#FAFAFC;--c2:#C3C7D0;--c3:#979CA8;--c4:#23262E}.coin.gold{--c1:#FFE9A8;--c2:#E9B24A;--c3:#C48A26;--c4:#3A2405}.coin.none{--c1:var(--card);--c2:var(--card);--c3:var(--card);--c4:var(--muted)}.coin.none .back{border:2px dashed var(--line);box-shadow:none}
+.super.won .coin.gold{--c1:#7A3B63;--c2:#5A2848;--c3:#3F1A32;--c4:#FFE1A0}
+.bar1{display:block;width:80%;max-width:110px;height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.bar1 s{display:block;height:100%;background:var(--acc);border-radius:3px}
+.newb{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;font-weight:700}.newb svg{width:84px;height:84px;flex:none}.result.win .newb{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.turn{transition:none}}
 
 /* practice */
 .result.win{scroll-margin-top:calc(124px + env(safe-area-inset-top,0px));background:var(--deep);color:var(--on);text-align:center;padding:28px 20px 20px;overflow:hidden}.result.win h2{font-size:30px;margin:2px 0 8px}.win .ref{font-size:21px;color:var(--gold)}.win p{color:var(--on2)}.win .tally{color:var(--on);font-weight:700;margin-top:10px}
@@ -177,15 +199,15 @@ const app=document.getElementById('app'), $=s=>app.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 /* ---- saved on this device ---- */
-const KEY='byheart1'; let mem={done:{},said:{},cleared:{},gone:{},mine:[],last:null,draft:{}};
+const KEY='byheart1'; let mem={done:{},said:{},cleared:{},gone:{},days:[],sharp:{},earned:{},mine:[],last:null,draft:{}};
 try{mem=Object.assign(mem,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}push()};
 const touch=()=>{mem.changed=Date.now();if(!mem.began)mem.began=mem.changed};
 const ready1=new WeakMap(), own=o=>{if(!ready1.has(o))ready1.set(o,prep(o));return ready1.get(o)};
 const all=()=>mem.mine.map(own).concat(START.filter(v=>!mem.gone[v.id])), find=id=>all().flatMap(v=>[v,...(v.kids||[])]).find(v=>v.id===id);
 const done=id=>mem.done[id]||[], isDone=(id,n)=>done(id).includes(n);
-const mark=(id,n)=>{if(n===5)mem.said[id]=Date.now();if(!isDone(id,n))mem.done[id]=done(id).concat(n);touch();save()};
-const clear=id=>{delete mem.done[id];delete mem.said[id];mem.cleared[id]=Date.now()};
+const mark=(id,n)=>{practiced(id,n);if(n===5)mem.said[id]=Date.now();if(!isDone(id,n))mem.done[id]=done(id).concat(n);touch();save()};
+const clear=id=>{delete mem.done[id];delete mem.sharp[id];delete mem.said[id];mem.cleared[id]=Date.now()};
 const remove=v=>{mem.mine=mem.mine.filter(y=>y.id!==v.id);[v,...(v.kids||[])].forEach(k=>clear(k.id));mem.gone[v.id]=Date.now();if(mem.last&&mem.last.startsWith(v.id))mem.last=null;touch();save();location.hash='home'};
 // one tap asks, the second removes
 const removeButton=(b,v)=>{let sure=0;const t=b.textContent;b.onclick=()=>{if(sure++)return remove(v);b.textContent='Tap again to remove it and its progress';setTimeout(()=>{if(b.isConnected){sure=0;b.textContent=t}},5000)}};
@@ -207,17 +229,22 @@ const status=v=>{
   if(byHeart(v))return v.up?'Not said aloud yet':'Ready to say aloud';
   if(v.kids){const k=v.kids.find(k=>!known(k));return k?`Next: ${verses(k.ref)}`:'Next: the whole passage'}
   return done(v.id).length?`Next step: ${STEPS[next(v)][0]}`:'Not started yet'};
+// practice days as local day numbers, and how many 30-day reviews each verse has passed
+const practiced=(id,n)=>{const v=find(id),d=dayNo(Date.now());if(n===5&&v&&due(v))mem.sharp[id]=(mem.sharp[id]||0)+1;if(!mem.days.includes(d))mem.days.push(d)};
+const firstOf=(a,b)=>{const o={...(a||{})};Object.entries(b||{}).forEach(([k,t])=>{o[k]=o[k]?Math.min(o[k],t):t});return o};
+const bothDays=(a,b)=>[...new Set([...(a||[]),...(b||[])])].filter(Number.isInteger).sort((x,y)=>x-y);
+
 /* ---- a second copy in the viewer's own private storage ---- */
 const bare=v=>v.vs?{id:v.id,ref:v.ref,book:v.book,c:v.c,v:v.v,vs:[...v.vs],...(v.g==='k'?{g:'k'}:{})}:{id:v.id,ref:v.ref,t:v.t,mine:1}; // what is saved of a verse
 const sorted=o=>Object.fromEntries(Object.keys(o||{}).sort().map(k=>[k,o[k]]));
-const kept=m=>JSON.stringify({done:Object.fromEntries(Object.entries(sorted(m.done)).map(([k,l])=>[k,[...l].sort()])),said:sorted(m.said),cleared:sorted(m.cleared),gone:sorted(m.gone),
+const kept=m=>JSON.stringify({done:Object.fromEntries(Object.entries(sorted(m.done)).map(([k,l])=>[k,[...l].sort()])),said:sorted(m.said),days:bothDays(m.days),sharp:sorted(m.sharp),earned:sorted(m.earned),cleared:sorted(m.cleared),gone:sorted(m.gone),
   mine:(m.mine||[]).map(v=>({...bare(v),at:v.at||0})).sort((a,b)=>a.id<b.id?-1:1)});
 function merge(a,b){ // progress from both, never less than either, unless a verse was cleared later
-  const o={done:{},said:{},cleared:{},gone:{...b.gone},mine:[]}, ids=new Set([a,b].flatMap(m=>['done','said','cleared'].flatMap(k=>Object.keys(m[k]||{}))));
+  const o={done:{},said:{},sharp:{},earned:firstOf(a.earned,b.earned),days:bothDays(a.days,b.days),cleared:{},gone:{...b.gone},mine:[]}, ids=new Set([a,b].flatMap(m=>['done','said','cleared'].flatMap(k=>Object.keys(m[k]||{}))));
   ids.forEach(id=>{
     const ca=(a.cleared||{})[id]||0, cb=(b.cleared||{})[id]||0, from=[a,b].filter((m,i)=>(i?cb:ca)===Math.max(ca,cb));
     const d=[...new Set(from.flatMap(m=>(m.done||{})[id]||[]))], t=Math.max(0,...from.map(m=>(m.said||{})[id]||0));
-    if(d.length)o.done[id]=d; if(t)o.said[id]=t; if(ca||cb)o.cleared[id]=Math.max(ca,cb);
+    if(d.length)o.done[id]=d; if(t)o.said[id]=t; const h=Math.max(0,...from.map(m=>(m.sharp||{})[id]||0)); if(h)o.sharp[id]=h; if(ca||cb)o.cleared[id]=Math.max(ca,cb);
   });
   Object.entries(a.gone||{}).forEach(([id,t])=>o.gone[id]=Math.max(t,o.gone[id]||0));
   const by={}; [...(a.mine||[]),...(b.mine||[])].forEach(v=>{if((v.at||0)>=(o.gone[v.id]||0)&&(!by[v.id]||(v.at||0)>(by[v.id].at||0)))by[v.id]=v});
@@ -247,7 +274,7 @@ const atHome=()=>!!app.querySelector('header.top');
 
 /* ---- back up to a file, and restore from one ---- */
 let saver=null; if(window.claude&&claude.use)claude.use('downloads').then(d=>saver=d).catch(()=>{});
-const backup=()=>JSON.stringify({app:'daggers-of-truth',version:1,made:Date.now(),done:mem.done,said:mem.said,verses:all().map((v,i)=>({...bare(v),at:v.at||i+1}))});
+const backup=()=>JSON.stringify({app:'daggers-of-truth',version:1,made:Date.now(),done:mem.done,said:mem.said,days:bothDays(mem.days),sharp:mem.sharp,earned:mem.earned,verses:all().map((v,i)=>({...bare(v),at:v.at||i+1}))});
 async function saveFile(name,text){ // 'saved', or '' when the person backed out
   if(!saver)throw 0;try{await saver.save({filename:name,data:text})}catch(e){if(e&&e.code==='declined')return '';throw e}return 'saved';
 }
@@ -259,7 +286,9 @@ function readBackup(text){ // null unless it really is one of ours; keeps only w
   const done={},said={};
   Object.entries(b.done||{}).forEach(([id,l])=>{if(ok(id)&&Array.isArray(l))done[id]=[...new Set(l.filter(n=>Number.isInteger(n)&&n>=0&&n<6))]});
   Object.entries(b.said||{}).forEach(([id,t])=>{if(ok(id)&&t>0)said[id]=Math.min(+t,now)});
-  return {verses,done,said};
+  const sharp={}; Object.entries(b.sharp||{}).forEach(([id,n])=>{if(ok(id)&&num(n))sharp[id]=n});
+  const earned={}; Object.entries(b.earned||{}).forEach(([id,t])=>{if(/^(d|s|ch-|bk-|long|sharp)[\d-]*$/.test(id)&&t>0&&t<=now)earned[id]=t});
+  return {verses,done,said,sharp,earned,days:bothDays(Array.isArray(b.days)?b.days:[]).filter(d=>d>20000&&d<=dayNo(now))};
 }
 function restore(b){ // adds what is missing and never lowers progress already here
   const have=new Map(all().map(v=>[v.id,v])), now=Date.now(); let added=0;
@@ -267,8 +296,9 @@ function restore(b){ // adds what is missing and never lowers progress already h
     const h=have.get(v.id), ids=[v.id,...Object.keys({...b.done,...b.said}).filter(k=>k.replace(/-p\d+$/,'')===v.id&&k!==v.id)];
     if(h&&!h.vs&&h.t!==v.t)return; // same added verse, different words now: leave it
     if(!h){added++;mem.mine.push({...v,at:now+i});ids.forEach(clear)}
-    ids.forEach(id=>{const d=[...new Set([...done(id),...(b.done[id]||[])])],t=Math.max(mem.said[id]||0,b.said[id]||0);if(d.length)mem.done[id]=d;if(t)mem.said[id]=t});
+    ids.forEach(id=>{const d=[...new Set([...done(id),...(b.done[id]||[])])],t=Math.max(mem.said[id]||0,b.said[id]||0);if(d.length)mem.done[id]=d;if(t)mem.said[id]=t;const h=Math.max(mem.sharp[id]||0,b.sharp[id]||0);if(h)mem.sharp[id]=h});
   });
+  mem.days=bothDays(mem.days,b.days); mem.earned=firstOf(mem.earned,b.earned);
   if(!mem.began)mem.began=now; save(); return added;
 }
 const daysAgo=t=>{const n=dayNo(Date.now())-dayNo(t);return n<1?'today':n===1?'yesterday':n+' days ago'};
@@ -327,6 +357,7 @@ function help(){
    ${part('If the phone mishears you',`<ul><li>Say just the missed word or phrase again.</li><li>Or tap its blank to count it, if you said it right.</li><li>Tap <b>Start over</b> to begin the verse again.</li><li>Tap <b>Show first letters</b> if you’re stuck.</li></ul>`)}
    ${part('Completed and time to review',`<p>A verse is completed when every word and the reference are right in the Aloud step. That puts its dagger in your arsenal. Until then it stays in Still learning.</p><p>${REVIEW} days after you complete it, it moves to <b>Time to review</b> at the top of the list. Say it aloud again and the ${REVIEW} days start over.</p>`)}
    ${part('Find and sort your verses',`<p>Tap <b>All</b>, <b>Review</b>, <b>Learning</b> or <b>Completed</b> above the list to choose what you see. The number is how many verses are in each.</p><p><b>Sort</b> changes the order:</p><ul><li><b>Closest to done</b> puts verses to review first, then the ones you’ve nearly learned, with completed ones at the bottom.</li><li><b>Bible order</b> runs from Genesis to Revelation.</li><li><b>Longest since you said it</b> starts with the verse you completed longest ago.</li><li><b>Newest added</b> starts with the last verse you added.</li></ul>`)}
+   ${part('My Arsenal and badges',`<p>Tap <b>My Arsenal</b> above your verse list. Every completed verse hangs there as a dagger. Tap one to open its verse.</p><ul><li><b>Streaks</b> count days in a row. A day counts when you finish at least one step or review.</li><li><b>Super badges</b> are for completing every verse in a chapter or a book. You can do it in separate passages.</li><li>Badges are challenge coins. Tap one to turn it over and see what it’s for and the date you earned it.</li><li>There are also coins for how many verses you’ve completed, saying a long passage, and keeping verses sharp at review time.</li></ul>`)}
    ${part('Long passages',`<p>A long passage is split into parts. Learn one part at a time. Once every part is done, you practice the whole passage, and it is reviewed as a whole.</p>`)}
    ${part('Back up, restore or change phones',`<p>${ready?'Your progress is saved privately to your Claude account, and you can also keep your own copy.':'Your verses, progress and study answers stay on this device. Deleting the Home Screen app or clearing the browser’s data erases them, so keep a backup.'}</p>${li([SITE?'Tap <b>Back up or restore</b> at the bottom of your verse list, or on the study site’s home page.':'Tap <b>Back up or restore</b> at the bottom of the home page.',`Tap <b>Back up now</b> and save the file.${APPLE?' “Save to Files” in iCloud Drive is the safest place.':' Google Drive or email also keeps it safe if you lose the phone.'}`,'On the new phone, open the app, go to the same page and tap <b>Choose a backup file</b>.'])}${SITE?'<p>One file covers your memory verses and your answers from every study. Restoring only fills in what’s missing, so it never replaces what you’ve written.</p>':''}${SITE&&APPLE?'<p>The Home Screen app and Safari keep separate copies. If you answer studies in Safari and memorize in the Home Screen app, make a backup in each.</p>':''}<p>The app reminds you when it’s time for a new backup.</p><p><a href="#backup">Back up or restore now</a></p>`)}
    </main>`;
@@ -496,6 +527,7 @@ function home(){
   <main><div class="in">
    ${remind()?`<section class="result" style="margin:0 0 24px"><h2>Time for a backup</h2><p>${mem.backed?`Your last one was ${daysAgo(mem.backed)}.`:'Your progress is only on this device so far.'}</p><div class="row"><a class="btn" href="#backup">Back up</a><button class="btn line" id="nn">Not now</button></div></section>`:''}
    <div class="row two"><a class="btn line" href="#add">Add a verse</a><a class="btn line" href="#help">How to use this app</a></div>
+   ${arsenalLink()}
    <div id="vl"></div>
    <h2>Keep it safe</h2>
    <p class="small" style="margin-bottom:12px">${mem.backed?`Last backup: ${daysAgo(mem.backed)}.`:SITE?'One file saves your verses, progress and study answers. You can load it on a new phone.':'Save your verses and progress to a file, or load them on a new phone.'}</p>
@@ -516,6 +548,76 @@ function empty(){
    <h2>Have a backup?</h2><p style="margin-bottom:12px">Load your verses and progress from another phone.</p><a class="btn line" href="#backup">Restore a backup</a>
   </div></main>`;
 }
+/* ---- my arsenal: a dagger for every completed verse, and badges ---- */
+// everything here is worked out from saved progress, so it comes back with a backup
+const daysInRow=()=>{
+  const d=bothDays(mem.days,Object.values(mem.said).map(dayNo)), today=dayNo(Date.now()); let best=0,run=0,now=0;
+  d.forEach((x,i)=>{run=i&&d[i-1]===x-1?run+1:1;best=Math.max(best,run);if(x>=today-1)now=run}); return {best,now,today:d.includes(today)};
+};
+function chapters(){ // verses completed in each chapter, however they were split up
+  const m={}; all().filter(known).forEach(v=>{const R=parseRef(v.ref),i=R?bookAt(R):-1,n=i<0?0:BIBLE[i][1][R.c-1]; if(!n)return;
+    const c=(m[i]=m[i]||{})[R.c]=(m[i]&&m[i][R.c])||new Set(); for(let x=R.v;x<=Math.min(R.e||R.v,n);x++)c.add(x)});
+  const ch=[],bk=[]; Object.keys(m).forEach(i=>{const [name,len]=BIBLE[i]; let full=0,got=0;
+    Object.keys(m[i]).forEach(c=>{const g=m[i][c].size,n=len[c-1];got+=g;if(g===n)full++;if(len.length>1)ch.push({id:`ch-${i}-${c}`,name:`${one(name)} ${c}`,got:g,goal:n})});
+    if(full)bk.push({id:'bk-'+i,name,got,goal:len.reduce((a,b)=>a+b,0)})});
+  const near=(a,b)=>b.got/b.goal-a.got/a.goal; return {ch:ch.sort(near),bk:bk.sort(near)};
+}
+function badges(){
+  const have=all().filter(known), n=have.length, row=daysInRow().best, sharp=Math.max(0,...have.map(v=>mem.sharp[v.id]||0)), {ch,bk}=chapters();
+  const b=(id,metal,name,how,did,got,goal)=>({id,metal,name,how,did,got:Math.min(got,goal),goal,won:got>=goal});
+  return {
+    dagger:[[1,'First dagger','bronze'],[5,'5 daggers','bronze'],[10,'10 daggers','silver'],[25,'25 daggers','silver'],[50,'50 daggers','gold']].map(([g,a,m])=>b('d'+g,m,a,g===1?'Complete your first verse':`Complete ${g} verses`,g===1?'First verse completed':`${g} verses completed`,n,g)),
+    streak:[[7,'7 days','bronze'],[30,'30 days','silver'],[100,'100 days','gold'],[365,'365 days','gold']].map(([g,a,m])=>b('s'+g,m,a,`Practice ${g} days in a row`,`Practiced ${g} days in a row`,row,g)),
+    skill:[b('long','silver','Long passage','Say a whole passage of more than 100 words','A passage of over 100 words, said whole',have.some(v=>v.kids)?1:0,1),b('sharp1','bronze','Kept sharp',`Say a verse again at its ${REVIEW}-day review`,'A verse said again at its review',sharp,1),b('sharp3','gold','Still sharp','Bring one verse through 3 reviews','One verse through 3 reviews',sharp,3)],
+    chapter:ch.map(c=>({...c,metal:'gold',big:1,won:c.got===c.goal,how:`Complete all ${c.goal} verses`,did:`The whole chapter, all ${c.goal} verses`})),
+    book:bk.map(c=>({...c,metal:'gold',big:2,won:c.got===c.goal,how:`Complete all ${c.goal} verses`,did:`The whole book, all ${c.goal} verses`}))};
+}
+const wonBadges=()=>Object.values(badges()).flat().filter(b=>b.won);
+// notes the date each badge was earned; returns the ones not noted before
+function newBadges(){
+  const s=all().filter(known).map(v=>mem.said[v.id]).sort((a,b)=>a-b), l=wonBadges().filter(b=>!mem.earned[b.id]);
+  l.forEach(b=>{mem.earned[b.id]=/^d\d/.test(b.id)?s[b.goal-1]:/^(ch|bk|long)/.test(b.id)?s[s.length-1]:Date.now()}); if(l.length)save(); return l;
+}
+// a challenge coin: the dagger on the front, what it was earned for and when on the back
+let coinN=0;
+function coinFace(b){
+  const k='c'+(++coinN), M={bronze:['#F0BE94','#B9713F','#6E3B1B','#4A2510'],silver:['#FAFAFC','#B4B8C2','#6E7380','#3F434E'],gold:['#FFE9A8','#E0A233','#8F5F14','#5A390A'],none:['var(--bg)','var(--bg)','var(--line)','var(--muted)']}[b.won?b.metal:'none'], [hi,mid,lo,ink]=M;
+  const field=b.won?(b.big?'#5A2848':`url(#${k}g)`):'none', txt=b.won?(b.big?hi:ink):ink;
+  const edge=b.big?`<path d="${Array.from({length:24},(_,i)=>{const p=(r,a)=>`${(80+r*Math.cos(a)).toFixed(1)} ${(80+r*Math.sin(a)).toFixed(1)}`,a=i*Math.PI/12;return `${i?'':'M'+p(75,a)}Q${p(83,a+Math.PI/24)} ${p(75,a+Math.PI/12)}`}).join('')}Z" fill="url(#${k}r)" stroke="${lo}"/>`
+    :`<circle cx="80" cy="80" r="76" fill="url(#${k}r)" stroke="${lo}"/><circle cx="80" cy="80" r="73.5" fill="none" stroke="${lo}" stroke-width="5" stroke-dasharray="1.6 2.6" opacity=".7"/>`;
+  const star=(x,y,q)=>`<path transform="translate(${x} ${y}) scale(${q})" d="M0-6 1.8-1.9 6-1.7 2.7 1.2 3.7 5.4 0 3-3.7 5.4-2.7 1.2-6-1.7-1.8-1.9Z" fill="${txt}"/>`;
+  const leaf=b.big===2?[0,1,2,3,4,5].map(i=>{const a=(150-i*17)*Math.PI/180;return [1,-1].map(d=>{const x=80+d*39*Math.sin(a),y=80-39*Math.cos(a);return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3" ry="7.5" fill="${b.won?mid:lo}" transform="rotate(${(d*(a*180/Math.PI-65)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('')}).join(''):'';
+  const top=b.name.toUpperCase(), fs=top.length>15?10.5:top.length>11?12.5:14;
+  const D=b.won?[b.big?mid:'#fff',b.big?hi:hi,b.big?'#A87A2A':lo,b.big?hi:lo]:['none','none','none','none'], o=b.won?ink:lo;
+  return `<svg viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="${k}r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${hi}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></linearGradient><radialGradient id="${k}g" cx=".35" cy=".28" r=".9"><stop stop-color="${hi}"/><stop offset=".65" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient><path id="${k}t" d="M25.5 80a54.5 54.5 0 0 1 109 0"/><path id="${k}b" d="M13.5 80a66.5 66.5 0 0 0 133 0"/></defs>
+   ${edge}<circle cx="80" cy="80" r="69" fill="${b.won?(b.big?'#5A2848':mid):'none'}" stroke="${lo}" stroke-width="1.5"/><circle cx="80" cy="80" r="50" fill="${field}" stroke="${b.big&&b.won?mid:lo}" stroke-width="2"/>${b.won?`<circle cx="80" cy="80" r="47.500" fill="none" stroke="${hi}" stroke-width="1" opacity=".8"/>`:''}
+   <g font-family="Manrope,sans-serif" font-weight="800" fill="${txt}" text-anchor="middle"><text font-size="${fs}" letter-spacing="1"><textPath href="#${k}t" startOffset="50%">${esc(top)}</textPath></text><text font-size="9.500" letter-spacing="1.2"><textPath href="#${k}b" startOffset="50%">DAGGERS OF TRUTH</textPath></text></g>${star(20.500,94,.8)}${star(139.500,94,.8)}${leaf}
+   <g transform="rotate(38 80 80)" stroke="${o}" stroke-width="1.6" stroke-linejoin="round"><path d="M72 68h16l-1.500 34L80 125l-6.500-23Z" fill="${D[1]}"/><path d="M80 68h8l-1.500 34L80 125Z" fill="${D[2]}"/><path d="M80 70v44" fill="none"/><path d="M58 57q3 8 22 8t22-8l3 5q-5 11-25 11t-25-11Z" fill="${D[3]}"/><path d="M75.500 42h9l1 23h-11Z" fill="${b.won?ink:'none'}"/><path d="M75.500 47l9.500 3M75 53l10 3M75 59l10 3" fill="none" stroke="${b.won?mid:lo}"/><circle cx="80" cy="37" r="6.500" fill="${D[3]}"/></g></svg>`;
+}
+const onDay=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const medal=b=>{const t=mem.earned[b.id], back=b.won?`<b>${esc(b.did)}</b><small>${t?onDay(t):''}</small>`:`<b>${esc(b.how)}</b><small>Not earned yet</small>`;
+  return `<li class="medal ${b.won?'won':''} ${b.big?'super':''}"><button class="coin ${b.won?b.metal:'none'}" aria-pressed="false" aria-label="${esc(b.name)}, ${b.won?'earned':'not earned yet'}. Turn the coin over."><span class="turn"><span class="side">${coinFace(b)}</span><span class="side back" aria-hidden="true"><span>${back}</span></span></span></button>
+   <b>${esc(b.name)}</b>${b.won?`<small>Earned</small>`:b.goal>1?`<span class="bar1" aria-hidden="true"><s style="width:${b.got/b.goal*100}%"></s></span><small>${b.got} of ${b.goal}${b.big?' verses':''}</small>`:'<small>Not yet</small>'}</li>`};
+function arsenal(){
+  stop(); const have=all().filter(known).sort(by(place)), g=badges(), row=daysInRow(), won=wonBadges().length; newBadges();
+  const set=(h,p,l,c)=>`<h2>${h}</h2><p class="small">${p}</p><ul class="medals ${c||''}">${l}</ul>`;
+  const chW=g.chapter.filter(c=>c.won), chO=g.chapter.filter(c=>!c.won), bkW=g.book.filter(c=>c.won), bkO=g.book.filter(c=>!c.won);
+  const wait=(name,how,big)=>medal({id:'',name,how,big,won:false,got:0,goal:1});
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a>${toSite()}</div></header>
+   <section class="rack"><div class="in"><h1>My Arsenal</h1>
+    <p class="sum"><span><b>${have.length}</b> ${have.length===1?'dagger':'daggers'}</span><span><b>${won}</b> ${won===1?'badge':'badges'}</span><span><b>${row.now}</b> ${row.now===1?'day':'days'} in a row</span></p>
+    ${have.length?`<ul class="hang">${have.map(v=>`<li><a href="#v-${v.id}" class="${due(v)?'dull':''}">${DAGGER}<b>${esc(v.ref).replace('–','–\u2060')}</b>${due(v)?'<small>Time to review</small>':''}</a></li>`).join('')}</ul>`
+     :`<ul class="hang none" aria-hidden="true">${`<li>${DAGGER}</li>`.repeat(4)}</ul><p class="none1">Say a verse aloud with every word and the reference right, and its dagger hangs here.</p>`}</div></section>
+   <main class="in"><h2>Super badges</h2><p class="small">Complete every verse in a chapter or a book. Separate passages add up. Tap any coin to turn it over.</p>
+    <ul class="medals two2">${bkW.concat(chW).map(c=>medal(c)).join('')}${bkO.slice(0,2).map(c=>medal(c)).join('')}${chO.slice(0,bkW.length+chW.length?2:3).map(c=>medal(c)).join('')}${chO.length||chW.length?'':wait('A whole chapter','Complete every verse in a chapter',1)}${bkW.length||bkO.length?'':wait('A whole book','Complete every verse in a book',2)}</ul>
+    ${set('Streaks',row.now?(row.today?'You’ve practiced today. Come back tomorrow to keep it going.':'Finish one step today to keep your streak going.'):'A day counts when you finish at least one step or review.',g.streak.map(b=>medal(b)).join(''))}
+    ${set('Daggers','One for every verse you complete.',g.dagger.map(b=>medal(b)).join(''))}
+    ${set('Skill','For going long and keeping verses fresh.',g.skill.map(b=>medal(b)).join(''))}</main>`;
+  app.querySelectorAll('.coin').forEach(c=>c.onclick=()=>{const up=c.classList.toggle('up');c.setAttribute('aria-pressed',up);c.querySelectorAll('.side').forEach((s,i)=>s.setAttribute('aria-hidden',(i===1)!==up));document.getElementById('say').textContent=up?c.querySelector('.back').innerText:''});
+  scrollTo(0,0);
+}
+const arsenalLink=()=>{const n=all().filter(known).length,d=daysInRow().now;return `<a class="ars" href="#arsenal">${DAGGER}<span><b>My Arsenal</b><small>${n?`${n} ${n===1?'dagger':'daggers'}`:'Complete a verse to hang your first dagger'}${d>1?`, ${d} days in a row`:''}</small></span><span aria-hidden="true">›</span></a>`};
+
 /* ---- a long passage: its parts, then the whole ---- */
 function passage(v){
   stop(); mem.last=v.id; save(); const left=known(v)?null:v.kids.find(k=>!known(k));
@@ -548,8 +650,8 @@ function finish(v,step,pass,title,line){
   const r=document.createElement('section'); r.className='result'+(win?' win':'');
   if(win){line=title+'. '+line.replace(v.ref+'. ','');title=again?'This dagger is still sharp':'You now have this dagger in your arsenal'}
   const n=win?all().filter(known).length:0;
-  r.innerHTML=`${win?DAGGER+`<p class="ref">${esc(v.ref)}</p>`:''}<h2>${esc(title)}</h2><p>${esc(line)}</p>${win?`<p class="tally">${n} ${n===1?'dagger':'daggers'} in your arsenal</p>`:''}<div class="row">
-   ${pass?(last?(nx?`<a class="btn" href="#v-${nx.id}">Next: ${esc(nx.ref)}</a>`:`<a class="btn" href="#home">Choose another verse</a>`):`<button class="btn" id="go">Next step</button>`):`<button class="btn" id="again">Try again</button>`}
+  r.innerHTML=`${win?DAGGER+`<p class="ref">${esc(v.ref)}</p>`:''}<h2>${esc(title)}</h2><p>${esc(line)}</p>${win?`<p class="tally">${n} ${n===1?'dagger':'daggers'} in your arsenal</p>`:''}${pass?newBadges().map(b=>`<p class="newb">${coinFace(b)}<span>New coin: ${esc(b.name)}</span></p>`).join(''):''}<div class="row">
+   ${pass?(last?(nx?`<a class="btn" href="#v-${nx.id}">Next: ${esc(nx.ref)}</a>`:`<a class="btn" href="#home">Choose another verse</a>${win?'<a class="btn line" href="#arsenal">See my arsenal</a>':''}`):`<button class="btn" id="go">Next step</button>`):`<button class="btn" id="again">Try again</button>`}
    ${pass?`<button class="btn line" id="again">Do it again</button>`:(last?'':`<button class="btn line" id="go">Move on anyway</button>`)}</div>`;
   $('#body').append(r);
   r.querySelector('#again').onclick=()=>practice(v,step);
@@ -797,7 +899,7 @@ function edit(v){
 function route(){
   stop(); const h=location.hash.slice(1), id=h.startsWith('v-')?h.slice(2):'', v=id&&find(id), w=id.endsWith('-all')&&find(id.slice(0,-4)), l=id.endsWith('-parts')&&find(id.slice(0,-6));
   // once every part is learned, a long passage is practiced and reviewed as a whole
-  if(l&&l.kids)passage(l);else if(v&&v.kids&&!known(v)&&!v.kids.every(known))passage(v);else if(v||w)practice(v||w,next(v||w));else if(h==='add')add();else if(h==='help')help();else if(h==='backup')backupPage();else{home();scrollTo(0,0)}
+  if(l&&l.kids)passage(l);else if(v&&v.kids&&!known(v)&&!v.kids.every(known))passage(v);else if(v||w)practice(v||w,next(v||w));else if(h==='add')add();else if(h==='help')help();else if(h==='arsenal')arsenal();else if(h==='backup')backupPage();else{home();scrollTo(0,0)}
 }
 addEventListener('hashchange',route); route(); addEventListener('pageshow',e=>{if(e.persisted)location.reload()}); connect().catch(()=>{});
 if(SITE&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // ask the browser not to clear it

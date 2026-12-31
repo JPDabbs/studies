@@ -20,13 +20,15 @@
     });return o;
   }
   function bare(v){return v.vs?Object.assign({id:v.id,ref:v.ref,book:v.book,c:v.c,v:v.v,vs:v.vs},v.g==='k'?{g:'k'}:{}):{id:v.id,ref:v.ref,t:v.t,mine:1}}
+  // My Arsenal: practice days (local day numbers), reviews passed, and the date each coin was earned
+  function days(a,b){return (Array.isArray(a)?a:[]).concat(b||[]).filter(function(d,i,l){return Number.isInteger(d)&&d>20000&&l.indexOf(d)===i}).sort(function(x,y){return x-y})}
   function tally(s,verses,said){
     var n=0,les={};Object.keys(s).forEach(function(k){if(typeof s[k]==='string'){n++;les[k.split(':').slice(0,2).join(':')]=1}else{n+=answers(s[k]);les[k]=1}});
     return {answers:n,lessons:Object.keys(les).length,verses:verses.length,completed:verses.filter(function(v){return said[v.id]}).length};
   }
   function make(){
     var m=obj(get(MEM));
-    return JSON.stringify({app:'daggers-of-truth',version:2,site:'study',made:Date.now(),done:obj(m.done),said:obj(m.said),
+    return JSON.stringify({app:'daggers-of-truth',version:2,site:'study',made:Date.now(),done:obj(m.done),said:obj(m.said),days:days(m.days),sharp:obj(m.sharp),earned:obj(m.earned),
       verses:(m.mine||[]).map(function(v,i){var b=bare(v);b.at=v.at||i+1;return b}),studies:studies()});
   }
   function count(){var m=obj(get(MEM));return tally(studies(),m.mine||[],obj(m.said))}
@@ -37,10 +39,13 @@
   function read(text){ // null unless it is one of ours; keeps only what the site understands. Files from the memory app alone work too.
     var b;try{b=JSON.parse(text)}catch(e){return null}
     if(!b||b.app!=='daggers-of-truth'||!Array.isArray(b.verses))return null;
-    var id=function(x){return str(x,80)&&/^[a-z0-9-]+$/i.test(x)}, num=function(x){return Number.isInteger(x)&&x>0&&x<200}, now=Date.now(), r={verses:[],done:{},said:{},studies:{}};
+    var id=function(x){return str(x,80)&&/^[a-z0-9-]+$/i.test(x)}, num=function(x){return Number.isInteger(x)&&x>0&&x<200}, now=Date.now(), r={verses:[],done:{},said:{},sharp:{},earned:{},days:[],studies:{}}, n=new Date(now);
+    r.days=days(b.days).filter(function(d){return d<=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/DAY)});
     r.verses=b.verses.filter(function(v){return v&&id(v.id)&&!/-(all|parts|p\d+)$/.test(v.id)&&str(v.ref,120)&&(v.vs?Array.isArray(v.vs)&&v.vs.length&&v.vs.every(function(x){return str(x,2000)})&&str(v.book,40)&&num(v.c)&&num(v.v):str(v.t,60000))}).map(bare);
     Object.keys(obj(b.done)).forEach(function(k){if(id(k)&&Array.isArray(b.done[k]))r.done[k]=b.done[k].filter(function(n,i,l){return Number.isInteger(n)&&n>=0&&n<6&&l.indexOf(n)===i})});
     Object.keys(obj(b.said)).forEach(function(k){if(id(k)&&b.said[k]>0)r.said[k]=Math.min(+b.said[k],now)});
+    Object.keys(obj(b.sharp)).forEach(function(k){if(id(k)&&num(b.sharp[k]))r.sharp[k]=b.sharp[k]});
+    Object.keys(obj(b.earned)).forEach(function(k){var t=b.earned[k];if(/^(d|s|ch-|bk-|long|sharp)[\d-]*$/.test(k)&&t>0&&t<=now)r.earned[k]=+t});
     Object.keys(obj(b.studies)).forEach(function(k){var v=b.studies[k];if(LESSON.test(k)){var l=lesson(v);if(Object.keys(l).length)r.studies[k]=l}else if(NOTE.test(k)&&full(v)&&v.length<=50000)r.studies[k]=v});
     return r;
   }
@@ -55,15 +60,17 @@
         if(!full(d[f])){d[f]=v[f];ch=true;if(f!=='name')res.added++}else if(d[f]!==v[f]&&f!=='name')res.kept++});
       if(ch){d.at=d.at||v.at||now;put(k,d)}
     });
-    if(b.verses.length){
-      var m=Object.assign({done:{},said:{},cleared:{},gone:{},mine:[],last:null,draft:{}},obj(get(MEM))), have={};m.mine.forEach(function(v){have[v.id]=v});
+    if(b.verses.length||b.days.length){
+      var m=Object.assign({done:{},said:{},sharp:{},earned:{},days:[],cleared:{},gone:{},mine:[],last:null,draft:{}},obj(get(MEM))), have={};m.mine.forEach(function(v){have[v.id]=v});
       var all=Object.keys(Object.assign({},b.done,b.said));
       b.verses.forEach(function(v,i){
         var h=have[v.id], ids=[v.id].concat(all.filter(function(k){return k!==v.id&&k.replace(/-p\d+$/,'')===v.id}));
         if(h&&!h.vs&&h.t!==v.t){res.kept++;return} // an added verse whose words differ here
         if(!h){res.added++;m.mine.push(Object.assign(v,{at:now+i}));ids.forEach(function(id){delete m.done[id];delete m.said[id];m.cleared[id]=now})}
-        ids.forEach(function(id){var d=(m.done[id]||[]).concat(b.done[id]||[]).filter(function(n,i,l){return l.indexOf(n)===i}),t=Math.max(m.said[id]||0,b.said[id]||0);if(d.length)m.done[id]=d;if(t)m.said[id]=t});
+        ids.forEach(function(id){var d=(m.done[id]||[]).concat(b.done[id]||[]).filter(function(n,i,l){return l.indexOf(n)===i}),t=Math.max(m.said[id]||0,b.said[id]||0);if(d.length)m.done[id]=d;if(t)m.said[id]=t;
+          var s=Math.max(m.sharp[id]||0,b.sharp[id]||0);if(s)m.sharp[id]=s});
       });
+      m.days=days(m.days,b.days);Object.keys(b.earned).forEach(function(k){m.earned[k]=m.earned[k]?Math.min(m.earned[k],b.earned[k]):b.earned[k]});
       if(!m.began)m.began=now;put(MEM,m);
     }
     return res;

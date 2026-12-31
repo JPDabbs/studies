@@ -101,7 +101,7 @@ li small{color:var(--muted);font-size:14px}
 <a class="keep" href="backup/"><span><b>Back up or restore</b><small id="kept">Keep a copy of your answers and memory verses</small></span><span aria-hidden="true" style="flex:none">›</span></a>
 <p class="foot">Your answers are saved on this phone.</p>
 </main>
-<script src="backup/backup.js?v=1"></script>
+<script src="backup/backup.js?v=2"></script>
 <script>
 (function(){
   function kept(){try{var l=SiteBackup.last(),c=SiteBackup.count();if(c.lessons||c.verses)document.getElementById('kept').textContent=l?'Last backup: '+SiteBackup.when(l):'Not backed up yet'}catch(e){}}
