@@ -83,6 +83,11 @@ summary::after{content:"+";font:500 24px var(--ui);color:var(--acc)}[open]>summa
 .sort{display:flex;align-items:center;gap:12px;margin:12px 0 26px}.sort label{margin:0}.sort .fld{font-size:16px;min-height:46px;padding:8px 12px}
 
 /* practice */
+.result.win{scroll-margin-top:calc(124px + env(safe-area-inset-top,0px));background:var(--deep);color:var(--on);text-align:center;padding:28px 20px 20px;overflow:hidden}.result.win h2{font-size:30px;margin:2px 0 8px}.win .ref{font-size:21px;color:var(--gold)}.win p{color:var(--on2)}.win .tally{color:var(--on);font-weight:700;margin-top:10px}
+.win .dag{float:none;display:block;width:64px;height:160px;margin:0 auto 14px;transform:none;animation:draw .8s cubic-bezier(.2,1.25,.4,1) both,shine 1.6s .7s ease-out both}
+.result.win .btn{background:var(--gold);color:#2A1A06}.result.win .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px var(--on2)}
+@keyframes draw{from{transform:translateY(-90px) rotate(-40deg);opacity:0}}@keyframes shine{0%{filter:drop-shadow(0 0 0 #F2B84B00)}35%{filter:drop-shadow(0 0 18px #F2B84B)}100%{filter:drop-shadow(0 0 5px #F2B84B88)}}
+#live>.refl,#cmp>.refl{margin:.3em 0 0}
 .w.hide .part{color:var(--ink)}
 .mi{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.45em}#tip .mi{margin:0 .1em;color:var(--acc)}
 #pad{position:relative}.refl{display:block;margin-bottom:.15em;font-weight:600}#live{position:relative;z-index:1;pointer-events:none}.tap #live .hide,.tap #live .first{pointer-events:auto;cursor:pointer}
@@ -317,10 +322,10 @@ function help(){
    <p class="how">Tap a topic to open it.</p>
    ${SITE?part('Put it on your Home Screen',`<p>Do this first. The Home Screen app keeps its own progress, separate from the browser, and your phone is less likely to erase it.</p><h3>iPhone</h3>${li(['Open this page in Safari.','Tap the three dots beside the address bar, then tap Share. On older iPhones, tap the Share button.','Scroll down and tap <b>Add to Home Screen</b>.','Leave “Open as Web App” on if you see it, then tap Add.'])}<h3>Android</h3>${li(['Open this page in Chrome.','Tap the three dots at the top right.','Tap <b>Add to Home screen</b>, then Install or Add.'])}<p>From then on, open the app from its dagger icon. If you already started in the browser, back up there, then restore in the Home Screen app.</p>`,1):''}
    ${part('Add verses to your library',`<p>Tap <b>Add a verse</b>. Choose the book, chapter and verses, and the King James words fill in for you. If you already know it by heart, turn on “I already know this” and it opens at the last step.</p><p>For another translation, tap “Type the words myself” and enter them.</p><p>To remove a verse, open it, go to Card, and look at the bottom of the page.</p>`,!SITE)}
-   ${part('The six steps',`<ol><li><b>Card.</b> Read the reference, say what you can, then turn it over.</li><li><b>Few.</b> Fill in a few missing words.</li><li><b>Half.</b> Half of the words are missing.</li><li><b>Most.</b> Only a few words are left to help.</li><li><b>Letters.</b> Type the first letter of every word, and the numbers in the reference.</li><li><b>Aloud.</b> Say the reference and the whole verse.</li></ol><p>Every step after Card starts with the reference. Fill in the book, chapter and verse, then the words. Each verse opens at the step you’re on. You can tap any step at the top to go back or skip ahead.</p>`)}
-   ${part('Say it aloud',`${li(['Open the Aloud step and tap <b>Start</b>.',`On an iPhone or iPad, the keyboard opens. Tap the ${MIC} on the keyboard. On other phones, allow the microphone if asked.`,'Say the reference, then the verse. The blanks fill in as you speak.','It finishes by itself when everything is in. You can also tap <b>I’m finished</b>.'])}<p>No microphone on your iPhone keyboard? Turn on Enable Dictation in Settings, under General, then Keyboard.</p>`)}
+   ${part('The six steps',`<ol><li><b>Card.</b> Read the reference, say what you can, then turn it over.</li><li><b>Few.</b> Fill in a few missing words.</li><li><b>Half.</b> Half of the words are missing.</li><li><b>Most.</b> Only a few words are left to help.</li><li><b>Letters.</b> Type the first letter of every word, and the numbers in the reference.</li><li><b>Aloud.</b> Say the whole verse, then the reference.</li></ol><p>The reference is part of every step after Card. From Few to Letters you fill it in first. In Aloud you say it last. Each verse opens at the step you’re on. You can tap any step at the top to go back or skip ahead.</p>`)}
+   ${part('Say it aloud',`${li(['Open the Aloud step and tap <b>Start</b>.',`On an iPhone or iPad, the keyboard opens. Tap the ${MIC} on the keyboard. On other phones, allow the microphone if asked.`,'Say the verse, then the reference. The blanks fill in as you speak.','It finishes by itself when everything is in. You can also tap <b>I’m finished</b>.'])}<p>No microphone on your iPhone keyboard? Turn on Enable Dictation in Settings, under General, then Keyboard.</p>`)}
    ${part('If the phone mishears you',`<ul><li>Say just the missed word or phrase again.</li><li>Or tap its blank to count it, if you said it right.</li><li>Tap <b>Start over</b> to begin the verse again.</li><li>Tap <b>Show first letters</b> if you’re stuck.</li></ul>`)}
-   ${part('Completed and time to review',`<p>A verse is completed when every word and the reference are right in the Aloud step. Until then it stays in Still learning.</p><p>${REVIEW} days after you complete it, it moves to <b>Time to review</b> at the top of the list. Say it aloud again and the ${REVIEW} days start over.</p>`)}
+   ${part('Completed and time to review',`<p>A verse is completed when every word and the reference are right in the Aloud step. That puts its dagger in your arsenal. Until then it stays in Still learning.</p><p>${REVIEW} days after you complete it, it moves to <b>Time to review</b> at the top of the list. Say it aloud again and the ${REVIEW} days start over.</p>`)}
    ${part('Find and sort your verses',`<p>Tap <b>All</b>, <b>Review</b>, <b>Learning</b> or <b>Completed</b> above the list to choose what you see. The number is how many verses are in each.</p><p><b>Sort</b> changes the order:</p><ul><li><b>Closest to done</b> puts verses to review first, then the ones you’ve nearly learned, with completed ones at the bottom.</li><li><b>Bible order</b> runs from Genesis to Revelation.</li><li><b>Longest since you said it</b> starts with the verse you completed longest ago.</li><li><b>Newest added</b> starts with the last verse you added.</li></ul>`)}
    ${part('Long passages',`<p>A long passage is split into parts. Learn one part at a time. Once every part is done, you practice the whole passage, and it is reviewed as a whole.</p>`)}
    ${part('Back up, restore or change phones',`<p>${ready?'Your progress is saved privately to your Claude account, and you can also keep your own copy.':'Your verses, progress and study answers stay on this device. Deleting the Home Screen app or clearing the browser’s data erases them, so keep a backup.'}</p>${li([SITE?'Tap <b>Back up or restore</b> at the bottom of your verse list, or on the study site’s home page.':'Tap <b>Back up or restore</b> at the bottom of the home page.',`Tap <b>Back up now</b> and save the file.${APPLE?' “Save to Files” in iCloud Drive is the safest place.':' Google Drive or email also keeps it safe if you lose the phone.'}`,'On the new phone, open the app, go to the same page and tap <b>Choose a backup file</b>.'])}${SITE?'<p>One file covers your memory verses and your answers from every study. Restoring only fills in what’s missing, so it never replaces what you’ve written.</p>':''}${SITE&&APPLE?'<p>The Home Screen app and Safari keep separate copies. If you answer studies in Safari and memorize in the Home Screen app, make a backup in each.</p>':''}<p>The app reminds you when it’s time for a new backup.</p><p><a href="#backup">Back up or restore now</a></p>`)}
@@ -535,19 +540,22 @@ function practice(v,step){
   step===0?card(v):step<4?blanks(v,step):step===4?letters(v):aloud(v);
 }
 function finish(v,step,pass,title,line){
+  const win=pass&&step===5&&!v.up, again=win&&known(v);
   if(pass)mark(v.id,step);
   if(pass&&step===5&&!v.up)line+=` It comes back for review on ${new Date(Date.now()+REVIEW*864e5).toLocaleDateString('en-US',{month:'long',day:'numeric'})}.`;
   const b=app.querySelector(`[data-s="${step}"]`); if(pass)b.classList.add('done');
   const last=step===5, k=v.up&&v.up.kids, nx=k&&(k[k.indexOf(v)+1]||{id:v.up.id+'-all',ref:'the whole passage'});
-  const r=document.createElement('section'); r.className='result';
-  r.innerHTML=`<h2>${esc(title)}</h2><p>${esc(line)}</p><div class="row">
+  const r=document.createElement('section'); r.className='result'+(win?' win':'');
+  if(win){line=title+'. '+line.replace(v.ref+'. ','');title=again?'This dagger is still sharp':'You now have this dagger in your arsenal'}
+  const n=win?all().filter(known).length:0;
+  r.innerHTML=`${win?DAGGER+`<p class="ref">${esc(v.ref)}</p>`:''}<h2>${esc(title)}</h2><p>${esc(line)}</p>${win?`<p class="tally">${n} ${n===1?'dagger':'daggers'} in your arsenal</p>`:''}<div class="row">
    ${pass?(last?(nx?`<a class="btn" href="#v-${nx.id}">Next: ${esc(nx.ref)}</a>`:`<a class="btn" href="#home">Choose another verse</a>`):`<button class="btn" id="go">Next step</button>`):`<button class="btn" id="again">Try again</button>`}
    ${pass?`<button class="btn line" id="again">Do it again</button>`:(last?'':`<button class="btn line" id="go">Move on anyway</button>`)}</div>`;
   $('#body').append(r);
   r.querySelector('#again').onclick=()=>practice(v,step);
   const go=r.querySelector('#go'); if(go)go.onclick=()=>practice(v,step+1);
   document.getElementById('say').textContent=title+'. '+line;
-  r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  r.scrollIntoView({block:win?'start':'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 function card(v){
   let up=false;
@@ -671,7 +679,7 @@ function aloud(v){
   const note=s=>{msg.textContent=s;msg.hidden=!s};
   const label=()=>{
     mic.innerHTML=busy?'Checking…':on?'I’m finished':MIC+'Start'; mic.classList.toggle('live',on); document.body.classList.toggle('talk',on);
-    $('#how').textContent=micOff?'Tap Start, then the microphone on your keyboard. Say the reference, then the verse. Both fill in as you speak.':'Tap Start, then say the reference and the verse. Both fill in as you speak.';
+    $('#how').textContent=micOff?'Tap Start, then the microphone on your keyboard. Say the verse, then the reference. Both fill in as you speak.':'Tap Start, then say the verse and the reference. Both fill in as you speak.';
     $('#ty').hidden=!SR||APPLE; $('#ty').textContent=micOff?'Use the direct microphone':'Use the keyboard instead';
     tip.hidden=!on; if(on){const w=words(said);$('#pad').classList.toggle('tap',!!w.length||given.size>0);const paused=micOff&&w.length&&document.activeElement!==t;tip.innerHTML=paused?'<button class="text" id="res">Keep speaking</button>':last&&!left(last)?(last.ref?'':'All the words are in. Now say the reference.'):w.length?`… ${esc(w.slice(-4).join(' '))}`:micOff?`Now tap the ${MIC} on your keyboard and speak`:'Listening…'}
     const res=$('#res');if(res)res.onclick=()=>t.focus();
@@ -683,8 +691,8 @@ function aloud(v){
   if(vv){vv.addEventListener('resize',place);vv.addEventListener('scroll',place)}
   // words heard are shown; the rest stay blank, or show a first letter
   const none=()=>check(v.t,v.ref,'').refGot;
-  const paint=r=>{last=r;let i=-1;lv.innerHTML=refLine(v.ref,r?r.refGot:none(),(x,k)=>hint&&k===0?`<span class="w first" data-i="r0">${esc(x[0]==='1'||x[0]==='2'||x[0]==='3'?x.slice(0,3):x[0])}</span>`:`<span class="w hide" data-i="r${k}">${esc(x)}</span>`)+parts(v.t).map(x=>{if(!x.w)return esc(x.p);i++;return r&&r.hit[i]?`<span class="w good">${esc(x.w)}</span>`:hint?`<span class="w first" data-i="${i}">${esc(x.w[0])}</span>`:`<span class="w hide" data-i="${i}">${esc(x.w)}</span>`}).join('');
-    if(on&&r){const g=lv.querySelectorAll('.good'),e=g[g.length-1];if(e){const q=e.getBoundingClientRect(),top=(vv?vv.offsetTop:0)+lb.offsetHeight,end=(vv?vv.offsetTop+vv.height:innerHeight);if(q.bottom>end-50||q.top<top)scrollBy({top:q.top-top-30})}}};
+  const paint=r=>{last=r;let i=-1;lv.innerHTML=parts(v.t).map(x=>{if(!x.w)return esc(x.p);i++;return r&&r.hit[i]?`<span class="w good">${esc(x.w)}</span>`:hint?`<span class="w first" data-i="${i}">${esc(x.w[0])}</span>`:`<span class="w hide" data-i="${i}">${esc(x.w)}</span>`}).join('')+refLine(v.ref,r?r.refGot:none(),(x,k)=>hint&&k===0?`<span class="w first" data-i="r0">${esc(x[0]==='1'||x[0]==='2'||x[0]==='3'?x.slice(0,3):x[0])}</span>`:`<span class="w hide" data-i="r${k}">${esc(x)}</span>`);
+    if(on&&r){const g=lv.querySelectorAll(left(r)?':scope>.good':'.good'),e=g[g.length-1];if(e){const q=e.getBoundingClientRect(),top=(vv?vv.offsetTop:0)+lb.offsetHeight,end=(vv?vv.offsetTop+vv.height:innerHeight);if(q.bottom>end-110||q.top<top)scrollBy({top:q.top-top-30})}}};
   const hear=x=>{said=x;const r=judge(x);paint(r);label();if(r.ref&&!left(r))finished()};
   const over=()=>{old=micOff?words(t.value).map(norm):[];given.clear();said='';note('');paint();label();if(!micOff&&halt){stop();start();return}if(document.activeElement!==t)t.focus();tip.textContent='Cleared. Say it again from the beginning.'};
   const reset=()=>{on=false;busy=false;halt=null;label()};
@@ -712,7 +720,7 @@ function aloud(v){
       app.querySelectorAll('.result,.askref').forEach(e=>e.remove());
       const got=r.hit.filter(Boolean).length,miss=r.n-got,ok=!miss&&(refDone||!r.refGot); let i=-1;
       fix.textContent='Did the phone mishear you? Tap anything underlined that you said correctly.';fix.hidden=!miss&&(refDone||!r.refGot);
-      c.innerHTML=refLine(v.ref,r.refGot,(x,k)=>`<button class="w bad" data-i="r${k}">${esc(x)}</button>`)+parts(v.t).map(x=>x.w?(i++,r.hit[i]?`<span class="w good">${esc(x.w)}</span>`:`<button class="w bad" data-i="${i}">${esc(x.w)}</button>`):esc(x.p)).join('');
+      c.innerHTML=parts(v.t).map(x=>x.w?(i++,r.hit[i]?`<span class="w good">${esc(x.w)}</span>`:`<button class="w bad" data-i="${i}">${esc(x.w)}</button>`):esc(x.p)).join('')+refLine(v.ref,r.refGot,(x,k)=>`<button class="w bad" data-i="r${k}">${esc(x)}</button>`);
       c.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.i;if(k[0]==='r'){r.refGot[+k[1]]=true;refDone=r.refGot.every(Boolean)}else r.hit[k]=true;show()});
       const end=()=>finish(v,5,ok,ok?'Word for word':miss?(good(r)?'Almost there':'Not quite yet'):'Now the reference too',(ok?v.ref+'. ':'')+(miss?`${got} of ${r.n} words matched.`:`All ${r.n} words matched.`)+(ok?'':miss?' It is completed when every word and the reference are right.':' Say the reference as well to complete it.'));
       if(!ok||refDone)end();else askRef(v,()=>{refDone=true;show()});
