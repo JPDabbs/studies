@@ -78,11 +78,12 @@ summary::after{content:"+";font:500 24px var(--ui);color:var(--acc)}[open]>summa
 
 #vl{min-height:60vh}.show{display:grid;grid-template-columns:.8fr 1fr 1.1fr 1.2fr;gap:6px}
 .show button{min-height:58px;padding:6px 2px;border:0;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600;line-height:1.25}.show b{display:block;font:600 20px/1.1 var(--serif)}
-@media(max-width:360px){.show button{font-size:13px}}
+@media(max-width:360px){.show button{font-size:13px}.dock .opts button{font-size:18px;padding-inline:4px}}
 .show [aria-pressed=true]{background:var(--acc);color:var(--onacc);box-shadow:none}
 .sort{display:flex;align-items:center;gap:12px;margin:12px 0 26px}.sort label{margin:0}.sort .fld{font-size:16px;min-height:46px;padding:8px 12px}
 
 /* practice */
+.w.hide .part{color:var(--ink)}
 .mi{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.45em}#tip .mi{margin:0 .1em;color:var(--acc)}
 #pad{position:relative}.refl{display:block;margin-bottom:.15em;font-weight:600}#live{position:relative;z-index:1;pointer-events:none}.tap #live .hide,.tap #live .first{pointer-events:auto;cursor:pointer}
 #pad textarea{position:absolute;inset:0;height:100%;min-height:0;padding:0;border:0;border-radius:0;outline:0;resize:none;overflow:hidden;background:none;color:transparent;caret-color:transparent;-webkit-text-fill-color:transparent;font:500 clamp(23px,6.3vw,29px)/1.55 var(--serif)}
@@ -316,7 +317,7 @@ function help(){
    <p class="how">Tap a topic to open it.</p>
    ${SITE?part('Put it on your Home Screen',`<p>Do this first. The Home Screen app keeps its own progress, separate from the browser, and your phone is less likely to erase it.</p><h3>iPhone</h3>${li(['Open this page in Safari.','Tap the three dots beside the address bar, then tap Share. On older iPhones, tap the Share button.','Scroll down and tap <b>Add to Home Screen</b>.','Leave “Open as Web App” on if you see it, then tap Add.'])}<h3>Android</h3>${li(['Open this page in Chrome.','Tap the three dots at the top right.','Tap <b>Add to Home screen</b>, then Install or Add.'])}<p>From then on, open the app from its dagger icon. If you already started in the browser, back up there, then restore in the Home Screen app.</p>`,1):''}
    ${part('Add verses to your library',`<p>Tap <b>Add a verse</b>. Choose the book, chapter and verses, and the King James words fill in for you. If you already know it by heart, turn on “I already know this” and it opens at the last step.</p><p>For another translation, tap “Type the words myself” and enter them.</p><p>To remove a verse, open it, go to Card, and look at the bottom of the page.</p>`,!SITE)}
-   ${part('The six steps',`<ol><li><b>Card.</b> Read the reference, say what you can, then turn it over.</li><li><b>Few.</b> Fill in a few missing words.</li><li><b>Half.</b> Half of the words are missing.</li><li><b>Most.</b> Only a few words are left to help.</li><li><b>Letters.</b> Type the first letter of every word.</li><li><b>Aloud.</b> Say the reference and the whole verse.</li></ol><p>You’ll be asked for the reference in every step after Card. Each verse opens at the step you’re on. You can tap any step at the top to go back or skip ahead.</p>`)}
+   ${part('The six steps',`<ol><li><b>Card.</b> Read the reference, say what you can, then turn it over.</li><li><b>Few.</b> Fill in a few missing words.</li><li><b>Half.</b> Half of the words are missing.</li><li><b>Most.</b> Only a few words are left to help.</li><li><b>Letters.</b> Type the first letter of every word, and the numbers in the reference.</li><li><b>Aloud.</b> Say the reference and the whole verse.</li></ol><p>Every step after Card starts with the reference. Fill in the book, chapter and verse, then the words. Each verse opens at the step you’re on. You can tap any step at the top to go back or skip ahead.</p>`)}
    ${part('Say it aloud',`${li(['Open the Aloud step and tap <b>Start</b>.',`On an iPhone or iPad, the keyboard opens. Tap the ${MIC} on the keyboard. On other phones, allow the microphone if asked.`,'Say the reference, then the verse. The blanks fill in as you speak.','It finishes by itself when everything is in. You can also tap <b>I’m finished</b>.'])}<p>No microphone on your iPhone keyboard? Turn on Enable Dictation in Settings, under General, then Keyboard.</p>`)}
    ${part('If the phone mishears you',`<ul><li>Say just the missed word or phrase again.</li><li>Or tap its blank to count it, if you said it right.</li><li>Tap <b>Start over</b> to begin the verse again.</li><li>Tap <b>Show first letters</b> if you’re stuck.</li></ul>`)}
    ${part('Completed and time to review',`<p>A verse is completed when every word and the reference are right in the Aloud step. Until then it stays in Still learning.</p><p>${REVIEW} days after you complete it, it moves to <b>Time to review</b> at the top of the list. Say it aloud again and the ${REVIEW} days start over.</p>`)}
@@ -455,10 +456,11 @@ const list=(h,l)=>l.length?`<h2>${h}</h2><ul class="list">${l.map(item).join('')
 // how far along, 0 to 6; a long passage counts its parts and then the whole
 const along=v=>known(v)?6:byHeart(v)?5:v.kids?v.kids.reduce((n,k)=>n+along(k),0)/(v.kids.length+1):next(v);
 const place=v=>{ // where it sits in the Bible; a reference that can't be read goes last
-  const R=parseRef(v.ref); if(!R)return 1e9;
+  const R=parseRef(v.ref), i=R?bookAt(R):-1; return i<0?1e9:i*1e6+R.c*1e3+R.v};
+const bookAt=R=>{
   const name=(R.ord||'')+R.book, names=BIBLE.map(b=>norm(b[0])); let i=names.findIndex(n=>n===name||n===name+'s');
   if(i<0)i=names.findIndex(n=>(/^\d/.test(n)?+n[0]:0)===R.ord&&sameBook(R.book,n.replace(/^\d/,'')));
-  return i<0?1e9:i*1e6+R.c*1e3+R.v};
+  return i};
 const by=f=>(a,b)=>f(a)-f(b);
 const SORTS={close:['Closest to done',by(v=>-along(v))],bible:['Bible order',by(place)],said:['Longest since you said it',by(v=>said(v)||9e15)],added:['Newest added',by(v=>-(v.at||0))]};
 const SHOW={all:['All',()=>true],review:['Review',due],learn:['Learning',v=>!known(v)],have:['Completed',v=>known(v)&&!due(v)]};
@@ -561,38 +563,55 @@ function card(v){
   if((v.vs||!v.mine)&&!v.up&&!v.kids){$('#more').innerHTML='<button class="text" id="rmv">Remove this verse from my library</button>';removeButton($('#rmv'),v)}
   if(v.mine&&!v.vs){$('#more').innerHTML='<button class="text" id="ed">Edit or delete this verse</button>';$('#ed').onclick=()=>edit(v)}
 }
+// the reference as blanks to fill in: book, chapter, verse, last verse; none when it isn't a book, chapter and verse
+const REFPART=['book','chapter','verse','last verse'];
+const refParts=v=>{const m=parseRef(v.ref)&&/^(.*?\D)\s*(\d+):(\d+)[a-c]?(?:\s*[-–—]\s*(\d+))?/.exec(v.ref);
+  return m?[m[1].trim(),m[2],m[3]].concat(m[4]||[]).map((w,k)=>({id:'r'+k,w,k})):[]};
+const refBlanks=v=>{const p=refParts(v);return p.length?refLine(v.ref,p.map(()=>false),(t,k)=>`<span class="w hide" data-i="r${k}">${esc(t)}</span>`):''};
+function refChoices(v,p){ // the right piece and three likely wrong ones
+  const R=parseRef(v.ref), i=bookAt(R), all=BIBLE.map(b=>one(b[0]));
+  if(p.k===0)return shuffle(shuffle(all.filter((n,j)=>j!==i&&Math.abs(j-Math.max(i,0))<9&&norm(n)!==norm(p.w))).slice(0,3).concat(p.w));
+  const n=+p.w, low=p.k===3?R.v+1:1, top=i<0?999:p.k===1?BIBLE[i][1].length:BIBLE[i][1][R.c-1]||999;
+  const near=shuffle([-4,-3,-2,-1,1,2,3,4,-10,10].map(d=>n+d)).filter(x=>x>=low), inside=near.filter(x=>x<=top);
+  return inside.concat(near.filter(x=>x>top)).slice(0,3).concat(n).sort((x,y)=>x-y).map(String);
+}
 function blanks(v,step){
-  const ws=words(v.t), hide=pickBlanks(ws,SHARE[step]), order=[...hide].sort((a,b)=>a-b); let at=0,first=0,miss=false;
-  $('#body').innerHTML=`<p class="how">Tap the word that goes in the marked space.</p><p class="verse">${draw(v.t,i=>hide.has(i)?'hide':'')}</p><div class="dock"><div class="opts"></div><p class="count"><span id="k"></span></p></div>`;
+  const ws=words(v.t), hide=pickBlanks(ws,SHARE[step]), order=refParts(v).concat([...hide].sort((a,b)=>a-b).map(i=>({id:i,w:ws[i]}))); let at=0,first=0,miss=false;
+  const inRef=order[0]&&order[0].k===0;
+  $('#body').innerHTML=`<p class="how">${inRef?'Fill in the reference, then the verse. Tap what goes in the marked space.':'Tap the word that goes in the marked space.'}</p><p class="verse">${refBlanks(v)}${draw(v.t,i=>hide.has(i)?'hide':'')}</p><div class="dock"><div class="opts"></div><p class="count"><span id="k"></span></p></div>`;
   const el=i=>$(`.verse [data-i="${i}"]`);
   const ask=()=>{
-    const i=order[at], right=ws[i], seen=new Set([norm(right)]);
-    const pool=shuffle(ws).concat(shuffle(['promise','people','heart','faith','trust','land'])).filter(w=>{const k=norm(w);if(seen.has(k))return false;seen.add(k);return true}).slice(0,3);
-    el(i).classList.add('now'); miss=false;
-    $('.opts').innerHTML=shuffle(pool.concat(right)).map(w=>`<button>${esc(w.replace(/^./,c=>LITTLE.has(norm(w))&&norm(w)!=='i'?c.toLowerCase():c))}</button>`).join('');
-    $('#k').textContent=`Word ${at+1} of ${order.length}`;
+    const p=order[at], right=p.w, isRef=p.k>=0, seen=new Set([norm(right)]);
+    el(p.id).classList.add('now'); miss=false;
+    const opts=isRef?refChoices(v,p):shuffle(shuffle(ws).concat(shuffle(['promise','people','heart','faith','trust','land'])).filter(w=>{const k=norm(w);if(seen.has(k))return false;seen.add(k);return true}).slice(0,3).concat(right)).map(w=>w.replace(/^./,c=>LITTLE.has(norm(w))&&norm(w)!=='i'?c.toLowerCase():c));
+    $('.opts').innerHTML=opts.map(w=>`<button>${esc(w)}</button>`).join('');
+    $('#k').textContent=`${isRef?`Choose the ${REFPART[p.k]}. `:''}Blank ${at+1} of ${order.length}`;
     $('.opts').querySelectorAll('button').forEach(b=>b.onclick=()=>{
       if(norm(b.textContent)!==norm(right)){b.classList.add('wrong');b.disabled=true;miss=true;return}
-      el(i).className='w '+(miss?'bad':'good'); if(!miss)first++; at++;
-      if(at<order.length){ask();const r=el(order[at]).getBoundingClientRect();if(r.bottom>innerHeight-220||r.top<130)scrollBy({top:r.top-innerHeight*.35})}
-      else{$('.dock').remove();askRef(v,()=>{const ok=first/order.length>=PASS;finish(v,step,ok,ok?'Well done':'Almost there',`${v.ref}. ${first} of ${order.length} words right on the first try.`)})}
+      el(p.id).className='w '+(miss?'bad':'good'); if(!miss)first++; at++;
+      if(at<order.length){ask();const r=el(order[at].id).getBoundingClientRect();if(r.bottom>innerHeight-220||r.top<130)scrollBy({top:r.top-innerHeight*.35})}
+      else{$('.dock').remove();const end=()=>{const ok=first/order.length>=PASS;finish(v,step,ok,ok?'Well done':'Almost there',`${v.ref}. ${first} of ${order.length} blanks right on the first try.`)};if(inRef)end();else askRef(v,end)}
     });
   };
   ask();
 }
 function letters(v){
-  const ws=words(v.t); let at=0,first=0,tries=0;
-  $('#body').innerHTML=`<p class="how">Each word appears when you type its first letter. After two misses we show it to you.</p><p class="verse">${draw(v.t,()=>'hide')}</p>
-   <div class="dock"><input class="key" id="key" aria-label="First letter of the next word" placeholder="Tap here and type" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><p class="count"><span id="k"></span></p></div>`;
+  const ref=refParts(v), order=ref.concat(words(v.t).map((w,i)=>({id:i,w}))); let at=0,first=0,tries=0,typed='';
+  $('#body').innerHTML=`<p class="how">${ref.length?'For the reference, type the first letter of the book, then the numbers. Then type the first letter of each word.':'Each word appears when you type its first letter.'} After two misses we show it to you.</p><p class="verse">${refBlanks(v)}${draw(v.t,()=>'hide')}</p>
+   <div class="dock"><input class="key" id="key" aria-label="Type the next letter or number" placeholder="Tap here and type" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><p class="count"><span id="k"></span></p></div>`;
   const el=i=>$(`.verse [data-i="${i}"]`), key=$('#key');
-  const mk=()=>{el(at).classList.add('now');$('#k').textContent=`Word ${at+1} of ${ws.length}`;const r=el(at).getBoundingClientRect(),h=(window.visualViewport||window).height||innerHeight;if(r.bottom>h-130||r.top<130)scrollBy({top:r.top-h*.35})};
-  key.oninput=()=>{
-    const c=norm(key.value).slice(-1); key.value=''; if(!c||at>=ws.length)return;
-    if(c===norm(ws[at])[0]){el(at).className='w '+(tries?'bad':'good');if(!tries)first++}
-    else{key.classList.remove('shake');void key.offsetWidth;key.classList.add('shake');if(++tries<2)return;el(at).className='w bad'}
-    tries=0;at++;key.classList.remove('shake');
-    if(at<ws.length)mk();else{$('.dock').remove();askRef(v,()=>{const ok=first/ws.length>=PASS;finish(v,4,ok,ok?'You know this one':'Almost there',`${v.ref}. ${first} of ${ws.length} words right on the first try.`)})}
+  const mk=()=>{const p=order[at];el(p.id).classList.add('now');$('#k').textContent=(p.k===0?'First letter of the book. ':p.k>0?`Type the ${REFPART[p.k]} number. `:'')+`Blank ${at+1} of ${order.length}`;const r=el(p.id).getBoundingClientRect(),h=(window.visualViewport||window).height||innerHeight;if(r.bottom>h-130||r.top<130)scrollBy({top:r.top-h*.35})};
+  const press=c=>{
+    const p=order[at], e=el(p.id), num=p.k>0;
+    if(num&&!/\d/.test(c))return; // the rest of the book's name, typed out
+    const right=num?c===p.w[typed.length]:p.k===0?c===norm(p.w)[0]||c===norm(p.w).replace(/^\d/,'')[0]:c===norm(p.w)[0];
+    if(right&&num&&typed.length+1<p.w.length){typed+=c;e.innerHTML=`<span class="part">${typed}</span>${p.w.slice(typed.length)}`;return}
+    if(right){e.className='w '+(tries?'bad':'good');if(!tries)first++}
+    else{typed='';e.textContent=p.w;key.classList.remove('shake');void key.offsetWidth;key.classList.add('shake');if(++tries<2)return;e.className='w bad'}
+    e.textContent=p.w;typed='';tries=0;at++;if(right)key.classList.remove('shake');
+    if(at<order.length)mk();else{$('.dock').remove();const end=()=>{const ok=first/order.length>=PASS;finish(v,4,ok,ok?'You know this one':'Almost there',`${v.ref}. ${first} of ${order.length} blanks right on the first try.`)};if(ref.length)end();else askRef(v,end)}
   };
+  key.oninput=()=>{const c=norm(key.value).slice(-1);key.value='';if(c&&at<order.length)press(c)};
   mk(); try{key.focus({preventScroll:true})}catch(e){}
 }
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
