@@ -76,6 +76,12 @@ select.fld{min-height:50px;font-family:var(--ui);font-weight:600}.three{display:
 .say{padding:0 0 18px}.say>*+*{margin-top:10px}.say ol,.say ul{margin-block:0;padding-left:22px}.say ol:not(:first-child),.say ul:not(:first-child){margin-top:10px}.say li+li{margin-top:7px}.say h3{font:700 16px var(--ui);margin-top:16px}.say .mi{margin:0 .1em;color:var(--acc)}
 summary::after{content:"+";font:500 24px var(--ui);color:var(--acc)}[open]>summary::after{content:"–"}
 
+#vl{min-height:60vh}.show{display:grid;grid-template-columns:.8fr 1fr 1.1fr 1.2fr;gap:6px}
+.show button{min-height:58px;padding:6px 2px;border:0;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600;line-height:1.25}.show b{display:block;font:600 20px/1.1 var(--serif)}
+@media(max-width:360px){.show button{font-size:13px}}
+.show [aria-pressed=true]{background:var(--acc);color:var(--onacc);box-shadow:none}
+.sort{display:flex;align-items:center;gap:12px;margin:12px 0 26px}.sort label{margin:0}.sort .fld{font-size:16px;min-height:46px;padding:8px 12px}
+
 /* practice */
 .mi{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.45em}#tip .mi{margin:0 .1em;color:var(--acc)}
 #pad{position:relative}.refl{display:block;margin-bottom:.15em;font-weight:600}#live{position:relative;z-index:1;pointer-events:none}.tap #live .hide,.tap #live .first{pointer-events:auto;cursor:pointer}
@@ -314,6 +320,7 @@ function help(){
    ${part('Say it aloud',`${li(['Open the Aloud step and tap <b>Start</b>.',`On an iPhone or iPad, the keyboard opens. Tap the ${MIC} on the keyboard. On other phones, allow the microphone if asked.`,'Say the reference, then the verse. The blanks fill in as you speak.','It finishes by itself when everything is in. You can also tap <b>I’m finished</b>.'])}<p>No microphone on your iPhone keyboard? Turn on Enable Dictation in Settings, under General, then Keyboard.</p>`)}
    ${part('If the phone mishears you',`<ul><li>Say just the missed word or phrase again.</li><li>Or tap its blank to count it, if you said it right.</li><li>Tap <b>Start over</b> to begin the verse again.</li><li>Tap <b>Show first letters</b> if you’re stuck.</li></ul>`)}
    ${part('Completed and time to review',`<p>A verse is completed when every word and the reference are right in the Aloud step. Until then it stays in Still learning.</p><p>${REVIEW} days after you complete it, it moves to <b>Time to review</b> at the top of the list. Say it aloud again and the ${REVIEW} days start over.</p>`)}
+   ${part('Find and sort your verses',`<p>Tap <b>All</b>, <b>Review</b>, <b>Learning</b> or <b>Completed</b> above the list to choose what you see. The number is how many verses are in each.</p><p><b>Sort</b> changes the order:</p><ul><li><b>Closest to done</b> puts verses to review first, then the ones you’ve nearly learned, with completed ones at the bottom.</li><li><b>Bible order</b> runs from Genesis to Revelation.</li><li><b>Longest since you said it</b> starts with the verse you completed longest ago.</li><li><b>Newest added</b> starts with the last verse you added.</li></ul>`)}
    ${part('Long passages',`<p>A long passage is split into parts. Learn one part at a time. Once every part is done, you practice the whole passage, and it is reviewed as a whole.</p>`)}
    ${part('Back up, restore or change phones',`<p>${ready?'Your progress is saved privately to your Claude account, and you can also keep your own copy.':'Your verses, progress and study answers stay on this device. Deleting the Home Screen app or clearing the browser’s data erases them, so keep a backup.'}</p>${li([SITE?'Tap <b>Back up or restore</b> at the bottom of your verse list, or on the study site’s home page.':'Tap <b>Back up or restore</b> at the bottom of the home page.',`Tap <b>Back up now</b> and save the file.${APPLE?' “Save to Files” in iCloud Drive is the safest place.':' Google Drive or email also keeps it safe if you lose the phone.'}`,'On the new phone, open the app, go to the same page and tap <b>Choose a backup file</b>.'])}${SITE?'<p>One file covers your memory verses and your answers from every study. Restoring only fills in what’s missing, so it never replaces what you’ve written.</p>':''}${SITE&&APPLE?'<p>The Home Screen app and Safari keep separate copies. If you answer studies in Safari and memorize in the Home Screen app, make a backup in each.</p>':''}<p>The app reminds you when it’s time for a new backup.</p><p><a href="#backup">Back up or restore now</a></p>`)}
    </main>`;
@@ -444,8 +451,32 @@ const pips=v=>{
   const d=known(v)?6:STEPS.filter((_,i)=>passed(v,i)).length;return `<div class="pips ${due(v)?'due':d===6?'all':''}" role="img" aria-label="${d===6?'Completed':d+' of 6 steps done'}">${STEPS.map((_,i)=>`<i class="${d===6||passed(v,i)?'on':''}"></i>`).join('')}</div>`};
 const item=v=>`<li><a href="#v-${v.id}"><b>${esc(v.ref)}</b><span>${esc(v.t)}</span><em class="${due(v)?'due':''}">${esc(status(v))}</em>${pips(v)}</a></li>`;
 const list=(h,l)=>l.length?`<h2>${h}</h2><ul class="list">${l.map(item).join('')}</ul>`:'';
+/* ---- the list: which verses, in what order ---- */
+// how far along, 0 to 6; a long passage counts its parts and then the whole
+const along=v=>known(v)?6:byHeart(v)?5:v.kids?v.kids.reduce((n,k)=>n+along(k),0)/(v.kids.length+1):next(v);
+const place=v=>{ // where it sits in the Bible; a reference that can't be read goes last
+  const R=parseRef(v.ref); if(!R)return 1e9;
+  const name=(R.ord||'')+R.book, names=BIBLE.map(b=>norm(b[0])); let i=names.findIndex(n=>n===name||n===name+'s');
+  if(i<0)i=names.findIndex(n=>(/^\d/.test(n)?+n[0]:0)===R.ord&&sameBook(R.book,n.replace(/^\d/,'')));
+  return i<0?1e9:i*1e6+R.c*1e3+R.v};
+const by=f=>(a,b)=>f(a)-f(b);
+const SORTS={close:['Closest to done',by(v=>-along(v))],bible:['Bible order',by(place)],said:['Longest since you said it',by(v=>said(v)||9e15)],added:['Newest added',by(v=>-(v.at||0))]};
+const SHOW={all:['All',()=>true],review:['Review',due],learn:['Learning',v=>!known(v)],have:['Completed',v=>known(v)&&!due(v)]};
+const NONE={review:`Nothing to review right now. A verse comes back here ${REVIEW} days after you complete it.`,learn:'Everything in your library is completed. Add a verse to keep going.',have:'Nothing here yet. A verse is completed when you say every word and the reference aloud.'};
+let shown='all'; // back to All each time the app opens; the order is remembered
+const groups=()=>{const l=all();return {back:l.filter(SHOW.review[1]).sort(by(said)),learn:l.filter(SHOW.learn[1]).sort(SORTS.close[1]),have:l.filter(SHOW.have[1]).sort(by(said))}};
+function verseList(){
+  const sort=SORTS[mem.sort]?mem.sort:'close', g=groups(), count={all:all().length,review:g.back.length,learn:g.learn.length,have:g.have.length};
+  const one=shown==='review'?g.back:shown==='learn'?g.learn:shown==='have'?g.have:all(), title={all:'All verses',review:'Time to review',learn:'Still learning',have:'Completed'}[shown];
+  $('#vl').innerHTML=`<div class="show" role="group" aria-label="Show">${Object.entries(SHOW).map(([k,x])=>`<button data-f="${k}" aria-pressed="${k===shown}"><b>${count[k]}</b>${x[0]}</button>`).join('')}</div>
+   <div class="sort"><label for="so">Sort</label><select class="fld" id="so">${Object.entries(SORTS).map(([k,x])=>`<option value="${k}" ${k===sort?'selected':''}>${x[0]}</option>`).join('')}</select></div>
+   ${sort==='close'&&shown==='all'?list(`Time to review (${g.back.length})`,g.back)+list(`Still learning (${g.learn.length})`,g.learn)+list(`Completed (${g.have.length})`,g.have)
+     :one.length?list(`${title} (${one.length})`,sort==='close'?one:[...one].sort(SORTS[sort][1])):`<h2>${title}</h2><p>${NONE[shown]}</p>`}`;
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{shown=b.dataset.f;verseList();$(`[data-f="${shown}"]`).focus({preventScroll:true})});
+  $('#so').onchange=e=>{mem.sort=e.target.value;save();verseList();$('#so').focus({preventScroll:true})};
+}
 function home(){
-  const back=all().filter(due).sort((a,b)=>said(a)-said(b)), open=all().filter(v=>!known(v)), learn=open.filter(v=>!byHeart(v)).concat(open.filter(byHeart)), have=all().filter(v=>known(v)&&!due(v));
+  const {back,learn,have}=groups();
   if(!all().length)return empty();
   let v=find(mem.last); const mid=v&&v.up&&!known(v.up)&&!byHeart(v)&&v.up.kids.find(k=>!known(k));
   if(mid)v=mid;else if(!v||known(v)||byHeart(v))v=back[0]||(v&&!known(v)&&v)||learn[0]||have[0];
@@ -458,14 +489,13 @@ function home(){
   <main><div class="in">
    ${remind()?`<section class="result" style="margin:0 0 24px"><h2>Time for a backup</h2><p>${mem.backed?`Your last one was ${daysAgo(mem.backed)}.`:'Your progress is only on this device so far.'}</p><div class="row"><a class="btn" href="#backup">Back up</a><button class="btn line" id="nn">Not now</button></div></section>`:''}
    <div class="row two"><a class="btn line" href="#add">Add a verse</a><a class="btn line" href="#help">How to use this app</a></div>
-   ${list(`Time to review (${back.length})`,back)}
-   ${list(`Still learning (${learn.length})`,learn)}
-   ${list(`Completed (${have.length})`,have)}
+   <div id="vl"></div>
    <h2>Keep it safe</h2>
    <p class="small" style="margin-bottom:12px">${mem.backed?`Last backup: ${daysAgo(mem.backed)}.`:SITE?'One file saves your verses, progress and study answers. You can load it on a new phone.':'Save your verses and progress to a file, or load them on a new phone.'}</p>
    <a class="btn line" href="#backup">Back up or restore</a>
    <p class="foot">A verse is completed when you say every word and the reference aloud. It comes up for review ${REVIEW} days later. ${ready?'Progress is saved privately to your Claude account.':'Progress is saved on this device.'} Verses you pick are from the King James Version.</p>
   </div></main>`;
+  verseList();
   const nn=$('#nn');if(nn)nn.onclick=()=>{mem.snooze=Date.now()+7*864e5;save();home()};
 }
 const alone=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
