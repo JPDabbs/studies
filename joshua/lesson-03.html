@@ -184,6 +184,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   }
   window.addEventListener('beforeprint', function(){ ids.forEach(function(id){ grow(el(id)); }); });
   load(); progress();
+  window.addEventListener('pageshow', function(e){ if (e.persisted) location.reload(); });
 })();
 </script>
 </body>

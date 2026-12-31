@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Back Up and Restore</title>
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Studies">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--paper:#F7F3EA;--ink:#1E2329;--muted:#5A6266;--card:#FFFFFF;--line:#DDD6C8;--gold:#F2B84B;--ok:#2E7D4F;--err:#A3361B;
+  --p1:#1F5F6B;--p2:#9C4321;--p3:#2D3A73;--p4:#7A4F0E;--p5:#5A2848;--btn:#1E2A44;--on-btn:#FFFFFF;
+  --display:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#12181A;--ink:#ECEFEF;--muted:#A6B0B2;--card:#1A2224;--line:#2E3B3E;--ok:#6FCF97;--err:#F0A889;--p1:#9ED3D8;--p2:#F0A889;--p3:#AEB8F0;--p4:#E5C07B;--p5:#D7A9C4;--btn:#DCE2FF;--on-btn:#12181A;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#12181A;--ink:#ECEFEF;--muted:#A6B0B2;--card:#1A2224;--line:#2E3B3E;--ok:#6FCF97;--err:#F0A889;--p1:#9ED3D8;--p2:#F0A889;--p3:#AEB8F0;--p4:#E5C07B;--p5:#D7A9C4;--btn:#DCE2FF;--on-btn:#12181A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.top{background:#1E2A44;color:#fff}
+.top .in,.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top .in{padding-block:24px 32px;display:flex;flex-direction:column;gap:8px}
+.homelink{align-self:flex-start;color:#F6D58A;font-weight:700;font-size:15px;text-decoration:none;padding:4px 0;margin-bottom:10px}
+.homelink:focus-visible{outline:3px solid #F6D58A;outline-offset:2px}
+.eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F6D58A}
+h1{margin:0;font-family:var(--display);font-weight:800;font-size:44px;line-height:1;letter-spacing:-.02em}
+.lead{margin:6px 0 0;color:#DCE2FF;max-width:46ch}
+.wrap{padding-block:24px 48px;display:flex;flex-direction:column;gap:28px}
+h2{margin:0;font-family:var(--display);font-weight:800;font-size:26px}
+.grp{display:flex;flex-direction:column;gap:12px}
+.lock{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.lock p{margin:0}
+.lock .k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lock form{display:flex;gap:8px;flex-wrap:wrap}
+.lock input{flex:1 1 160px;min-height:46px;font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.lock input:focus-visible,.lock button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lock button{min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:var(--btn);color:var(--on-btn);font:inherit;font-weight:700;cursor:pointer}
+.msg{font-size:15px;font-weight:600}
+.msg.bad{color:var(--err)}
+.msg.good{color:var(--ok)}
+.study{display:flex;flex-direction:column;gap:10px;padding:18px 18px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);scroll-margin-top:16px}
+.study:target{box-shadow:0 0 0 3px var(--gold)}
+.study .name{display:flex;flex-direction:column}
+.study b{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05}
+.study i{font-style:normal;font-family:var(--display);font-weight:600;font-size:18px;color:var(--c)}
+.study small{color:var(--muted);font-size:14px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:380px){.btns{grid-template-columns:1fr}}
+.btn{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:8px 12px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.25;border:1px solid var(--line);color:var(--ink);background:var(--paper);cursor:pointer;font-family:inherit;text-align:left}
+.btn span{font-weight:500;font-size:13px;color:var(--muted)}
+.btn.student{background:var(--c);border-color:var(--c);color:#fff}
+.btn.student span{color:rgba(255,255,255,.85)}
+:root[data-theme="dark"] .btn.student,:root[data-theme="dark"] .btn.student span{color:#12181A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.student,:root:not([data-theme="light"]) .btn.student span{color:#12181A}}
+.btn.locked{border-style:dashed}
+.study.soon{opacity:.55;filter:grayscale(1)}
+.btn.off{cursor:not-allowed;border-style:dashed;background:var(--paper);color:var(--muted)}
+.foot{margin:0;font-size:13px;color:var(--muted);text-align:center}
+
+.box{display:flex;flex-direction:column;gap:10px;padding:20px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.box p{margin:0}.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:12px;border:0;background:var(--btn);color:var(--on-btn);font:inherit;font-weight:700;cursor:pointer}
+.big:disabled{opacity:.5;cursor:default}.big.line{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.big:focus-visible,.vh:focus-visible+.big,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.small{font-size:15px;color:var(--muted)}.box .res{font-weight:600}.res:empty{display:none}
+.box ol,.box ul{margin:0;padding-left:22px}.box li+li{margin-top:6px}.box a{color:inherit;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="homelink" href="../">‹ All studies</a>
+  <h1>Back Up and Restore</h1>
+  <p class="lead">Your study answers and memory verses are saved only on this device. A backup keeps a copy you can load again, here or on a new phone.</p>
+</div></header>
+<main class="wrap">
+<section class="box"><h2>Back up</h2>
+  <p id="has"></p>
+  <button class="big" id="bu" type="button">Back up now</button>
+  <p class="small" id="saved" role="status"></p>
+  <p class="small" id="tip">Keep the file somewhere safe, like iCloud Drive or Google Drive.</p></section>
+<section class="box"><h2>Restore</h2>
+  <p>Choose a backup file. It fills in what is missing here. Anything you’ve already written on this device stays as it is.</p>
+  <input class="vh" type="file" id="rs" accept=".json,application/json,text/plain"><label class="big line" for="rs">Choose a backup file</label>
+  <p class="res" id="restored" role="status"></p></section>
+<section class="box"><h2>Good to know</h2>
+  <ul><li>One file holds your answers from every study, Teen and Adult, and your Daggers of Truth verses and progress.</li>
+  <li>On an iPhone, the Daggers of Truth Home Screen app and Safari keep separate copies. If you use both, make a backup in each. You can restore both files, and they’ll be combined.</li>
+  <li>The file isn’t locked. Anyone who opens it can read your answers, so keep it private.</li></ul></section>
+<p class="foot"><a href="../" style="color:inherit;font-weight:600">&larr; All studies</a></p>
+</main>
+<script src="backup.js?v=1"></script>
+<script>
+(function(){
+  function el(id){return document.getElementById(id)}
+  if(/iP(hone|ad|od)/.test(navigator.userAgent))el('tip').textContent='When your phone asks where, choose “Save to Files”. iCloud Drive is the safest place.';
+  SiteBackup.wire({has:el('has'),button:el('bu'),saved:el('saved'),file:el('rs'),restored:el('restored')});
+  addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+})();
+</script>
+</body>
+</html>

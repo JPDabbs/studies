@@ -6,6 +6,7 @@
 <meta name="description" content="Build your own library of Bible verses and learn them by heart, step by step.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#5A2848">
+<script src="../backup/backup.js?v=1"></script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="app.webmanifest">
@@ -235,11 +236,8 @@ const atHome=()=>!!app.querySelector('header.top');
 /* ---- back up to a file, and restore from one ---- */
 let saver=null; if(window.claude&&claude.use)claude.use('downloads').then(d=>saver=d).catch(()=>{});
 const backup=()=>JSON.stringify({app:'daggers-of-truth',version:1,made:Date.now(),done:mem.done,said:mem.said,verses:all().map((v,i)=>({...bare(v),at:v.at||i+1}))});
-async function saveFile(name,text){ // 'shared', 'saved' or '' when the person backed out
-  if(!SITE){if(!saver)throw 0;try{await saver.save({filename:name,data:text})}catch(e){if(e&&e.code==='declined')return '';throw e}return 'saved'}
-  const f=new File([text],name,{type:'application/json'});
-  if(APPLE&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return 'shared'}catch(e){if(e&&e.name==='AbortError')return ''}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return 'saved';
+async function saveFile(name,text){ // 'saved', or '' when the person backed out
+  if(!saver)throw 0;try{await saver.save({filename:name,data:text})}catch(e){if(e&&e.code==='declined')return '';throw e}return 'saved';
 }
 function readBackup(text){ // null unless it really is one of ours; keeps only what the app understands
   let b;try{b=JSON.parse(text)}catch(e){return null}
@@ -264,7 +262,23 @@ function restore(b){ // adds what is missing and never lowers progress already h
 const daysAgo=t=>{const n=dayNo(Date.now())-dayNo(t);return n<1?'today':n===1?'yesterday':n+' days ago'};
 // after a week if never backed up, then monthly, and only when something is new since
 const remind=()=>!ready&&all().length>0&&(mem.changed||0)>(mem.backed||0)&&Date.now()>(mem.snooze||0)&&dayNo(Date.now())-dayNo(mem.backed||mem.began||Date.now())>=(mem.backed?30:7);
+// on the study site one backup covers the studies too; backup/backup.js does the work
+function sitePage(){
+  stop();
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a>${toSite()}</div></header><main class="in stage"><h1>Back up and restore</h1>
+   <p class="how">One file holds your verses and progress, and your answers from the studies on this device. You can load it again here or on a new phone.</p>
+   <h2>Back up</h2><p id="b-h"></p>${APPLE?'<p style="margin-top:8px">When your phone asks where, choose “Save to Files”. iCloud Drive is the safest place.</p>':''}
+   <button class="btn" id="bu" style="margin-top:14px;width:100%">Back up now</button><p class="small" id="bm" style="margin-top:10px" role="status"></p>
+   <h2>Restore</h2><p>Choose a backup file. It fills in what is missing here and keeps the furthest progress. Anything you’ve already written stays as it is.</p>
+   <label class="btn line pick" for="rs">Choose a backup file</label><input type="file" id="rs" accept=".json,application/json,text/plain" class="vh">
+   <p id="rm" style="margin-top:12px;font-weight:600" role="status"></p>
+   ${APPLE?'<p class="small" style="margin-top:22px">The Home Screen app and Safari keep separate copies. If you use both, make a backup in each. Restoring both files combines them.</p>':''}</main>`;
+  scrollTo(0,0);
+  if(!window.SiteBackup){$('#b-h').textContent='This page didn’t load fully. Check your connection, then open it again.';$('#bu').disabled=true;$('#rs').disabled=true;return}
+  SiteBackup.wire({has:$('#b-h'),button:$('#bu'),saved:$('#bm'),file:$('#rs'),restored:$('#rm')},()=>{try{mem=Object.assign(mem,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}});
+}
 function backupPage(){
+  if(SITE)return sitePage();
   stop(); const n=all().length, k=all().filter(known).length;
   app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a>${toSite()}</div></header><main class="in stage"><h1>Back up and restore</h1>
    <p class="how">${ready?'Your progress is also saved privately to your Claude account. A backup file is one more copy, and it lets you move to another phone or to the study site.':'Your verses and progress are saved only on this device. A backup file keeps a copy you can load again here or on a new phone.'}</p>
@@ -301,7 +315,7 @@ function help(){
    ${part('If the phone mishears you',`<ul><li>Say just the missed word or phrase again.</li><li>Or tap its blank to count it, if you said it right.</li><li>Tap <b>Start over</b> to begin the verse again.</li><li>Tap <b>Show first letters</b> if you’re stuck.</li></ul>`)}
    ${part('Completed and time to review',`<p>A verse is completed when every word and the reference are right in the Aloud step. Until then it stays in Still learning.</p><p>${REVIEW} days after you complete it, it moves to <b>Time to review</b> at the top of the list. Say it aloud again and the ${REVIEW} days start over.</p>`)}
    ${part('Long passages',`<p>A long passage is split into parts. Learn one part at a time. Once every part is done, you practice the whole passage, and it is reviewed as a whole.</p>`)}
-   ${part('Back up, restore or change phones',`<p>${ready?'Your progress is saved privately to your Claude account, and you can also keep your own copy.':'Your verses and progress stay on this device. Deleting the Home Screen app or clearing the browser’s data erases them, so keep a backup.'}</p>${li(['Tap <b>Back up or restore</b> at the bottom of the home page.',`Tap <b>Back up now</b> and save the file.${APPLE?' “Save to Files” in iCloud Drive is the safest place.':' Google Drive or email also keeps it safe if you lose the phone.'}`,'On the new phone, open the app, go to the same page and tap <b>Choose a backup file</b>.'])}<p>The app reminds you when it’s time for a new backup.</p><p><a href="#backup">Back up or restore now</a></p>`)}
+   ${part('Back up, restore or change phones',`<p>${ready?'Your progress is saved privately to your Claude account, and you can also keep your own copy.':'Your verses, progress and study answers stay on this device. Deleting the Home Screen app or clearing the browser’s data erases them, so keep a backup.'}</p>${li([SITE?'Tap <b>Back up or restore</b> at the bottom of your verse list, or on the study site’s home page.':'Tap <b>Back up or restore</b> at the bottom of the home page.',`Tap <b>Back up now</b> and save the file.${APPLE?' “Save to Files” in iCloud Drive is the safest place.':' Google Drive or email also keeps it safe if you lose the phone.'}`,'On the new phone, open the app, go to the same page and tap <b>Choose a backup file</b>.'])}${SITE?'<p>One file covers your memory verses and your answers from every study. Restoring only fills in what’s missing, so it never replaces what you’ve written.</p>':''}${SITE&&APPLE?'<p>The Home Screen app and Safari keep separate copies. If you answer studies in Safari and memorize in the Home Screen app, make a backup in each.</p>':''}<p>The app reminds you when it’s time for a new backup.</p><p><a href="#backup">Back up or restore now</a></p>`)}
    </main>`;
   scrollTo(0,0);
 }
@@ -448,7 +462,7 @@ function home(){
    ${list(`Still learning (${learn.length})`,learn)}
    ${list(`Completed (${have.length})`,have)}
    <h2>Keep it safe</h2>
-   <p class="small" style="margin-bottom:12px">${mem.backed?`Last backup: ${daysAgo(mem.backed)}.`:'Save your verses and progress to a file, or load them on a new phone.'}</p>
+   <p class="small" style="margin-bottom:12px">${mem.backed?`Last backup: ${daysAgo(mem.backed)}.`:SITE?'One file saves your verses, progress and study answers. You can load it on a new phone.':'Save your verses and progress to a file, or load them on a new phone.'}</p>
    <a class="btn line" href="#backup">Back up or restore</a>
    <p class="foot">A verse is completed when you say every word and the reference aloud. It comes up for review ${REVIEW} days later. ${ready?'Progress is saved privately to your Claude account.':'Progress is saved on this device.'} Verses you pick are from the King James Version.</p>
   </div></main>`;
@@ -728,7 +742,7 @@ function route(){
   // once every part is learned, a long passage is practiced and reviewed as a whole
   if(l&&l.kids)passage(l);else if(v&&v.kids&&!known(v)&&!v.kids.every(known))passage(v);else if(v||w)practice(v||w,next(v||w));else if(h==='add')add();else if(h==='help')help();else if(h==='backup')backupPage();else{home();scrollTo(0,0)}
 }
-addEventListener('hashchange',route); route(); connect().catch(()=>{});
+addEventListener('hashchange',route); route(); addEventListener('pageshow',e=>{if(e.persisted)location.reload()}); connect().catch(()=>{});
 if(SITE&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // ask the browser not to clear it
 }
 </script>

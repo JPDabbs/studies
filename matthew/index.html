@@ -358,6 +358,7 @@ function route(){
   idx >= 0 ? renderLesson(book.lessons[idx], idx) : renderHome();
 }
 addEventListener("hashchange", route);
+addEventListener("pageshow", e=>{ if (e.persisted) location.reload(); });
 route();
 </script>
 </body>
