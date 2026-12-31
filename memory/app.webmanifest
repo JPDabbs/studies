@@ -1,9 +1,9 @@
 {
   "name": "Daggers of Truth",
   "short_name": "Daggers",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/memory/",
+  "start_url": "/memory/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#5A2848",
   "theme_color": "#5A2848",

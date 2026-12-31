@@ -66,7 +66,8 @@ summary::-webkit-details-marker{display:none}
 summary small{font:600 14px var(--ui);color:var(--muted)}
 details .list{padding-bottom:10px}
 
-.two{margin-bottom:28px}.site{display:block;color:var(--on);font-weight:700;text-decoration:none;font-size:15px;min-height:44px;margin-top:-8px}.btn.on{box-shadow:inset 0 0 0 1.5px var(--on2)}.btn:disabled{opacity:.5;cursor:default}
+.two{margin-bottom:28px}.site{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--on);font-weight:700;text-decoration:none;white-space:nowrap}.site svg{width:20px;height:20px;flex:none}
+.top .site{display:flex;width:max-content;margin:-10px 0 6px}.bar a{white-space:nowrap;flex:none}@media(max-width:360px){.bar a.site{font-size:0;gap:0}.bar .in .ref,.bar .in .peek.on{font-size:17px}}.bar .site{padding:0 12px;min-height:36px;border-radius:18px;background:rgb(255 255 255/.16);font-size:14px}.bar .peek,.bar .ref{text-align:right;line-height:1.15}.btn.on{box-shadow:inset 0 0 0 1.5px var(--on2)}.btn:disabled{opacity:.5;cursor:default}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pick{display:flex;margin:14px 0 0;cursor:pointer}.vh:focus-visible+*,.pick:has(+.vh:focus-visible){outline:3px solid var(--gold)}
 select.fld{min-height:50px;font-family:var(--ui);font-weight:600}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .seen{border-radius:16px;background:var(--card);padding:18px;margin:20px 0 4px}.seen .ref{font-size:19px;color:var(--acc)}.seen .verse{font-size:21px;line-height:1.45;max-height:46vh;overflow:auto}
@@ -265,7 +266,7 @@ const daysAgo=t=>{const n=dayNo(Date.now())-dayNo(t);return n<1?'today':n===1?'y
 const remind=()=>!ready&&all().length>0&&(mem.changed||0)>(mem.backed||0)&&Date.now()>(mem.snooze||0)&&dayNo(Date.now())-dayNo(mem.backed||mem.began||Date.now())>=(mem.backed?30:7);
 function backupPage(){
   stop(); const n=all().length, k=all().filter(known).length;
-  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a></div></header><main class="in stage"><h1>Back up and restore</h1>
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a>${toSite()}</div></header><main class="in stage"><h1>Back up and restore</h1>
    <p class="how">${ready?'Your progress is also saved privately to your Claude account. A backup file is one more copy, and it lets you move to another phone or to the study site.':'Your verses and progress are saved only on this device. A backup file keeps a copy you can load again here or on a new phone.'}</p>
    <h2>Back up</h2><p>Saves your ${n} ${n===1?'verse':'verses'}, the step each one is on and the date you last said it aloud${k?`, including ${k} completed`:''}.${APPLE?' When your phone asks where, choose “Save to Files”. iCloud Drive is the safest place.':''}</p>
    <button class="btn" id="bu" style="margin-top:14px;width:100%" ${n?'':'disabled'}>Back up now</button>
@@ -291,7 +292,7 @@ function backupPage(){
 /* ---- how to use this app ---- */
 function help(){
   stop(); const part=(h,t,o)=>`<details ${o?'open':''}><summary>${h}</summary><div class="say">${t}</div></details>`, li=l=>`<ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol>`;
-  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a></div></header><main class="in stage"><h1>How to use this app</h1>
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a>${toSite()}</div></header><main class="in stage"><h1>How to use this app</h1>
    <p class="how">Tap a topic to open it.</p>
    ${SITE?part('Put it on your Home Screen',`<p>Do this first. The Home Screen app keeps its own progress, separate from the browser, and your phone is less likely to erase it.</p><h3>iPhone</h3>${li(['Open this page in Safari.','Tap the three dots beside the address bar, then tap Share. On older iPhones, tap the Share button.','Scroll down and tap <b>Add to Home Screen</b>.','Leave “Open as Web App” on if you see it, then tap Add.'])}<h3>Android</h3>${li(['Open this page in Chrome.','Tap the three dots at the top right.','Tap <b>Add to Home screen</b>, then Install or Add.'])}<p>From then on, open the app from its dagger icon. If you already started in the browser, back up there, then restore in the Home Screen app.</p>`,1):''}
    ${part('Add verses to your library',`<p>Tap <b>Add a verse</b>. Choose the book, chapter and verses, and the King James words fill in for you. If you already know it by heart, turn on “I already know this” and it opens at the last step.</p><p>For another translation, tap “Type the words myself” and enter them.</p><p>To remove a verse, open it, go to Card, and look at the bottom of the page.</p>`,!SITE)}
@@ -422,6 +423,8 @@ function check(text,ref,said){
 
 /* ---- home ---- */
 let stop=()=>{};
+// the study site's own home page, from every screen
+const toSite=()=>SITE?'<a class="site" href="../" aria-label="Study site home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 10v10h13V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</a>':'';
 const pips=v=>{
   if(v.kids&&!known(v)){const d=v.kids.filter(known).length;if(!d&&byHeart(v))return '';return `<small class="pn">${d} of ${v.kids.length} parts</small>`}
   const d=known(v)?6:STEPS.filter((_,i)=>passed(v,i)).length;return `<div class="pips ${due(v)?'due':d===6?'all':''}" role="img" aria-label="${d===6?'Completed':d+' of 6 steps done'}">${STEPS.map((_,i)=>`<i class="${d===6||passed(v,i)?'on':''}"></i>`).join('')}</div>`};
@@ -435,7 +438,7 @@ function home(){
   const begun=done(v.id).length>0, text=v.t.split('\n')[0], ws=words(text);
   const ref=v.vs&&v.vs.length>1?`${v.book} ${v.c}:${v.v}`:v.up?v.ref.replace(/–\d+$/,''):v.ref;
   const gaps=new Set(ws.map((w,i)=>i).filter(i=>norm(ws[i]).length>4&&i%2));
-  app.innerHTML=`<header class="top"><div class="in">${back0()}${DAGGER}<h1>Daggers of Truth</h1><p class="sub">“The sword of the Spirit, which is the word of God.” Ephesians 6:17</p>
+  app.innerHTML=`<header class="top"><div class="in">${toSite()}${DAGGER}<h1>Daggers of Truth</h1><p class="sub">“The sword of the Spirit, which is the word of God.” Ephesians 6:17</p>
    <p class="verse" ${ws.length>28?'style="font-size:22px"':''}>${draw(text,i=>gaps.has(i)?'gap':'')}</p><p class="ref">${esc(ref)}</p>
    <a class="btn gold" href="#v-${v.id}">${due(v)?'Time to review this one':known(v)||byHeart(v)?'Say it aloud':begun?'Keep going':'Start learning'}</a></div></header>
   <main><div class="in">
@@ -452,9 +455,8 @@ function home(){
   const nn=$('#nn');if(nn)nn.onclick=()=>{mem.snooze=Date.now()+7*864e5;save();home()};
 }
 const alone=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
-const back0=()=>SITE&&!alone()?'<a class="site" href="../">‹ All studies</a>':'';
 function empty(){
-  app.innerHTML=`<header class="top"><div class="in">${back0()}${DAGGER}<h1>Daggers of Truth</h1><p class="sub">“The sword of the Spirit, which is the word of God.” Ephesians 6:17</p>
+  app.innerHTML=`<header class="top"><div class="in">${toSite()}${DAGGER}<h1>Daggers of Truth</h1><p class="sub">“The sword of the Spirit, which is the word of God.” Ephesians 6:17</p>
    <p class="verse">Your library is empty. Add the first verse you want to know by heart.</p>
    <div class="row" style="margin-top:22px"><a class="btn gold" href="#add">Add your first verse</a><a class="btn line on" href="#help">How to use this app</a></div></div></header>
   <main><div class="in">
@@ -466,7 +468,7 @@ function empty(){
 /* ---- a long passage: its parts, then the whole ---- */
 function passage(v){
   stop(); mem.last=v.id; save(); const left=known(v)?null:v.kids.find(k=>!known(k));
-  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a></div></header><main class="in stage"><h1>${esc(v.ref)}</h1>
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a>${toSite()}</div></header><main class="in stage"><h1>${esc(v.ref)}</h1>
    <p class="how">${known(v)||byHeart(v)?'Say the whole passage, or brush up on one part. '+esc(status(v))+'.':'Learn one part at a time, then put it all together.'}</p>
    <div class="row" style="margin-bottom:22px">${left?`<a class="btn ${v.g==='k'?'line':''}" href="#v-${left.id}">${done(left.id).length?'Keep going':'Learn'}: verse${left.ref.includes('–')?'s':''} ${left.ref.split(':')[1]}</a>`:''}
    <a class="btn ${left&&v.g!=='k'?'line':''}" href="#v-${v.id}-all">Whole passage</a></div>
@@ -478,7 +480,7 @@ function passage(v){
 /* ---- practice ---- */
 function practice(v,step){
   stop(); mem.last=v.id; save();
-  app.innerHTML=`<header class="bar"><div class="in"><a href="#${v.up?'v-'+v.up.id+'-parts':v.kids?'v-'+v.id+'-parts':'home'}">‹ ${v.up||v.kids?'All parts':'All verses'}</a>${step?`<button class="text peek" id="peek">Show reference</button>`:`<span class="ref">${esc(v.ref)}</span>`}</div>
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#${v.up?'v-'+v.up.id+'-parts':v.kids?'v-'+v.id+'-parts':'home'}">‹ ${v.up||v.kids?'All parts':'All verses'}</a>${toSite()}${step?`<button class="text peek" id="peek">Show reference</button>`:`<span class="ref">${esc(v.ref)}</span>`}</div>
    <nav class="in steps" aria-label="Steps">${STEPS.map((s,i)=>`<button data-s="${i}" class="${passed(v,i)?'done':''}" ${i===step?'aria-current="step"':''}>${s[0]}</button>`).join('')}</nav></header>
    <main class="in stage"><h1>${STEPS[step][1]}</h1><div id="body"></div></main>`;
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>practice(v,+b.dataset.s));
@@ -678,7 +680,7 @@ const books={}; const book=b=>books[b]||(books[b]=fetch('kjv/'+slug(b)+'.json').
 function add(){
   stop(); const o=(l,s)=>l.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join(''), upto=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
   const at=mem.pick&&BIBLE.some(b=>b[0]===mem.pick[0])?mem.pick:['John',3,16,16]; let vs=null,turn=0;
-  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a></div></header><main class="in stage"><h1>Add a verse</h1>
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a>${toSite()}</div></header><main class="in stage"><h1>Add a verse</h1>
    <p class="how">Choose a passage. The King James words fill in for you.</p>
    <label for="p-b">Book</label><select class="fld" id="p-b">${o(BIBLE.map(b=>b[0]),at[0])}</select>
    <div class="three"><div><label for="p-c">Chapter</label><select class="fld" id="p-c"></select></div><div><label for="p-v">Verse</label><select class="fld" id="p-v"></select></div><div><label for="p-e">Through</label><select class="fld" id="p-e"></select></div></div>
@@ -706,7 +708,7 @@ function add(){
 }
 function edit(v){
   stop(); const d=v||mem.draft||{};
-  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a></div></header><main class="in stage"><h1>${v?'Edit verse':'Type the words myself'}</h1>
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a>${toSite()}</div></header><main class="in stage"><h1>${v?'Edit verse':'Type the words myself'}</h1>
    <label for="f-ref">Reference</label><input class="fld" id="f-ref" placeholder="Philippians 4:13" autocomplete="off" value="${esc(d.ref||'')}">
    <label for="f-t">Words of the verse</label><textarea id="f-t" placeholder="Paste or type it from your Bible">${esc(d.t||'')}</textarea>
    <p class="msg" id="msg" style="color:var(--no);margin-top:12px" hidden></p>
