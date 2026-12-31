@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daggers of Truth</title>
+<meta name="description" content="Build your own library of Bible verses and learn them by heart, step by step.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5A2848">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Daggers">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ECEDE8,#131614);--card:light-dark(#FFFFFF,#1D2220);--ink:light-dark(#1C211F,#E9EAE4);--muted:light-dark(#56605A,#A3ABA5);--line:light-dark(#CFD3CA,#343B37);
+ --deep:light-dark(#5A2848,#47203A);--on:#FBF3F7;--on2:#E3C9D7;--acc:light-dark(#5A2848,#DDB0CB);--onacc:light-dark(#FFFFFF,#24111C);--soft:light-dark(#E6DAE1,#35242E);
+ --gold:#F2B84B;--ok:light-dark(#226B42,#7BD3A0);--no:light-dark(#A32A1E,#F09A8E);--rev:light-dark(#8A5A00,#F2B84B);
+ --serif:"Newsreader",Georgia,serif;--ui:"Manrope",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--ui);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,.verse,.ref{font-family:var(--serif);font-weight:500;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.in{max-width:620px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:10px 18px;border:0;border-radius:12px;background:var(--acc);color:var(--onacc);font-weight:700;text-decoration:none}
+.btn.gold{background:var(--gold);color:#2A1A06}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row .btn{flex:1 1 130px}
+.text{background:none;border:0;padding:0 2px;min-height:44px;font-weight:700;color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+.small{font-size:14px;color:var(--muted)}
+
+/* home */
+.top{background:var(--deep);color:var(--on);padding:calc(22px + env(safe-area-inset-top,0px)) 0 30px}
+.dag{float:right;width:46px;height:115px;margin:0 0 6px 16px;transform:rotate(14deg)}
+.top h1{font-size:34px;line-height:1.05}
+.top .verse{clear:both}
+.top .sub{color:var(--on2);margin:8px 0 26px;font-size:15px}
+.top .verse{font-size:clamp(27px,7.6vw,38px);line-height:1.32}
+.top .gap{display:inline-block;border-bottom:2px solid var(--gold);color:transparent;line-height:1;user-select:none}
+.top .ref{font-size:19px;color:var(--on2);margin:14px 0 20px}
+main{padding:26px 0 calc(60px + env(safe-area-inset-bottom,0px))}
+main h2{font-size:26px;line-height:1.15;margin:30px 0 8px}main h2:first-child{margin-top:0}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:13px 0;text-decoration:none;color:inherit}
+.list b{font:600 19px/1.25 var(--serif)}
+.list span{grid-column:1;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list em{grid-column:1;font-style:normal;font-size:13px;font-weight:600;color:var(--muted)}.list em.due{color:var(--rev)}
+.pips{grid-column:2;grid-row:1/4;display:flex;gap:4px}
+.pips i{width:10px;height:26px;clip-path:polygon(35% 0,65% 0,65% 24%,100% 24%,100% 34%,68% 34%,68% 82%,50% 100%,32% 82%,32% 34%,0 34%,0 24%,35% 24%);background:var(--line)}.pips i.on{background:var(--acc)}
+.pn{grid-column:2;grid-row:1/3;font-weight:600;font-size:14px;color:var(--acc)}
+.pips.all i{background:var(--ok)}.pips.due i{background:var(--rev)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:58px;cursor:pointer;list-style:none;font:500 22px var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary small{font:600 14px var(--ui);color:var(--muted)}
+details .list{padding-bottom:10px}
+
+.two{margin-bottom:28px}.site{display:block;color:var(--on);font-weight:700;text-decoration:none;font-size:15px;min-height:44px;margin-top:-8px}.btn.on{box-shadow:inset 0 0 0 1.5px var(--on2)}.btn:disabled{opacity:.5;cursor:default}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pick{display:flex;margin:14px 0 0;cursor:pointer}.vh:focus-visible+*,.pick:has(+.vh:focus-visible){outline:3px solid var(--gold)}
+select.fld{min-height:50px;font-family:var(--ui);font-weight:600}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seen{border-radius:16px;background:var(--card);padding:18px;margin:20px 0 4px}.seen .ref{font-size:19px;color:var(--acc)}.seen .verse{font-size:21px;line-height:1.45;max-height:46vh;overflow:auto}
+.chk{display:flex;gap:12px;align-items:center;min-height:56px;margin:12px 0}.chk input{width:24px;height:24px;accent-color:var(--acc);flex:none}.chk small{display:block;font-weight:500;color:var(--muted);font-size:14px}
+.say{padding:0 0 18px}.say>*+*{margin-top:10px}.say ol,.say ul{margin-block:0;padding-left:22px}.say ol:not(:first-child),.say ul:not(:first-child){margin-top:10px}.say li+li{margin-top:7px}.say h3{font:700 16px var(--ui);margin-top:16px}.say .mi{margin:0 .1em;color:var(--acc)}
+summary::after{content:"+";font:500 24px var(--ui);color:var(--acc)}[open]>summary::after{content:"–"}
+
+/* practice */
+.mi{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.45em}#tip .mi{margin:0 .1em;color:var(--acc)}
+#pad{position:relative}.refl{display:block;margin-bottom:.15em;font-weight:600}#live{position:relative;z-index:1;pointer-events:none}.tap #live .hide,.tap #live .first{pointer-events:auto;cursor:pointer}
+#pad textarea{position:absolute;inset:0;height:100%;min-height:0;padding:0;border:0;border-radius:0;outline:0;resize:none;overflow:hidden;background:none;color:transparent;caret-color:transparent;-webkit-text-fill-color:transparent;font:500 clamp(23px,6.3vw,29px)/1.55 var(--serif)}
+#pad textarea::selection{background:none}
+#tip{margin:8px 0 0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talk .bar,.talk .stage h1,.talk #how{display:none}
+.talk #lb{position:fixed;left:0;right:0;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) max(18px,calc((100vw - 584px)/2)) 10px}
+.talk #lb .mic{margin:0}
+.talk #pad{padding-top:calc(128px + env(safe-area-inset-top,0px));margin-top:-24px}.talk #pad textarea{top:calc(128px + env(safe-area-inset-top,0px));height:auto;bottom:0}
+
+.peek{margin-left:auto;color:var(--on)}.peek.on{font:500 20px var(--serif);text-decoration:none}
+.askref{border-radius:16px;background:var(--card);border:1.5px solid var(--line);padding:18px;margin-top:24px}.askref h2{font-size:25px;line-height:1.15;margin:0 0 12px}
+.askref .fld{font-size:20px}.askref .row{margin-top:12px}.askref .msg{margin:12px 0 0;color:var(--no);font-weight:600}
+button.w{font:inherit;background:none;border:0;padding:0;min-height:44px;margin-block:-6px}
+.verse.wait{color:var(--muted)}
+
+.bar{position:sticky;top:0;z-index:3;background:var(--deep);color:var(--on);padding-top:env(safe-area-inset-top,0px)}
+.bar .in{display:flex;align-items:center;gap:12px;min-height:54px}
+.bar a{color:var(--on);font-weight:700;text-decoration:none;padding:12px 0}
+.bar .ref{margin-left:auto;font-size:20px}
+.bar .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding-bottom:12px}
+.steps button{background:none;border:0;padding:0;min-height:46px;color:var(--on2);font-size:13px;font-weight:600;line-height:1.15;display:flex;flex-direction:column;gap:7px;text-align:left}
+.steps button::before{content:"";height:7px;width:100%;border-radius:4px;background:rgb(255 255 255/.24)}
+.steps .done::before{background:var(--gold)}
+.steps [aria-current]{color:#fff;font-weight:700}
+.steps [aria-current]::before{box-shadow:0 0 0 2px #fff}
+.stage{padding-block:24px 40px}
+.stage h1{font-size:25px;line-height:1.15}
+.stage .how{color:var(--muted);margin:4px 0 18px}
+.verse{font-size:clamp(23px,6.3vw,29px);line-height:1.55;text-wrap:pretty;white-space:pre-line}
+.card{width:100%;min-height:300px;border:0;border-radius:18px;background:var(--card);box-shadow:0 1px 0 var(--line),0 10px 26px rgb(40 20 32/.10);padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:left}
+.card.front{background:var(--deep);color:var(--on);text-align:center;align-items:center}
+.card.front .ref{font-size:38px;line-height:1.1}
+.card.front .small{color:var(--on2)}
+.card .idea{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--muted)}
+.w{border-radius:5px}
+.w.hide{display:inline-block;min-width:1.6em;border-bottom:2px solid var(--muted);color:transparent;line-height:1.05;user-select:none}
+.w.now{border-color:var(--acc);border-bottom-width:4px;background:var(--soft)}
+.w.good{color:var(--ok)}.w.bad{color:var(--no);text-decoration:underline;text-decoration-style:wavy;text-decoration-thickness:1px;text-underline-offset:5px}
+.dock{position:sticky;bottom:0;background:var(--bg);padding:14px 0 calc(16px + env(safe-area-inset-bottom,0px));margin-top:22px;border-top:1px solid var(--line)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{min-height:56px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font:500 21px var(--serif);overflow-wrap:anywhere}
+.opts .wrong{border-color:var(--no);color:var(--no);text-decoration:line-through}
+.key{width:100%;height:60px;border:2px solid var(--acc);border-radius:12px;background:var(--card);text-align:center;font:600 24px var(--ui)}
+.key.shake{border-color:var(--no);animation:s .25s}
+@keyframes s{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.key::placeholder{font:600 16px var(--ui);color:var(--muted)}
+.count{display:flex;justify-content:space-between;margin-top:8px;font-size:14px;color:var(--muted)}
+textarea,.fld{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;font-size:18px}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+.mic{width:100%;min-height:92px;border:0;border-radius:16px;background:var(--acc);color:var(--onacc);font:700 20px var(--ui);margin-bottom:14px}
+.mic.live{background:var(--no);min-height:58px}
+.msg{margin:0 0 12px}
+.result{border-radius:16px;background:var(--soft);padding:20px;margin-top:24px}
+.result h2{font-size:27px;line-height:1.15;margin:0 0 4px}.result .row{margin-top:16px}
+label{display:block;font-weight:700;margin:18px 0 6px}
+.foot{margin-top:34px;font-size:13px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script id="data" type="application/json">[]</script>
+<script>
+{
+const VERSES=JSON.parse(document.getElementById('data').textContent);
+const LONG=100, PART=55; // passages over LONG words are split into parts of about PART words
+const BIBLE=[["Genesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26]],["Exodus",[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38]],["Leviticus",[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34]],["Numbers",[54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13]],["Deuteronomy",[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12]],["Joshua",[18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33]],["Judges",[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25]],["Ruth",[22,23,18,22]],["1 Samuel",[28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13]],["2 Samuel",[27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25]],["1 Kings",[53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53]],["2 Kings",[18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30]],["1 Chronicles",[54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30]],["2 Chronicles",[17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23]],["Ezra",[11,70,13,24,17,22,28,36,15,44]],["Nehemiah",[11,20,32,23,19,19,73,18,38,39,36,47,31]],["Esther",[22,23,15,17,14,14,10,17,32,3]],["Job",[22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17]],["Psalms",[6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6]],["Proverbs",[33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31]],["Ecclesiastes",[18,26,22,16,20,12,29,17,18,20,10,14]],["Song of Solomon",[17,17,11,16,16,13,13,14]],["Isaiah",[31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24]],["Jeremiah",[19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34]],["Lamentations",[22,22,66,22,22]],["Ezekiel",[28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35]],["Daniel",[21,49,30,37,31,28,28,27,27,21,45,13]],["Hosea",[11,23,5,19,15,11,16,14,17,15,12,14,16,9]],["Joel",[20,32,21]],["Amos",[15,16,15,13,27,14,17,14,15]],["Obadiah",[21]],["Jonah",[17,10,10,11]],["Micah",[16,13,12,13,15,16,20]],["Nahum",[15,13,19]],["Habakkuk",[17,20,19]],["Zephaniah",[18,15,20]],["Haggai",[15,23]],["Zechariah",[21,13,10,14,11,15,14,23,17,12,17,14,9,21]],["Malachi",[14,17,18,6]],["Matthew",[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20]],["Mark",[45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20]],["Luke",[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53]],["John",[51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25]],["Acts",[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31]],["Romans",[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27]],["1 Corinthians",[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24]],["2 Corinthians",[24,17,18,18,21,18,16,24,15,18,33,21,14]],["Galatians",[24,21,29,31,26,18]],["Ephesians",[23,22,21,32,33,24]],["Philippians",[30,30,21,23]],["Colossians",[29,23,25,18]],["1 Thessalonians",[10,20,13,18,28]],["2 Thessalonians",[12,17,18]],["1 Timothy",[20,15,16,16,25,21]],["2 Timothy",[18,26,17,22]],["Titus",[16,15,15]],["Philemon",[25]],["Hebrews",[14,18,19,16,14,20,28,13,28,39,40,29,25]],["James",[27,26,18,17,20]],["1 Peter",[25,25,22,19,14]],["2 Peter",[21,22,18]],["1 John",[10,29,24,21,21]],["2 John",[13]],["3 John",[14]],["Jude",[25]],["Revelation",[20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21]]]; // every book with the number of verses in each chapter
+const SITE=!!document.querySelector('link[rel=manifest]'); // the copy on the study site, not the private one
+// a picked passage has vs, one string per verse; anything typed in has only t
+function prep(o){
+  const v={...o}; if(!v.vs)return v;
+  v.t=v.vs.join('\n'); const len=x=>x.split(' ').length;
+  if(len(v.vs.join(' '))<=LONG||v.vs.length<2)return v;
+  let cur=[],n=0,at=0; v.kids=[];
+  const cut=end=>{const a=v.v+at,b=v.v+end-1;v.kids.push({id:v.id+'-p'+(v.kids.length+1),ref:`${v.book} ${v.c}:${a}${b>a?'–'+b:''}`,t:cur.join('\n'),up:v});at=end;cur=[];n=0};
+  v.vs.forEach((x,i)=>{if(cur.length&&n+len(x)>PART)cut(i);cur.push(x);n+=len(x)}); cut(v.vs.length);
+  return v;
+}
+const START=VERSES.map(prep);
+const STEPS=[['Card','Read it, then turn it over'],['Few','Fill in a few missing words'],['Half','Now half the words are missing'],['Most','Only a few words left to help you'],['Letters','Type the first letter of every word'],['Aloud','Say the whole verse out loud']];
+const SHARE=[0,.25,.5,.85], PASS=.8, SAYPASS=.9;
+const DAGGER='<svg class="dag" viewBox="0 0 60 150" aria-hidden="true"><path d="M22 48h16l-2 74-6 26-6-26z" fill="#F3E9EE"/><path d="M30 48h8l-2 74-6 26z" fill="#C9AEBC"/><path d="M4 36q26 7 52 0v9q-26 8-52 0z" fill="#F2B84B"/><path d="M25 14h10v25H25z" fill="#A8782A"/><path d="M25 20h10v3H25zm0 7h10v3H25z" fill="#F2B84B"/><circle cx="30" cy="9" r="8" fill="#F2B84B"/></svg>';
+const app=document.getElementById('app'), $=s=>app.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---- saved on this device ---- */
+const KEY='byheart1'; let mem={done:{},said:{},cleared:{},gone:{},mine:[],last:null,draft:{}};
+try{mem=Object.assign(mem,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}push()};
+const touch=()=>{mem.changed=Date.now();if(!mem.began)mem.began=mem.changed};
+const ready1=new WeakMap(), own=o=>{if(!ready1.has(o))ready1.set(o,prep(o));return ready1.get(o)};
+const all=()=>mem.mine.map(own).concat(START.filter(v=>!mem.gone[v.id])), find=id=>all().flatMap(v=>[v,...(v.kids||[])]).find(v=>v.id===id);
+const done=id=>mem.done[id]||[], isDone=(id,n)=>done(id).includes(n);
+const mark=(id,n)=>{if(n===5)mem.said[id]=Date.now();if(!isDone(id,n))mem.done[id]=done(id).concat(n);touch();save()};
+const clear=id=>{delete mem.done[id];delete mem.said[id];mem.cleared[id]=Date.now()};
+const remove=v=>{mem.mine=mem.mine.filter(y=>y.id!==v.id);[v,...(v.kids||[])].forEach(k=>clear(k.id));mem.gone[v.id]=Date.now();if(mem.last&&mem.last.startsWith(v.id))mem.last=null;touch();save();location.hash='home'};
+// one tap asks, the second removes
+const removeButton=(b,v)=>{let sure=0;const t=b.textContent;b.onclick=()=>{if(sure++)return remove(v);b.textContent='Tap again to remove it and its progress';setTimeout(()=>{if(b.isConnected){sure=0;b.textContent=t}},5000)}};
+const known=v=>!!mem.said[v.id]; // completed: said aloud with every word and the reference right
+const passed=(v,i)=>i===5?known(v):isDone(v.id,i);
+const byHeart=v=>(v.up||v).g==='k'; // he knew it before the app
+// open at the step he is on: completed and already memorized verses at Aloud, the rest one past the highest step passed
+const next=v=>known(v)||byHeart(v)?5:v.kids?(v.kids.every(known)?4:0):Math.min(5,Math.max(-1,...done(v.id))+1);
+
+/* ---- when it was last said aloud ---- */
+const REVIEW=30; // days
+const dayNo=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const said=v=>mem.said[v.id]||0;
+const ago=v=>Math.max(0,dayNo(Date.now())-dayNo(said(v)));
+const due=v=>!v.up&&known(v)&&ago(v)>=REVIEW;
+const verses=ref=>'verse'+(/[–-]/.test(ref.split(':')[1])?'s ':' ')+ref.split(':')[1];
+const status=v=>{
+  if(known(v)){const n=ago(v);return `Said aloud ${n?n===1?'yesterday':n+' days ago':'today'}`}
+  if(byHeart(v))return v.up?'Not said aloud yet':'Ready to say aloud';
+  if(v.kids){const k=v.kids.find(k=>!known(k));return k?`Next: ${verses(k.ref)}`:'Next: the whole passage'}
+  return done(v.id).length?`Next step: ${STEPS[next(v)][0]}`:'Not started yet'};
+/* ---- a second copy in the viewer's own private storage ---- */
+const bare=v=>v.vs?{id:v.id,ref:v.ref,book:v.book,c:v.c,v:v.v,vs:[...v.vs],...(v.g==='k'?{g:'k'}:{})}:{id:v.id,ref:v.ref,t:v.t,mine:1}; // what is saved of a verse
+const sorted=o=>Object.fromEntries(Object.keys(o||{}).sort().map(k=>[k,o[k]]));
+const kept=m=>JSON.stringify({done:Object.fromEntries(Object.entries(sorted(m.done)).map(([k,l])=>[k,[...l].sort()])),said:sorted(m.said),cleared:sorted(m.cleared),gone:sorted(m.gone),
+  mine:(m.mine||[]).map(v=>({...bare(v),at:v.at||0})).sort((a,b)=>a.id<b.id?-1:1)});
+function merge(a,b){ // progress from both, never less than either, unless a verse was cleared later
+  const o={done:{},said:{},cleared:{},gone:{...b.gone},mine:[]}, ids=new Set([a,b].flatMap(m=>['done','said','cleared'].flatMap(k=>Object.keys(m[k]||{}))));
+  ids.forEach(id=>{
+    const ca=(a.cleared||{})[id]||0, cb=(b.cleared||{})[id]||0, from=[a,b].filter((m,i)=>(i?cb:ca)===Math.max(ca,cb));
+    const d=[...new Set(from.flatMap(m=>(m.done||{})[id]||[]))], t=Math.max(0,...from.map(m=>(m.said||{})[id]||0));
+    if(d.length)o.done[id]=d; if(t)o.said[id]=t; if(ca||cb)o.cleared[id]=Math.max(ca,cb);
+  });
+  Object.entries(a.gone||{}).forEach(([id,t])=>o.gone[id]=Math.max(t,o.gone[id]||0));
+  const by={}; [...(a.mine||[]),...(b.mine||[])].forEach(v=>{if((v.at||0)>=(o.gone[v.id]||0)&&(!by[v.id]||(v.at||0)>(by[v.id].at||0)))by[v.id]=v});
+  o.mine=Object.values(by).sort((x,y)=>(x.at||0)-(y.at||0)||(x.id<y.id?-1:1));
+  return o;
+}
+let store=null, stored='', ready=false, busy=false, wait=0;
+function push(){if(!ready)return;clearTimeout(wait);wait=setTimeout(send,600)}
+async function send(){
+  const now=kept(mem); if(busy||now===stored)return; busy=true;
+  try{await store.set(JSON.parse(now));stored=now}catch(e){busy=false;clearTimeout(wait);wait=setTimeout(send,30000);return}
+  busy=false; if(kept(mem)!==stored)push();
+}
+async function connect(){
+  if(!window.claude||!claude.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]); if(!db||!user)return;
+  const id=await user.id(); if(!id)return;
+  store=db.doc('data/users/'+id+'/progress');
+  store.onSnapshot(s=>{
+    if(s.metadata&&s.metadata.fromCache)return; // may be older than what is stored
+    const there=s.exists?JSON.parse(JSON.stringify(s.data())):{}, before=kept(mem), first=!ready;
+    stored=s.exists?kept(there):''; Object.assign(mem,merge(mem,there)); ready=true; save();
+    if((first||kept(mem)!==before)&&atHome())home();
+  },()=>{});
+}
+const atHome=()=>!!app.querySelector('header.top');
+
+/* ---- back up to a file, and restore from one ---- */
+let saver=null; if(window.claude&&claude.use)claude.use('downloads').then(d=>saver=d).catch(()=>{});
+const backup=()=>JSON.stringify({app:'daggers-of-truth',version:1,made:Date.now(),done:mem.done,said:mem.said,verses:all().map((v,i)=>({...bare(v),at:v.at||i+1}))});
+async function saveFile(name,text){ // 'shared', 'saved' or '' when the person backed out
+  if(!SITE){if(!saver)throw 0;try{await saver.save({filename:name,data:text})}catch(e){if(e&&e.code==='declined')return '';throw e}return 'saved'}
+  const f=new File([text],name,{type:'application/json'});
+  if(APPLE&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return 'shared'}catch(e){if(e&&e.name==='AbortError')return ''}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return 'saved';
+}
+function readBackup(text){ // null unless it really is one of ours; keeps only what the app understands
+  let b;try{b=JSON.parse(text)}catch(e){return null}
+  if(!b||b.app!=='daggers-of-truth'||!Array.isArray(b.verses))return null;
+  const str=(x,n)=>typeof x==='string'&&x.length>0&&x.length<=n, num=x=>Number.isInteger(x)&&x>0&&x<200, ok=id=>str(id,80)&&/^[a-z0-9-]+$/i.test(id), now=Date.now();
+  const verses=b.verses.filter(v=>v&&ok(v.id)&&!/-(all|parts|p\d+)$/.test(v.id)&&str(v.ref,120)&&(v.vs?Array.isArray(v.vs)&&v.vs.length&&v.vs.every(x=>str(x,2000))&&str(v.book,40)&&num(v.c)&&num(v.v):str(v.t,60000))).map(v=>({...bare(v),at:+v.at||0}));
+  const done={},said={};
+  Object.entries(b.done||{}).forEach(([id,l])=>{if(ok(id)&&Array.isArray(l))done[id]=[...new Set(l.filter(n=>Number.isInteger(n)&&n>=0&&n<6))]});
+  Object.entries(b.said||{}).forEach(([id,t])=>{if(ok(id)&&t>0)said[id]=Math.min(+t,now)});
+  return {verses,done,said};
+}
+function restore(b){ // adds what is missing and never lowers progress already here
+  const have=new Map(all().map(v=>[v.id,v])), now=Date.now(); let added=0;
+  b.verses.forEach((v,i)=>{
+    const h=have.get(v.id), ids=[v.id,...Object.keys({...b.done,...b.said}).filter(k=>k.replace(/-p\d+$/,'')===v.id&&k!==v.id)];
+    if(h&&!h.vs&&h.t!==v.t)return; // same added verse, different words now: leave it
+    if(!h){added++;mem.mine.push({...v,at:now+i});ids.forEach(clear)}
+    ids.forEach(id=>{const d=[...new Set([...done(id),...(b.done[id]||[])])],t=Math.max(mem.said[id]||0,b.said[id]||0);if(d.length)mem.done[id]=d;if(t)mem.said[id]=t});
+  });
+  if(!mem.began)mem.began=now; save(); return added;
+}
+const daysAgo=t=>{const n=dayNo(Date.now())-dayNo(t);return n<1?'today':n===1?'yesterday':n+' days ago'};
+// after a week if never backed up, then monthly, and only when something is new since
+const remind=()=>!ready&&all().length>0&&(mem.changed||0)>(mem.backed||0)&&Date.now()>(mem.snooze||0)&&dayNo(Date.now())-dayNo(mem.backed||mem.began||Date.now())>=(mem.backed?30:7);
+function backupPage(){
+  stop(); const n=all().length, k=all().filter(known).length;
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a></div></header><main class="in stage"><h1>Back up and restore</h1>
+   <p class="how">${ready?'Your progress is also saved privately to your Claude account. A backup file is one more copy, and it lets you move to another phone or to the study site.':'Your verses and progress are saved only on this device. A backup file keeps a copy you can load again here or on a new phone.'}</p>
+   <h2>Back up</h2><p>Saves your ${n} ${n===1?'verse':'verses'}, the step each one is on and the date you last said it aloud${k?`, including ${k} completed`:''}.${APPLE?' When your phone asks where, choose “Save to Files”. iCloud Drive is the safest place.':''}</p>
+   <button class="btn" id="bu" style="margin-top:14px;width:100%" ${n?'':'disabled'}>Back up now</button>
+   <p class="small" id="bm" style="margin-top:10px" role="status">${mem.backed?`Last backup: ${daysAgo(mem.backed)}.`:n?'No backup yet.':'Add a verse first, then there will be something to back up.'}</p>
+   <h2>Restore</h2><p>Choose a backup file. It adds what is missing here and keeps the furthest progress. Nothing you already have is removed.</p>
+   <label class="btn line pick" for="rs">Choose a backup file</label><input type="file" id="rs" accept=".json,application/json,text/plain" class="vh">
+   <p id="rm" style="margin-top:12px;font-weight:600" role="status"></p></main>`;
+  scrollTo(0,0);
+  $('#bu').onclick=async()=>{
+    const m=$('#bm');
+    try{const at=Date.now(),d=new Date(),x=await saveFile(`daggers-of-truth-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,backup());
+      if(!x){m.textContent='No backup was saved.';return} mem.backed=at;save();m.textContent=x==='shared'?'Done. Check that the file is where you chose to save it.':'Backup saved. Look for it in your downloads or where you chose to save it.'}
+    catch(e){m.textContent='The backup could not be saved here. Try opening the app in a browser on a computer.'}
+  };
+  $('#rs').onchange=async e=>{
+    const f=e.target.files[0],m=$('#rm'); if(!f)return; const b=f.size<2e7?readBackup(await f.text()):null; e.target.value='';
+    if(!b){m.textContent='That isn’t a Daggers of Truth backup. Nothing was changed.';return}
+    const add=restore(b),c=b.verses.filter(v=>b.said[v.id]).length;
+    m.innerHTML=`Restored ${b.verses.length} ${b.verses.length===1?'verse':'verses'}${c?`, ${c} completed`:''}. ${add?`${add} ${add===1?'was':'were'} new here.`:'You already had them all.'} <a href="#home">See your verses</a>`;
+  };
+}
+
+/* ---- how to use this app ---- */
+function help(){
+  stop(); const part=(h,t,o)=>`<details ${o?'open':''}><summary>${h}</summary><div class="say">${t}</div></details>`, li=l=>`<ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a></div></header><main class="in stage"><h1>How to use this app</h1>
+   <p class="how">Tap a topic to open it.</p>
+   ${SITE?part('Put it on your Home Screen',`<p>Do this first. The Home Screen app keeps its own progress, separate from the browser, and your phone is less likely to erase it.</p><h3>iPhone</h3>${li(['Open this page in Safari.','Tap the three dots beside the address bar, then tap Share. On older iPhones, tap the Share button.','Scroll down and tap <b>Add to Home Screen</b>.','Leave “Open as Web App” on if you see it, then tap Add.'])}<h3>Android</h3>${li(['Open this page in Chrome.','Tap the three dots at the top right.','Tap <b>Add to Home screen</b>, then Install or Add.'])}<p>From then on, open the app from its dagger icon. If you already started in the browser, back up there, then restore in the Home Screen app.</p>`,1):''}
+   ${part('Add verses to your library',`<p>Tap <b>Add a verse</b>. Choose the book, chapter and verses, and the King James words fill in for you. If you already know it by heart, turn on “I already know this” and it opens at the last step.</p><p>For another translation, tap “Type the words myself” and enter them.</p><p>To remove a verse, open it, go to Card, and look at the bottom of the page.</p>`,!SITE)}
+   ${part('The six steps',`<ol><li><b>Card.</b> Read the reference, say what you can, then turn it over.</li><li><b>Few.</b> Fill in a few missing words.</li><li><b>Half.</b> Half of the words are missing.</li><li><b>Most.</b> Only a few words are left to help.</li><li><b>Letters.</b> Type the first letter of every word.</li><li><b>Aloud.</b> Say the reference and the whole verse.</li></ol><p>You’ll be asked for the reference in every step after Card. Each verse opens at the step you’re on. You can tap any step at the top to go back or skip ahead.</p>`)}
+   ${part('Say it aloud',`${li(['Open the Aloud step and tap <b>Start</b>.',`On an iPhone or iPad, the keyboard opens. Tap the ${MIC} on the keyboard. On other phones, allow the microphone if asked.`,'Say the reference, then the verse. The blanks fill in as you speak.','It finishes by itself when everything is in. You can also tap <b>I’m finished</b>.'])}<p>No microphone on your iPhone keyboard? Turn on Enable Dictation in Settings, under General, then Keyboard.</p>`)}
+   ${part('If the phone mishears you',`<ul><li>Say just the missed word or phrase again.</li><li>Or tap its blank to count it, if you said it right.</li><li>Tap <b>Start over</b> to begin the verse again.</li><li>Tap <b>Show first letters</b> if you’re stuck.</li></ul>`)}
+   ${part('Completed and time to review',`<p>A verse is completed when every word and the reference are right in the Aloud step. Until then it stays in Still learning.</p><p>${REVIEW} days after you complete it, it moves to <b>Time to review</b> at the top of the list. Say it aloud again and the ${REVIEW} days start over.</p>`)}
+   ${part('Long passages',`<p>A long passage is split into parts. Learn one part at a time. Once every part is done, you practice the whole passage, and it is reviewed as a whole.</p>`)}
+   ${part('Back up, restore or change phones',`<p>${ready?'Your progress is saved privately to your Claude account, and you can also keep your own copy.':'Your verses and progress stay on this device. Deleting the Home Screen app or clearing the browser’s data erases them, so keep a backup.'}</p>${li(['Tap <b>Back up or restore</b> at the bottom of the home page.',`Tap <b>Back up now</b> and save the file.${APPLE?' “Save to Files” in iCloud Drive is the safest place.':' Google Drive or email also keeps it safe if you lose the phone.'}`,'On the new phone, open the app, go to the same page and tap <b>Choose a backup file</b>.'])}<p>The app reminds you when it’s time for a new backup.</p><p><a href="#backup">Back up or restore now</a></p>`)}
+   </main>`;
+  scrollTo(0,0);
+}
+
+/* ---- words ---- */
+const norm=w=>w.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+// split into words and the punctuation between them
+const parts=t=>t.split(/([\p{L}\p{N}]+(?:['’][\p{L}]+)*)/u).map((s,i)=>i%2?{w:s}:{p:s});
+const words=t=>parts(t).filter(x=>x.w).map(x=>x.w);
+const LITTLE=new Set('a an the and or but of to in on at by for from as is was were are be been he she it they we i you his her its their my your our me him them us that this with so if not no who had have has did do will'.split(' '));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function pickBlanks(ws,share){
+  const n=Math.max(1,Math.round(ws.length*share)), idx=ws.map((_,i)=>i);
+  const big=shuffle(idx.filter(i=>!LITTLE.has(norm(ws[i])))), small=shuffle(idx.filter(i=>LITTLE.has(norm(ws[i]))));
+  return new Set(big.concat(small).slice(0,n));
+}
+// draw the verse; cls(i) gives the class of word i
+const draw=(t,cls)=>{let i=-1;return parts(t).map(x=>x.w?(i++,`<span class="w ${cls(i)}" data-i="${i}">${esc(x.w)}</span>`):esc(x.p)).join('')};
+
+/* ---- checking speech ---- */
+const ONES='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),TENS=',,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety'.split(',');
+const num=n=>n<20?[ONES[n]]:n<100?[TENS[n/10|0]].concat(n%10?[ONES[n%10]]:[]):n<1000?[ONES[n/100|0],'hundred'].concat(n%100?num(n%100):[]):[String(n)];
+const heardWords=t=>words(t).flatMap(w=>/^\d+$/.test(w)?num(+w):[norm(w)]).filter(Boolean);
+// sound-alikes and spellings a phone writes for King James words; a modern swap such as "has" for "hath" still counts as a miss
+const ALIKE={};('thee the|ye yee yea|thy thigh|saith sayeth seth saeth|hath hat hearth|doth doth duth|shew show|shewed showed|shewn shown|unto onto into|for four|lest least|spake spak|sware swear|bare bear|wist whist|lo low|art aren|slew slough|sin sinn|in and an|and an in|his is|son sun|soul sole|holy wholly|one won|reins reigns rains|were where|their there|ye yeah'.split('|')).forEach(g=>{const [k,...v]=g.split(' ');v.forEach(x=>(ALIKE[k]=ALIKE[k]||[]).push(x))});
+// how phones write old verb endings: "commendeth" comes back as "commended", "commend it", "commend death"
+const PLAIN=new Set(['manifest','lowest','priest','lest','rest','best','forest','harvest','honest','teeth','beneath']);
+const stems=w=>{const m=/^(.{2,})(eth|est)$/.exec(w);if(!m||PLAIN.has(w))return null;const t=m[1];return {end:m[2],list:[t,t+'e',t.replace(/i$/,'y')].concat(t==='know'?['no']:[])}};
+const TAILS={eth:'eth it the death if with at f beth ith that'.split(' '),est:'est us as is first best thus ist'.split(' ')}, GLUED={eth:['d','ed','it','th','et','id','ith','ath'],est:['st','ist','ast','us']};
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
+const seen=new Map();
+function near(a,b){const k=a+' '+b;let x=seen.get(k);if(x===undefined){if(seen.size>60000)seen.clear();x=alike(a,b);seen.set(k,x)}return x}
+function alike(a,b){ // is heard word b close enough to verse word a?
+  if(a===b||(ALIKE[a]||[]).includes(b))return true;
+  const s=stems(a); if(s){if(s.list.some(t=>b===t+'s'||b===t+'es'))return false;if(s.list.some(t=>b===t||GLUED[s.end].some(g=>b===t+g)))return true} // "commends" is a different word; "commend" is the phone dropping the ending
+  const n=Math.min(a.length,b.length),d=Math.abs(a.length-b.length); if(n<5||d>2)return false;
+  return dist(a,b)<=(n>=8?2:1);
+}
+const near2=(a,b,c)=>{const s=stems(a);return a===b+c||(a.length>6&&near(a,b+c))||!!s&&s.list.includes(b)&&TAILS[s.end].includes(c)}; // one verse word heard as two
+/* ---- the reference, typed or spoken ---- */
+const parseRef=t=>{const m=/^\s*(?:(\d|1st|2nd|3rd)\s*|(i{1,3}|first|second|third)\s+)?([a-z][a-z .]*?)\.?\s*(\d+)\s*(?:[:.,]|\s|verses?|v)\s*(\d+)[a-c]?(?:\s*(?:[-–—,&]|to|through|and)\s*(\d+)[a-c]?)?\s*$/i.exec(t);
+  if(!m)return null; const o=(m[1]||m[2]||'').toLowerCase();
+  return {ord:o?({i:1,first:1,'1st':1,ii:2,second:2,'2nd':2,iii:3,third:3,'3rd':3}[o]||+o):0,book:norm(m[3]),c:+m[4],v:+m[5],e:m[6]?+m[6]:0}};
+const SHORT={jn:'john',jhn:'john',jas:'james',mt:'matthew',php:'philippians',gn:'genesis',lv:'leviticus',hb:'hebrews',mk:'mark',lk:'luke',ps:'psalm'};
+const sameBook=(x,y)=>{x=SHORT[x]||x;y=SHORT[y]||y;return x.length>1&&y.length>1&&(near(x,y)||(x.length>2&&y.startsWith(x))||(y.length>2&&x.startsWith(y)))};
+function typedRef(ref,said){ // '' when right, otherwise what to look at again
+  const R=parseRef(ref),S=parseRef(said); if(!R)return norm(ref)===norm(said)?'':'Not quite.';
+  if(!S&&oneChapter(R)&&!/:/.test(said))return typedRef(ref,said.replace(/^(\s*\d?\s*[a-z ]+?)\s*(\d+.*)$/i,'$1 1:$2').replace(/^((?!.*:).*)$/,'$1 0:0'));
+  if(!S)return 'Type the book, chapter and verse, like John 1:1.';
+  if(S.ord!==R.ord||!sameBook(S.book,R.book))return 'Not quite. Look at the book again.';
+  if(S.c!==R.c)return 'Right book. Look at the chapter again.';
+  if(S.v===R.v&&!S.e&&R.e)return 'Good start. Add the last verse too.';
+  return S.v===R.v&&S.e===R.e?'':'Right book and chapter. Look at the verses again.';
+}
+const LINK='verse verses chapter through and dash thru'.split(' '),MAYBE={to:['',2],too:['',2],for:[4],won:[1],ate:[8]},ORDS={first:1,'1st':1,one:1,won:1,i:1,ii:2,iii:3,second:2,'2nd':2,two:2,to:2,third:3,'3rd':3,three:3};
+const numOf=w=>/^\d+$/.test(w)?+w:ONES.includes(w)?ONES.indexOf(w):w&&TENS.includes(w)?TENS.indexOf(w)*10:-1;
+const refWord=w=>numOf(w)>=0||w==='hundred'||LINK.includes(w)||w in MAYBE;
+function numbersMatch(ws,R){ // every way to read the spoken numbers, as one run of digits: "four twelve through sixteen" is 41216
+  const want=''+R.c+R.v+(R.e||''); let left=400;
+  const go=(i,got)=>{
+    if(left--<0||!want.startsWith(got))return false; if(i>=ws.length)return got===want;
+    const w=ws[i],n=numOf(w);
+    if(LINK.includes(w))return go(i+1,got); if(w in MAYBE)return MAYBE[w].some(x=>go(i+1,got+x)); if(n<0)return false;
+    if(ws[i+1]==='hundred'){const a=numOf(ws[i+2]||'x'),b=numOf(ws[i+3]||'x');
+      return (a>=20&&b>0&&b<10&&go(i+4,got+(n*100+a+b)))||(a>0&&go(i+3,got+(n*100+a)))||go(i+2,got+n*100)}
+    if(n>=20&&n<100&&n%10===0){const b=numOf(ws[i+1]||'x');if(b>0&&b<10&&go(i+2,got+(n+b)))return true}
+    return go(i+1,got+n)};
+  return go(0,'');
+}
+// what phones write for book names
+const BOOKS={psalm:'psalms salm salms song songs sam sams som some palm',micah:'mica mike',james:'james’s jane janes games jamess',john:'jon johns jonn',romans:'roman romance romances',hebrews:'hebrew hebrus',titus:'tightus tidus titas tightest',philippians:'philippines philippine filipinos philippian',galatians:'galatian galaxians galaxies',ephesians:'ephesian fusions efficient efficiency',colossians:'colossian collisions colossus',matthew:'mathew matthews matt',mark:'marks marc',luke:'look luc lukes',acts:'ax axe act axes',job:'jobe jobs',ruth:'roof',joel:'jole jol',amos:'amis',jonah:'jona',haggai:'hagai haggi',daniel:'daniels',hosea:'josea',jude:'judes dude',judges:'judge',kings:'king',numbers:'number',esther:'ester',samuel:'samuels sam',proverbs:'proverb',songofsolomon:'songofsongs',philemon:'filemon',malachi:'malachai',genesis:'genisis',isaiah:'isiah',peter:'pete peters',timothy:'timothys tim',jeremiah:'jeremy',leviticus:'leviathan'};
+const oneChapter=R=>/^(obadiah|philemon|jude)$/.test(R.book)||(R.book==='john'&&R.ord>1); // people say "Jude 3"
+const isBook=(b,w)=>near(b,w)||(BOOKS[b]||'').split(' ').includes(w);
+// find every place the reference is spoken, take it out, and report which pieces were right: [book, chapter, verse, last verse]
+function splitRef(h,ref){
+  const R=parseRef(ref); if(!R)return {h,ok:false,got:null};
+  const got=[false,false,false].concat(R.e?[false]:[]), rest=[], full=p=>numbersMatch(p,R)||(oneChapter(R)&&numbersMatch(p,{...R,c:''}));
+  const read=ws=>{for(let k=1;k<=ws.length;k++)for(let a=0;a<k;a++){const p=ws.slice(a,k); // any start, so a corrected "five nine, five eight" counts
+   
+    if(numbersMatch(p,{c:R.c,v:''}))got[1]=true; if(numbersMatch(p,{c:R.c,v:R.v}))got[1]=got[2]=true;
+    if(full(p)){got.fill(true,1);return k}}return 0};
+  let i=0;
+  while(i<h.length){
+    const len=isBook(R.book,h[i])?1:!(h[i] in ORDS)&&i+1<h.length&&isBook(R.book,h[i]+h[i+1])?2:i+2<h.length&&h[i]==='song'&&isBook(R.book,h[i]+h[i+1]+h[i+2])?3:0;
+    if(!len){rest.push(h[i++]);continue}
+    let e=i+len;while(e<h.length&&e<i+len+12&&refWord(h[e]))e++;
+    const ws=h.slice(i+len,e), prev=rest[rest.length-1], ord=R.ord&&prev in ORDS;
+    if(!ws.length&&!(i-(ord?1:0)===0||i+len===h.length||near(R.book,h[i]))){rest.push(h[i++]);continue}
+    if(!R.ord||(ord&&ORDS[prev]===R.ord))got[0]=true; if(ord)rest.pop();
+    const k=read(ws); // the shortest full match, so a verse that opens with "For" or "And" keeps it
+    if(k)i+=len+k;else{while(ws.length&&/^(for|to|too|and)$/.test(ws[ws.length-1]))ws.pop();i+=len+ws.length}
+  }
+  // just the numbers, said again at the end
+  if(!got.every(Boolean)&&got[0]){let a=rest.length;while(a>0&&a>rest.length-8&&refWord(rest[a-1]))a--;for(;a<rest.length;a++)if(full(rest.slice(a))){got.fill(true,1);rest.length=a;break}}
+  return {h:rest,ok:got.every(Boolean),got};
+}
+// the reference as blanks: got = pieces heard, show(text, piece) draws one that wasn't
+const refLine=(ref,got,show)=>{if(!got)return '';const m=/^(.*?\D)\s*(\d+):(\d+)[a-c]?(?:\s*([-–—])\s*(\d+))?/.exec(ref);
+  const w=(t,i)=>got[i]?`<span class="w good">${esc(t)}</span>`:show(t,i);
+  return `<span class="refl">${w(m[1].trim(),0)} ${w(m[2],1)}:${w(m[3],2)}${m[5]?'–'+w(m[5],3):''}</span>`};
+const good=(r)=>{const got=r.hit.filter(Boolean).length;return got/r.n>=SAYPASS&&r.extra.length-(got-r.got)<=Math.max(1,Math.round(r.n*.15))};
+function check(text,ref,said){
+  const a=words(text).map(norm), S=splitRef(heardWords(said),ref), b=S.h, n=a.length,m=b.length;
+  // moves: one word for one, "to day" heard as "today", "forever" heard as "for ever"
+  const mv=(i,j)=>{const o=[];if(i<n&&j<m&&near(a[i],b[j]))o.push([1,1]);if(i+1<n&&j<m&&a[i]+a[i+1]===b[j])o.push([2,1]);if(i<n&&j+1<m&&near2(a[i],b[j],b[j+1]))o.push([1,2]);return o};
+  const d=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--){let q=Math.max(d[i+1][j],d[i][j+1]);for(const [x,y] of mv(i,j))q=Math.max(q,d[i+x][j+y]+x);d[i][j]=q}
+  const hit=Array(n).fill(false);let extra=[],i=0,j=0,lastJ=0;
+  while(i<n&&j<m){const g=mv(i,j).find(([x,y])=>d[i][j]===d[i+x][j+y]+x);
+    if(g){for(let x=0;x<g[0];x++)hit[i+x]=true;i+=g[0];j+=g[1];lastJ=j}else if(d[i+1][j]>=d[i][j+1])i++;else extra.push(b[j++])}
+  while(j<m)extra.push(b[j++]);
+  // the end was reached: words said after it are a second try at the ones missed
+  const end=hit[n-1]||(n>3&&hit[n-2]);
+  if(end){let q=lastJ;for(let i=0;i<n&&q<m;i++)if(!hit[i])for(let k=q;k<m;k++){const two=k+1<m&&near2(a[i],b[k],b[k+1]);if(two||near(a[i],b[k])){hit[i]=true;q=k+(two?2:1);break}}}
+  extra=extra.filter(w=>!a.some(x=>near(x,w))); // repeating words of the verse is no mistake
+  const got=hit.filter(Boolean).length;
+  return {hit,got,n,extra,end,ref:S.ok,refGot:S.got};
+}
+
+/* ---- home ---- */
+let stop=()=>{};
+const pips=v=>{
+  if(v.kids&&!known(v)){const d=v.kids.filter(known).length;if(!d&&byHeart(v))return '';return `<small class="pn">${d} of ${v.kids.length} parts</small>`}
+  const d=known(v)?6:STEPS.filter((_,i)=>passed(v,i)).length;return `<div class="pips ${due(v)?'due':d===6?'all':''}" role="img" aria-label="${d===6?'Completed':d+' of 6 steps done'}">${STEPS.map((_,i)=>`<i class="${d===6||passed(v,i)?'on':''}"></i>`).join('')}</div>`};
+const item=v=>`<li><a href="#v-${v.id}"><b>${esc(v.ref)}</b><span>${esc(v.t)}</span><em class="${due(v)?'due':''}">${esc(status(v))}</em>${pips(v)}</a></li>`;
+const list=(h,l)=>l.length?`<h2>${h}</h2><ul class="list">${l.map(item).join('')}</ul>`:'';
+function home(){
+  const back=all().filter(due).sort((a,b)=>said(a)-said(b)), open=all().filter(v=>!known(v)), learn=open.filter(v=>!byHeart(v)).concat(open.filter(byHeart)), have=all().filter(v=>known(v)&&!due(v));
+  if(!all().length)return empty();
+  let v=find(mem.last); const mid=v&&v.up&&!known(v.up)&&!byHeart(v)&&v.up.kids.find(k=>!known(k));
+  if(mid)v=mid;else if(!v||known(v)||byHeart(v))v=back[0]||(v&&!known(v)&&v)||learn[0]||have[0];
+  const begun=done(v.id).length>0, text=v.t.split('\n')[0], ws=words(text);
+  const ref=v.vs&&v.vs.length>1?`${v.book} ${v.c}:${v.v}`:v.up?v.ref.replace(/–\d+$/,''):v.ref;
+  const gaps=new Set(ws.map((w,i)=>i).filter(i=>norm(ws[i]).length>4&&i%2));
+  app.innerHTML=`<header class="top"><div class="in">${back0()}${DAGGER}<h1>Daggers of Truth</h1><p class="sub">“The sword of the Spirit, which is the word of God.” Ephesians 6:17</p>
+   <p class="verse" ${ws.length>28?'style="font-size:22px"':''}>${draw(text,i=>gaps.has(i)?'gap':'')}</p><p class="ref">${esc(ref)}</p>
+   <a class="btn gold" href="#v-${v.id}">${due(v)?'Time to review this one':known(v)||byHeart(v)?'Say it aloud':begun?'Keep going':'Start learning'}</a></div></header>
+  <main><div class="in">
+   ${remind()?`<section class="result" style="margin:0 0 24px"><h2>Time for a backup</h2><p>${mem.backed?`Your last one was ${daysAgo(mem.backed)}.`:'Your progress is only on this device so far.'}</p><div class="row"><a class="btn" href="#backup">Back up</a><button class="btn line" id="nn">Not now</button></div></section>`:''}
+   <div class="row two"><a class="btn line" href="#add">Add a verse</a><a class="btn line" href="#help">How to use this app</a></div>
+   ${list(`Time to review (${back.length})`,back)}
+   ${list(`Still learning (${learn.length})`,learn)}
+   ${list(`Completed (${have.length})`,have)}
+   <h2>Keep it safe</h2>
+   <p class="small" style="margin-bottom:12px">${mem.backed?`Last backup: ${daysAgo(mem.backed)}.`:'Save your verses and progress to a file, or load them on a new phone.'}</p>
+   <a class="btn line" href="#backup">Back up or restore</a>
+   <p class="foot">A verse is completed when you say every word and the reference aloud. It comes up for review ${REVIEW} days later. ${ready?'Progress is saved privately to your Claude account.':'Progress is saved on this device.'} Verses you pick are from the King James Version.</p>
+  </div></main>`;
+  const nn=$('#nn');if(nn)nn.onclick=()=>{mem.snooze=Date.now()+7*864e5;save();home()};
+}
+const alone=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+const back0=()=>SITE&&!alone()?'<a class="site" href="../">‹ All studies</a>':'';
+function empty(){
+  app.innerHTML=`<header class="top"><div class="in">${back0()}${DAGGER}<h1>Daggers of Truth</h1><p class="sub">“The sword of the Spirit, which is the word of God.” Ephesians 6:17</p>
+   <p class="verse">Your library is empty. Add the first verse you want to know by heart.</p>
+   <div class="row" style="margin-top:22px"><a class="btn gold" href="#add">Add your first verse</a><a class="btn line on" href="#help">How to use this app</a></div></div></header>
+  <main><div class="in">
+   ${SITE&&!alone()&&navigator.maxTouchPoints>0?'<h2>Add it to your Home Screen first</h2><p>The Home Screen app keeps its own progress, so it’s best to start there. <a href="#help">See how</a></p>':''}
+   <h2>How it works</h2><p>You learn each verse in six steps, from reading a card to saying it aloud from memory. When you get every word and the reference right, the verse is completed, and it comes back for review ${REVIEW} days later.</p>
+   <h2>Have a backup?</h2><p style="margin-bottom:12px">Load your verses and progress from another phone.</p><a class="btn line" href="#backup">Restore a backup</a>
+  </div></main>`;
+}
+/* ---- a long passage: its parts, then the whole ---- */
+function passage(v){
+  stop(); mem.last=v.id; save(); const left=known(v)?null:v.kids.find(k=>!known(k));
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a></div></header><main class="in stage"><h1>${esc(v.ref)}</h1>
+   <p class="how">${known(v)||byHeart(v)?'Say the whole passage, or brush up on one part. '+esc(status(v))+'.':'Learn one part at a time, then put it all together.'}</p>
+   <div class="row" style="margin-bottom:22px">${left?`<a class="btn ${v.g==='k'?'line':''}" href="#v-${left.id}">${done(left.id).length?'Keep going':'Learn'}: verse${left.ref.includes('–')?'s':''} ${left.ref.split(':')[1]}</a>`:''}
+   <a class="btn ${left&&v.g!=='k'?'line':''}" href="#v-${v.id}-all">Whole passage</a></div>
+   <ul class="list">${v.kids.map(item).join('')}</ul><p style="margin-top:18px"><button class="text" id="rmv">Remove this passage from my library</button></p></main>`;
+  removeButton($('#rmv'),v);
+  scrollTo(0,0);
+}
+
+/* ---- practice ---- */
+function practice(v,step){
+  stop(); mem.last=v.id; save();
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#${v.up?'v-'+v.up.id+'-parts':v.kids?'v-'+v.id+'-parts':'home'}">‹ ${v.up||v.kids?'All parts':'All verses'}</a>${step?`<button class="text peek" id="peek">Show reference</button>`:`<span class="ref">${esc(v.ref)}</span>`}</div>
+   <nav class="in steps" aria-label="Steps">${STEPS.map((s,i)=>`<button data-s="${i}" class="${passed(v,i)?'done':''}" ${i===step?'aria-current="step"':''}>${s[0]}</button>`).join('')}</nav></header>
+   <main class="in stage"><h1>${STEPS[step][1]}</h1><div id="body"></div></main>`;
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>practice(v,+b.dataset.s));
+  if(step)$('#peek').onclick=()=>{const p=$('#peek'),on=p.textContent===v.ref;p.textContent=on?'Show reference':v.ref;p.classList.toggle('on',!on)};
+  scrollTo(0,0);
+  step===0?card(v):step<4?blanks(v,step):step===4?letters(v):aloud(v);
+}
+function finish(v,step,pass,title,line){
+  if(pass)mark(v.id,step);
+  if(pass&&step===5&&!v.up)line+=` It comes back for review on ${new Date(Date.now()+REVIEW*864e5).toLocaleDateString('en-US',{month:'long',day:'numeric'})}.`;
+  const b=app.querySelector(`[data-s="${step}"]`); if(pass)b.classList.add('done');
+  const last=step===5, k=v.up&&v.up.kids, nx=k&&(k[k.indexOf(v)+1]||{id:v.up.id+'-all',ref:'the whole passage'});
+  const r=document.createElement('section'); r.className='result';
+  r.innerHTML=`<h2>${esc(title)}</h2><p>${esc(line)}</p><div class="row">
+   ${pass?(last?(nx?`<a class="btn" href="#v-${nx.id}">Next: ${esc(nx.ref)}</a>`:`<a class="btn" href="#home">Choose another verse</a>`):`<button class="btn" id="go">Next step</button>`):`<button class="btn" id="again">Try again</button>`}
+   ${pass?`<button class="btn line" id="again">Do it again</button>`:(last?'':`<button class="btn line" id="go">Move on anyway</button>`)}</div>`;
+  $('#body').append(r);
+  r.querySelector('#again').onclick=()=>practice(v,step);
+  const go=r.querySelector('#go'); if(go)go.onclick=()=>practice(v,step+1);
+  document.getElementById('say').textContent=title+'. '+line;
+  r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+function card(v){
+  let up=false;
+  $('#body').innerHTML='<p class="how">Say as much as you can before you turn the card.</p><div id="c"></div><div class="row" id="r" style="margin-top:18px"></div><p id="more" style="margin-top:14px"></p>';
+  const show=()=>{
+    $('#c').innerHTML=up?`<button class="card"><span class="verse">${esc(v.t)}</span>${v.idea?`<span class="idea">Big idea: ${esc(v.idea)}</span>`:''}</button>`
+      :`<button class="card front"><span class="ref">${esc(v.ref)}</span><span class="small">${v.mine&&!v.vs?'':'King James Version. '}Tap to see the words</span></button>`;
+    $('.card').onclick=()=>{up=!up;show()};
+    $('#r').innerHTML=up?`<button class="btn line" id="a">Read it again</button><button class="btn" id="g">I’m ready</button>`:'';
+    if(up){$('#a').onclick=()=>{up=false;show()};$('#g').onclick=()=>{mark(v.id,0);practice(v,1)}}
+  };
+  show();
+  if((v.vs||!v.mine)&&!v.up&&!v.kids){$('#more').innerHTML='<button class="text" id="rmv">Remove this verse from my library</button>';removeButton($('#rmv'),v)}
+  if(v.mine&&!v.vs){$('#more').innerHTML='<button class="text" id="ed">Edit or delete this verse</button>';$('#ed').onclick=()=>edit(v)}
+}
+function blanks(v,step){
+  const ws=words(v.t), hide=pickBlanks(ws,SHARE[step]), order=[...hide].sort((a,b)=>a-b); let at=0,first=0,miss=false;
+  $('#body').innerHTML=`<p class="how">Tap the word that goes in the marked space.</p><p class="verse">${draw(v.t,i=>hide.has(i)?'hide':'')}</p><div class="dock"><div class="opts"></div><p class="count"><span id="k"></span></p></div>`;
+  const el=i=>$(`.verse [data-i="${i}"]`);
+  const ask=()=>{
+    const i=order[at], right=ws[i], seen=new Set([norm(right)]);
+    const pool=shuffle(ws).concat(shuffle(['promise','people','heart','faith','trust','land'])).filter(w=>{const k=norm(w);if(seen.has(k))return false;seen.add(k);return true}).slice(0,3);
+    el(i).classList.add('now'); miss=false;
+    $('.opts').innerHTML=shuffle(pool.concat(right)).map(w=>`<button>${esc(w.replace(/^./,c=>LITTLE.has(norm(w))&&norm(w)!=='i'?c.toLowerCase():c))}</button>`).join('');
+    $('#k').textContent=`Word ${at+1} of ${order.length}`;
+    $('.opts').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      if(norm(b.textContent)!==norm(right)){b.classList.add('wrong');b.disabled=true;miss=true;return}
+      el(i).className='w '+(miss?'bad':'good'); if(!miss)first++; at++;
+      if(at<order.length){ask();const r=el(order[at]).getBoundingClientRect();if(r.bottom>innerHeight-220||r.top<130)scrollBy({top:r.top-innerHeight*.35})}
+      else{$('.dock').remove();askRef(v,()=>{const ok=first/order.length>=PASS;finish(v,step,ok,ok?'Well done':'Almost there',`${v.ref}. ${first} of ${order.length} words right on the first try.`)})}
+    });
+  };
+  ask();
+}
+function letters(v){
+  const ws=words(v.t); let at=0,first=0,tries=0;
+  $('#body').innerHTML=`<p class="how">Each word appears when you type its first letter. After two misses we show it to you.</p><p class="verse">${draw(v.t,()=>'hide')}</p>
+   <div class="dock"><input class="key" id="key" aria-label="First letter of the next word" placeholder="Tap here and type" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><p class="count"><span id="k"></span></p></div>`;
+  const el=i=>$(`.verse [data-i="${i}"]`), key=$('#key');
+  const mk=()=>{el(at).classList.add('now');$('#k').textContent=`Word ${at+1} of ${ws.length}`;const r=el(at).getBoundingClientRect(),h=(window.visualViewport||window).height||innerHeight;if(r.bottom>h-130||r.top<130)scrollBy({top:r.top-h*.35})};
+  key.oninput=()=>{
+    const c=norm(key.value).slice(-1); key.value=''; if(!c||at>=ws.length)return;
+    if(c===norm(ws[at])[0]){el(at).className='w '+(tries?'bad':'good');if(!tries)first++}
+    else{key.classList.remove('shake');void key.offsetWidth;key.classList.add('shake');if(++tries<2)return;el(at).className='w bad'}
+    tries=0;at++;key.classList.remove('shake');
+    if(at<ws.length)mk();else{$('.dock').remove();askRef(v,()=>{const ok=first/ws.length>=PASS;finish(v,4,ok,ok?'You know this one':'Almost there',`${v.ref}. ${first} of ${ws.length} words right on the first try.`)})}
+  };
+  mk(); try{key.focus({preventScroll:true})}catch(e){}
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+// iPhone and iPad always use the keyboard's own microphone: the Claude app gives pages no direct one, and Safari's stops hearing after one use (WebKit bug 321436)
+const APPLE=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+let micOff=!SR||APPLE||!!mem.kb;
+const MIC='<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8.5 22h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+// listen until told to stop. text(all words so far) runs as words arrive; end(words, why) runs once
+function listen(target,text,end){
+  const T=words(target).map(norm), fit=t=>heardWords(t).reduce((n,w)=>n+(T.some(x=>near(x,w))?1:-1),0);
+  let rec,on=true,kept='',live='',quick=0,began=0,why='',ended=false; const join=(a,b)=>(a+' '+b).trim();
+  const over=()=>{if(!ended){ended=true;stop=()=>{};end(join(kept,live),why)}};
+  const run=()=>{
+    rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=!/Android/i.test(navigator.userAgent);live='';began=Date.now();
+    // the phone offers several guesses for each phrase: keep the one closest to the verse
+    rec.onresult=e=>{live=[...e.results].map(r=>{let best=r[0].transcript,top=fit(best);for(let i=1;i<r.length;i++){const f=fit(r[i].transcript);if(f>top){top=f;best=r[i].transcript}}return best.trim()}).join(' ');text(join(kept,live))};
+    rec.onerror=e=>{if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error)){on=false;why='off'}else if(e.error==='network'){on=false;why='net'}};
+    // phones stop listening at a pause: keep the words and carry on until the person taps finish
+    rec.onend=()=>{if(ended)return;kept=join(kept,live);live='';quick=Date.now()-began<600?quick+1:0;if(on&&quick<4){try{run();return}catch(e){}}if(on)why='quit';over()};
+    rec.start();
+  };
+  stop=()=>{ended=true;on=false;stop=()=>{};try{rec.abort()}catch(e){}};
+  run();
+  return ()=>{on=false;try{rec.stop()}catch(e){}setTimeout(over,1500)};
+}
+const WHY={off:'This app can’t open the microphone itself. Tap Start again to use the one on your keyboard.',net:'Speech needs an internet connection. Try again, or type it.',quit:'Listening stopped. Tap the button to try again.'};
+function askRef(v,done){
+  let miss=0,halt=null; const b=document.createElement('section'); b.className='askref';
+  b.innerHTML=`<h2>Now the reference</h2>${micOff?'<p class="how" style="margin:-6px 0 12px">Type it, or say it with the microphone on your keyboard.</p>':''}<input class="fld" id="rf" aria-label="Reference" placeholder="Book, chapter and verse" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><p class="msg" hidden></p><div class="row"><button class="btn" id="rk">Check</button><button class="btn line" id="rm">Say it</button></div>`;
+  $('#body').append(b); const f=b.querySelector('#rf'),m=b.querySelector('.msg'),mic=b.querySelector('#rm'); mic.hidden=micOff;
+  const p=$('#peek'); if(p&&p.classList.contains('on'))p.click();
+  const say=t=>{m.textContent=t;m.hidden=!t}, right=()=>{clearTimeout(soon);f.blur();b.remove();done()};
+  const wrong=t=>{say(++miss>1?`It’s ${v.ref}. Type it or say it once to finish.`:t);f.select()};
+  let soon=0;f.oninput=()=>{clearTimeout(soon);soon=setTimeout(()=>{if(b.isConnected&&!halt&&f.value.trim()&&(!typedRef(v.ref,f.value)||heard(f.value)))right()},900)};
+  const go=()=>{clearTimeout(soon);if(halt){halt();return}if(!f.value.trim()){say('Type the reference first.');f.focus();return}const t=typedRef(v.ref,f.value);t&&!heard(f.value)?wrong(t):right()};
+  b.querySelector('#rk').onclick=go; f.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+  const heard=t=>splitRef(heardWords(t),v.ref).ok||(!parseRef(v.ref)&&norm(t)===norm(v.ref));
+  mic.onclick=()=>{
+    if(halt){halt();return} say('');f.value='';mic.textContent='I’m finished'; let won=false;
+    try{halt=listen(v.ref,t=>{f.value=t;if(!won&&heard(t)){won=true;stop();halt=null;right()}},(t,why)=>{halt=null;mic.textContent='Say it';mic.hidden=micOff;if(won)return;if(why==='off'){micOff=true;mic.hidden=true}if(why==='off')say('Tap the box and use the microphone on your keyboard.');else if(WHY[why])say(WHY[why]);else if(t)wrong('Not quite, or the phone misheard. Try again, or type it.');else say('We didn’t hear anything. Try again, or type it.')})}
+    catch(e){halt=null;mic.textContent='Say it';say(WHY.quit)}
+  };
+  b.scrollIntoView({block:'center'}); try{f.focus({preventScroll:true})}catch(e){}
+}
+function aloud(v){
+  $('#body').innerHTML=`<p class="how" id="how"></p><p class="msg" id="msg" hidden></p>
+   <div id="lb"><button class="mic" id="mic"></button><p id="tip" hidden></p></div>
+   <div id="pad"><p class="verse" id="live"></p><textarea id="t" aria-label="Say or type the verse here" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>
+   <p class="how" id="again" style="margin:14px 0 0" hidden>Missed something? Say just that part again, or tap its blank to count it.</p>
+   <div class="row" id="tools" style="margin-top:18px"><button class="btn line" id="over">Start over</button><button class="btn line" id="hint">Show first letters</button><button class="btn line" id="ty"></button></div>`;
+  const t=$('#t'),mic=$('#mic'),msg=$('#msg'),lv=$('#live'),tip=$('#tip'),lb=$('#lb'),vv=window.visualViewport;
+  let halt=null,on=false,hint=false,last=null,said='',busy=false,given=new Set(),old=[];
+  const left=r=>r.hit.filter(x=>!x).length;
+  const judge=x=>{const r=check(v.t,v.ref,x);given.forEach(i=>{if(i[0]==='r'){if(r.refGot)r.refGot[+i[1]]=true}else r.hit[+i]=true});if(r.refGot)r.ref=r.refGot.every(Boolean);return r};
+  // "Start over" leaves the text box alone, so dictation keeps running, and just ignores what was said before
+  const fresh=x=>{if(!old.length)return x;const w=words(x);return old.every((o,i)=>w[i]&&norm(w[i])===o)?w.slice(old.length).join(' '):x};
+  const note=s=>{msg.textContent=s;msg.hidden=!s};
+  const label=()=>{
+    mic.innerHTML=busy?'Checking…':on?'I’m finished':MIC+'Start'; mic.classList.toggle('live',on); document.body.classList.toggle('talk',on);
+    $('#how').textContent=micOff?'Tap Start, then the microphone on your keyboard. Say the reference, then the verse. Both fill in as you speak.':'Tap Start, then say the reference and the verse. Both fill in as you speak.';
+    $('#ty').hidden=!SR||APPLE; $('#ty').textContent=micOff?'Use the direct microphone':'Use the keyboard instead';
+    tip.hidden=!on; if(on){const w=words(said);$('#pad').classList.toggle('tap',!!w.length||given.size>0);const paused=micOff&&w.length&&document.activeElement!==t;tip.innerHTML=paused?'<button class="text" id="res">Keep speaking</button>':last&&!left(last)?(last.ref?'':'All the words are in. Now say the reference.'):w.length?`… ${esc(w.slice(-4).join(' '))}`:micOff?`Now tap the ${MIC} on your keyboard and speak`:'Listening…'}
+    const res=$('#res');if(res)res.onclick=()=>t.focus();
+    $('#over').hidden=!on;$('#again').hidden=!(on&&last&&last.end&&(left(last)||(last.refGot&&!last.ref)));
+    place();
+  };
+  // keep the finish button at the top of what is visible while the keyboard is open
+  const place=()=>{lb.style.top=on&&vv?vv.offsetTop+'px':''};
+  if(vv){vv.addEventListener('resize',place);vv.addEventListener('scroll',place)}
+  // words heard are shown; the rest stay blank, or show a first letter
+  const none=()=>check(v.t,v.ref,'').refGot;
+  const paint=r=>{last=r;let i=-1;lv.innerHTML=refLine(v.ref,r?r.refGot:none(),(x,k)=>hint&&k===0?`<span class="w first" data-i="r0">${esc(x[0]==='1'||x[0]==='2'||x[0]==='3'?x.slice(0,3):x[0])}</span>`:`<span class="w hide" data-i="r${k}">${esc(x)}</span>`)+parts(v.t).map(x=>{if(!x.w)return esc(x.p);i++;return r&&r.hit[i]?`<span class="w good">${esc(x.w)}</span>`:hint?`<span class="w first" data-i="${i}">${esc(x.w[0])}</span>`:`<span class="w hide" data-i="${i}">${esc(x.w)}</span>`}).join('');
+    if(on&&r){const g=lv.querySelectorAll('.good'),e=g[g.length-1];if(e){const q=e.getBoundingClientRect(),top=(vv?vv.offsetTop:0)+lb.offsetHeight,end=(vv?vv.offsetTop+vv.height:innerHeight);if(q.bottom>end-50||q.top<top)scrollBy({top:q.top-top-30})}}};
+  const hear=x=>{said=x;const r=judge(x);paint(r);label();if(r.ref&&!left(r))finished()};
+  const over=()=>{old=micOff?words(t.value).map(norm):[];given.clear();said='';note('');paint();label();if(!micOff&&halt){stop();start();return}if(document.activeElement!==t)t.focus();tip.textContent='Cleared. Say it again from the beginning.'};
+  const reset=()=>{on=false;busy=false;halt=null;label()};
+  const clear=()=>{app.querySelectorAll('.result,.askref,#cmp,#fix').forEach(e=>e.remove())};
+  const quiet=()=>{on=false;halt=null;document.body.classList.remove('talk');if(vv){vv.removeEventListener('resize',place);vv.removeEventListener('scroll',place)}};
+  const start=()=>{
+    note('');said='';t.value='';old=[];given.clear();paint();on=true;busy=false;
+    if(micOff){label();scrollTo(0,0);if(document.activeElement!==t)t.focus();stop=()=>{quiet();stop=()=>{}};return}
+    try{halt=listen(v.t+' '+v.ref,hear,(x,why)=>{
+      if(why==='off'||(!x&&why!=='net')){micOff=true;mem.kb=1;save();reset();note(why==='off'?WHY.off:'We didn’t hear anything. Tap Start again to use the microphone on your keyboard.');return}
+      if(!x){reset();note(WHY[why]);return} grade(x)});const s=stop;stop=()=>{quiet();s()}}
+    catch(e){reset();note(WHY.quit);return} label();
+  };
+  const finished=()=>{
+    if(busy)return; busy=true;
+    if(halt){if(last&&last.ref&&!left(last)){const x=said;stop();grade(x)}else{label();halt()}return}
+    label(); t.blur(); setTimeout(()=>{if(!t.isConnected||!busy)return;const x=fresh(t.value);if(words(x).length||given.size){quiet();grade(x)}else{reset();note('No words came through. Tap Start, then tap the microphone on your keyboard.')}},500); // closing the keyboard can deliver the last words
+  };
+  const grade=x=>{
+    clear(); note(''); quiet(); busy=false;
+    const r=judge(x); ['#again','#tools','#lb','#pad','#how'].forEach(q=>$(q).hidden=true); scrollTo(0,0);
+    const fix=document.createElement('p');fix.id='fix';fix.className='how';const c=document.createElement('p');c.id='cmp';c.className='verse';$('#body').append(fix,c);
+    let refDone=r.ref;
+    const show=()=>{
+      app.querySelectorAll('.result,.askref').forEach(e=>e.remove());
+      const got=r.hit.filter(Boolean).length,miss=r.n-got,ok=!miss&&(refDone||!r.refGot); let i=-1;
+      fix.textContent='Did the phone mishear you? Tap anything underlined that you said correctly.';fix.hidden=!miss&&(refDone||!r.refGot);
+      c.innerHTML=refLine(v.ref,r.refGot,(x,k)=>`<button class="w bad" data-i="r${k}">${esc(x)}</button>`)+parts(v.t).map(x=>x.w?(i++,r.hit[i]?`<span class="w good">${esc(x.w)}</span>`:`<button class="w bad" data-i="${i}">${esc(x.w)}</button>`):esc(x.p)).join('');
+      c.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.i;if(k[0]==='r'){r.refGot[+k[1]]=true;refDone=r.refGot.every(Boolean)}else r.hit[k]=true;show()});
+      const end=()=>finish(v,5,ok,ok?'Word for word':miss?(good(r)?'Almost there':'Not quite yet'):'Now the reference too',(ok?v.ref+'. ':'')+(miss?`${got} of ${r.n} words matched.`:`All ${r.n} words matched.`)+(ok?'':miss?' It is completed when every word and the reference are right.':' Say the reference as well to complete it.'));
+      if(!ok||refDone)end();else askRef(v,()=>{refDone=true;show()});
+    };
+    show();
+  };
+  paint();label();
+  mic.onclick=()=>on?finished():start();
+  t.onfocus=()=>{if(on)label();if(!on&&!busy){if(!micOff){t.blur();return}start()}};   // tapping the blanks starts it too
+  t.oninput=()=>{if(on&&!busy)hear(fresh(t.value))};
+  t.onblur=()=>setTimeout(()=>{if(on&&!busy&&micOff&&document.activeElement!==t){if(words(t.value).length||given.size)label();else reset()}},300);
+  $('#ty').onclick=()=>{if(on)stop();micOff=!micOff;mem.kb=micOff?1:0;save();said='';paint();reset()};
+  // taps that must not close the keyboard: act on touchend and cancel the click that would move the focus
+  const tap=(el,pick,fn)=>{let at=null;
+    el.addEventListener('touchstart',e=>{at=pick(e.target)?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+    el.addEventListener('touchend',e=>{const g=pick(e.target),c=e.changedTouches[0];if(!g||!at||Math.hypot(c.clientX-at[0],c.clientY-at[1])>12)return;e.preventDefault();fn(g)});
+    el.addEventListener('mousedown',e=>{if(pick(e.target))e.preventDefault()});
+    el.addEventListener('click',e=>{const g=pick(e.target);if(g)fn(g)})};
+  const h=$('#hint');
+  tap(h,()=>h,()=>{hint=!hint;h.textContent=hint?'Hide first letters':'Show first letters';paint(last)});
+  tap($('#over'),x=>x,over);
+  tap(lv,x=>on&&!busy&&x.closest('.hide,.first'),x=>{given.add(x.dataset.i);hear(said)});
+}
+
+/* ---- add or edit ---- */
+const slug=b=>b.toLowerCase().replace(/[^a-z0-9]+/g,'-'), one=b=>b==='Psalms'?'Psalm':b;
+const books={}; const book=b=>books[b]||(books[b]=fetch('kjv/'+slug(b)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete books[b];throw e}));
+function add(){
+  stop(); const o=(l,s)=>l.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join(''), upto=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+  const at=mem.pick&&BIBLE.some(b=>b[0]===mem.pick[0])?mem.pick:['John',3,16,16]; let vs=null,turn=0;
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a></div></header><main class="in stage"><h1>Add a verse</h1>
+   <p class="how">Choose a passage. The King James words fill in for you.</p>
+   <label for="p-b">Book</label><select class="fld" id="p-b">${o(BIBLE.map(b=>b[0]),at[0])}</select>
+   <div class="three"><div><label for="p-c">Chapter</label><select class="fld" id="p-c"></select></div><div><label for="p-v">Verse</label><select class="fld" id="p-v"></select></div><div><label for="p-e">Through</label><select class="fld" id="p-e"></select></div></div>
+   <div class="seen"><p class="ref" id="p-r"></p><p class="verse" id="p-t"></p><p class="small" id="p-n"></p></div>
+   <label class="chk" for="p-k"><input type="checkbox" id="p-k"><span>I already know this<small>It opens at Aloud, ready to say.</small></span></label>
+   <button class="btn" id="p-a" style="width:100%" disabled>Add to my library</button>
+   <p id="p-m" style="margin-top:12px;font-weight:600" role="status"></p>
+   <p style="margin-top:10px"><button class="text" id="p-own">Type the words myself</button></p></main>`;
+  const B=$('#p-b'),C=$('#p-c'),V=$('#p-v'),E=$('#p-e'),A=$('#p-a'), chs=()=>BIBLE.find(b=>b[0]===B.value)[1];
+  const chapter=c=>{C.innerHTML=o(upto(1,chs().length),c);verse(1)}, verse=v=>{V.innerHTML=o(upto(1,chs()[C.value-1]),v);through(v)}, through=e=>{E.innerHTML=o(upto(+V.value,chs()[C.value-1]),e)};
+  const now=()=>{const c=+C.value,a=+V.value,e=+E.value;return {id:'mem-'+slug(one(B.value))+'-'+c+'-'+a+(e>a?'-'+e:''),ref:`${one(B.value)} ${c}:${a}${e>a?'–'+e:''}`,book:one(B.value),c,v:a,e}};
+  const show=async()=>{
+    const p=now(),t=++turn; vs=null;A.disabled=true;$('#p-r').textContent=p.ref;$('#p-n').textContent='';$('#p-m').textContent='';$('#p-t').textContent='Loading…';mem.pick=[B.value,p.c,p.v,p.e];save();
+    let b;try{b=await book(B.value)}catch(e){if(t===turn&&A.isConnected){$('#p-t').textContent='';$('#p-n').innerHTML='The words didn’t load. Check your connection. <button class="text" id="p-again">Try again</button>';$('#p-again').onclick=show}return}
+    if(t!==turn||!A.isConnected)return;
+    vs=b[p.c-1].slice(p.v-1,p.e);$('#p-t').textContent=vs.join('\n');
+    const k=(prep({...p,vs}).kids||[]).length;$('#p-n').textContent=k?`This is a long passage, so you’ll learn it in ${k} parts.`:'';
+    const has=find(p.id);A.disabled=!!has;A.textContent=has?'Already in your library':'Add to my library';
+  };
+  B.onchange=()=>{chapter(1);show()};C.onchange=()=>{verse(1);show()};V.onchange=()=>{through(+V.value);show()};E.onchange=show;
+  A.onclick=()=>{if(!vs)return;const {e,...p}=now(),know=$('#p-k').checked;mem.mine.push({...p,vs,at:Date.now(),...(know?{g:'k'}:{})});touch();save();$('#p-k').checked=false;A.disabled=true;A.textContent='Already in your library';
+    $('#p-m').innerHTML=`${esc(p.ref)} is in your library. <a href="#v-${p.id}">${know?'Say it aloud':'Start learning it'}</a>, or choose another.`};
+  $('#p-own').onclick=()=>edit();
+  chapter(at[1]);verse(at[2]);through(at[3]);scrollTo(0,0);show();
+}
+function edit(v){
+  stop(); const d=v||mem.draft||{};
+  app.innerHTML=`<header class="bar"><div class="in"><a href="#home">‹ All verses</a></div></header><main class="in stage"><h1>${v?'Edit verse':'Type the words myself'}</h1>
+   <label for="f-ref">Reference</label><input class="fld" id="f-ref" placeholder="Philippians 4:13" autocomplete="off" value="${esc(d.ref||'')}">
+   <label for="f-t">Words of the verse</label><textarea id="f-t" placeholder="Paste or type it from your Bible">${esc(d.t||'')}</textarea>
+   <p class="msg" id="msg" style="color:var(--no);margin-top:12px" hidden></p>
+   <div class="row" style="margin-top:18px"><button class="btn" id="sv">Save verse</button>${v?'<button class="btn line" id="del">Delete verse</button>':''}</div></main>`;
+  const ref=$('#f-ref'),t=$('#f-t');
+  if(!v)ref.oninput=t.oninput=()=>{mem.draft={ref:ref.value,t:t.value};save()};
+  $('#sv').onclick=()=>{
+    const r=ref.value.trim(),x=t.value.replace(/\s+/g,' ').trim();
+    if(!r||words(x).length<2){$('#msg').textContent=r?'Add the words of the verse.':'Add the reference.';$('#msg').hidden=false;return}
+    if(v){const m={...bare(v),ref:r,t:x,at:Date.now()};if(v.t!==x)clear(v.id);mem.mine=mem.mine.map(y=>y.id===v.id?m:y);touch();save();practice(own(m),0)}
+    else{const n={id:'my-'+Date.now().toString(36),ref:r,t:x,mine:1,at:Date.now()};mem.mine.push(n);mem.draft={};touch();save();location.hash='v-'+n.id}
+  };
+  if(v)removeButton($('#del'),v);
+}
+function route(){
+  stop(); const h=location.hash.slice(1), id=h.startsWith('v-')?h.slice(2):'', v=id&&find(id), w=id.endsWith('-all')&&find(id.slice(0,-4)), l=id.endsWith('-parts')&&find(id.slice(0,-6));
+  // once every part is learned, a long passage is practiced and reviewed as a whole
+  if(l&&l.kids)passage(l);else if(v&&v.kids&&!known(v)&&!v.kids.every(known))passage(v);else if(v||w)practice(v||w,next(v||w));else if(h==='add')add();else if(h==='help')help();else if(h==='backup')backupPage();else{home();scrollTo(0,0)}
+}
+addEventListener('hashchange',route); route(); connect().catch(()=>{});
+if(SITE&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // ask the browser not to clear it
+}
+</script>
+</body>
+</html>
